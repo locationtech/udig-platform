@@ -10,6 +10,10 @@
  */
 package org.locationtech.udig.tools.edit.support;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+
 import java.awt.Dimension;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -60,7 +64,7 @@ public class TimingTests {
         }
     }
 
-    @Test
+    @Test(timeout = 5000)
     public void testPrimitiveShapeIterator() throws Exception {
         URL url = TestsPlugin.getDefault().getBundle().getResource("data/lake.gml"); //$NON-NLS-1$
         InputStream in = url.openConnection().getInputStream();
@@ -101,23 +105,19 @@ public class TimingTests {
 
         PrimitiveShape shell = map.setGeometries((Geometry) feature.getDefaultGeometry(), null)
                 .values().iterator().next().getShell();
-        System.out.println(shell.getNumPoints());
-        System.out.println(shell.getNumCoords());
+        int numPoints = shell.getNumPoints();
+        assertTrue("shell has no points", numPoints > 0); //$NON-NLS-1$
+        assertTrue("each point must map to at least one coordinate", //$NON-NLS-1$
+                shell.getNumCoords() >= numPoints);
 
-        // long start=System.currentTimeMillis();
-        //
-        // for( int i=0; i<1000; i++){
-        // for( Point point : shell ){
-        // for( int j=0; j<1000; j++ ){
-        // point.getX(); point.getY();
-        // }
-        // }
-        // }
-        //
-        // long end=System.currentTimeMillis();
-        //
-        // System.out.println("Time to iterate through 10000 points 1000 times is: " + (end-start)
-        // +" msec"); //$NON-NLS-1$ //$NON-NLS-2$
-        //
+        // iterate the shell repeatedly; the test timeout guards the iterator performance
+        for (int i = 0; i < 1000; i++) {
+            int visited = 0;
+            for (Point point : shell) {
+                assertNotNull(point);
+                visited++;
+            }
+            assertEquals(numPoints, visited);
+        }
     }
 }
