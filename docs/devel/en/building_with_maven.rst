@@ -11,7 +11,7 @@ indicator that your change will pass the continuous integration as well.
 Requirements
 ------------
 
-* JDK 11
+* JDK 17
 * Maven 3.6.3 or newer
 * Optional, to build the documentation: Python and Sphinx as described in :doc:`docguide/sphinxEnvironment`
 * Optional, to run the tests on Linux without a desktop: ``xvfb-run`` (package ``xvfb``)

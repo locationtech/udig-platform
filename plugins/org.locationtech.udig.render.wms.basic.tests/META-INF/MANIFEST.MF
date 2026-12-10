@@ -10,6 +10,6 @@ Require-Bundle: org.eclipse.core.runtime,
  org.locationtech.udig.project.ui,
  org.locationtech.udig.project.ui.tests,
  org.locationtech.udig.catalog.wms,
- org.mockito
+ org.mockito.mockito-core;bundle-version="4.8.1"
 Bundle-ActivationPolicy: lazy
-Bundle-RequiredExecutionEnvironment: JavaSE-11
+Bundle-RequiredExecutionEnvironment: JavaSE-17
