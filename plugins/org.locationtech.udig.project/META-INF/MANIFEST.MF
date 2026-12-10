@@ -3,7 +3,7 @@ Bundle-ManifestVersion: 2
 Bundle-Name: %pluginName
 Bundle-SymbolicName: org.locationtech.udig.project;singleton:=true
 Automatic-Module-Name: org.locationtech.udig.project
-Bundle-Version: 3.0.0.qualifier
+Bundle-Version: 3.1.0.qualifier
 Bundle-ClassPath: .
 Bundle-Activator: org.locationtech.udig.project.internal.ProjectPlugin$Implementation
 Bundle-Vendor: %providerName
