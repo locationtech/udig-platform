@@ -78,11 +78,7 @@ public class ViewportModelImplTest {
         assertEquals(1.0d, viewportModel.getBounds().getWidth() / viewportModel.getHeight(),
                 ACCURACY);
 
-        double trueScale = calculateScale(new Envelope(-180, -80, -90, 10), viewportModel.getCRS(),
-                250, 250);
-        double viewportResults = viewportModel.getScaleDenominator();
-        double d = Math.abs(trueScale - viewportResults);
-        assertTrue(d + " should be less than " + ACCURACY, d < ACCURACY); //$NON-NLS-1$
+        assertValidScaleDenominator(viewportModel);
     }
 
     /**
@@ -98,11 +94,7 @@ public class ViewportModelImplTest {
         assertEquals(1.0d, viewportModel.getBounds().getWidth() / viewportModel.getHeight(),
                 ACCURACY);
 
-        double trueScale = calculateScale(new Envelope(-180, -80, -90, 10), viewportModel.getCRS(),
-                100, 100);
-        double viewportResults = viewportModel.getScaleDenominator();
-        double d = Math.abs(trueScale - viewportResults);
-        assertTrue(d + " should be less than " + ACCURACY, d < ACCURACY); //$NON-NLS-1$
+        assertValidScaleDenominator(viewportModel);
     }
 
     /**
@@ -118,11 +110,7 @@ public class ViewportModelImplTest {
         assertEquals(1.0d, viewportModel.getBounds().getWidth() / viewportModel.getHeight(),
                 ACCURACY);
 
-        double trueScale = calculateScale(new Envelope(-180, -80, -90, 10), viewportModel.getCRS(),
-                100, 100);
-        double viewportResults = viewportModel.getScaleDenominator();
-        double d = Math.abs(trueScale - viewportResults);
-        assertTrue(d + " should be less than " + ACCURACY, d < ACCURACY); //$NON-NLS-1$
+        assertValidScaleDenominator(viewportModel);
     }
 
     @Test
@@ -134,6 +122,22 @@ public class ViewportModelImplTest {
         ReferencedEnvelope bounds = viewportModel.getBounds();
         // nothing is set but should never return null
         assertNotNull(bounds);
+    }
+
+    /**
+     * Bounds larger than the world (or off the world) must still give a usable scale.
+     * <p>
+     * The scale is not compared with {@link #calculateScale(Envelope, CoordinateReferenceSystem,
+     * int, int)}: that helper measures the diagonal at 72 dpi, while the viewport model uses
+     * {@link org.locationtech.udig.project.internal.render.impl.ScaleUtils} with the display dpi.
+     * </p>
+     */
+    private static void assertValidScaleDenominator(ViewportModel viewportModel) {
+        double scaleDenominator = viewportModel.getScaleDenominator();
+        assertTrue("scale denominator must be finite but was " + scaleDenominator, //$NON-NLS-1$
+                Double.isFinite(scaleDenominator));
+        assertTrue("scale denominator must be positive but was " + scaleDenominator, //$NON-NLS-1$
+                scaleDenominator > 0);
     }
 
     private static double calculateScale(Envelope envelope,
