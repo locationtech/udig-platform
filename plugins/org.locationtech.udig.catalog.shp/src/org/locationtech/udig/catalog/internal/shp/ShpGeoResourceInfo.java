@@ -74,8 +74,14 @@ class ShpGeoResourceInfo extends IGeoResourceInfo {
             bounds = new ReferencedEnvelope(new Envelope(), getCRS());
         }
 
-        keywords = new String[]{".shp", "Shapefile", //$NON-NLS-1$ //$NON-NLS-2$
-                featureType.getName().getLocalPart(), featureType.getName().getNamespaceURI()};
+        String namespaceURI = featureType.getName().getNamespaceURI();
+        if (isEmpty(namespaceURI)) {
+            keywords = new String[] { ".shp", "Shapefile", //$NON-NLS-1$ //$NON-NLS-2$
+                    featureType.getName().getLocalPart() };
+        } else {
+            keywords = new String[] { ".shp", "Shapefile", //$NON-NLS-1$ //$NON-NLS-2$
+                    featureType.getName().getLocalPart(), namespaceURI };
+        }
 
         title = featureType.getName().getLocalPart();
         title = title.replace('_', ' ');
@@ -95,11 +101,20 @@ class ShpGeoResourceInfo extends IGeoResourceInfo {
 
     @Override
     public URI getSchema() {
+        String namespaceURI = featureType.getName().getNamespaceURI();
+        if (isEmpty(namespaceURI)) {
+            // shapefiles usually have no namespace (see issue #678)
+            return null;
+        }
         try {
-			return new URI( featureType.getName().getNamespaceURI());
-		} catch (URISyntaxException e) {
-			return null;
-		}
+            return new URI(namespaceURI);
+        } catch (URISyntaxException e) {
+            return null;
+        }
+    }
+
+    private static boolean isEmpty(String value) {
+        return value == null || value.isEmpty();
     }
 
     @Override
