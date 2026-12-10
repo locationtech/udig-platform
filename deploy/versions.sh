@@ -8,8 +8,8 @@ export BASE=`dirname $0`
 export INSTALLER="${BASE}/installer"
 #export TARGET=${BASE}/target
 #export TARGET=${BASE}/../features/org.locationtech.udig-product/target/products/
-export SERIES=2.4
-export VERSION=2.4.0.RC1
+export SERIES=3.0
+export VERSION=3.0.0.RC1
 export BUILD="${BASE}/build"
 
 # Tycho Build
