@@ -12,7 +12,9 @@ package org.locationtech.udig.project.interceptor;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertTrue;
+
+import java.net.URLEncoder;
 
 import org.eclipse.ui.XMLMemento;
 import org.geotools.data.Query;
@@ -24,54 +26,69 @@ import org.locationtech.udig.project.internal.interceptor.CacheInterceptor;
 import org.locationtech.udig.project.internal.interceptor.ShowViewInterceptor;
 import org.opengis.filter.Filter;
 import org.opengis.filter.FilterFactory;
+import org.opengis.filter.spatial.BBOX;
+import org.opengis.geometry.BoundingBox;
 
 /**
- * Saves and loads queries with real filters through the style content of
- * {@link CacheInterceptor} and {@link ShowViewInterceptor}. Loading parses the filter from GML
- * text; on a parse error the style content silently returns {@link Filter#INCLUDE}, so these tests
- * check that the filter survives the round trip.
+ * Loads queries with filters given as OGC filter documents through the style content of
+ * {@link CacheInterceptor} and {@link ShowViewInterceptor}. Loading parses the filter with a
+ * namespace aware SAX parser; on a parse error the style content silently falls back to
+ * {@link Filter#INCLUDE}, so these tests check the parsed filter.
  */
 public class ViewStyleContentFilterTest {
+
+    private static final String COMPARISON_FILTER = "<ogc:Filter xmlns:ogc=\"http://www.opengis.net/ogc\">" //$NON-NLS-1$
+            + "<ogc:PropertyIsEqualTo><ogc:PropertyName>name</ogc:PropertyName>" //$NON-NLS-1$
+            + "<ogc:Literal>udig</ogc:Literal></ogc:PropertyIsEqualTo></ogc:Filter>"; //$NON-NLS-1$
+
+    private static final String BBOX_FILTER = "<ogc:Filter xmlns:ogc=\"http://www.opengis.net/ogc\" xmlns:gml=\"http://www.opengis.net/gml\">" //$NON-NLS-1$
+            + "<ogc:BBOX><ogc:PropertyName>geom</ogc:PropertyName>" //$NON-NLS-1$
+            + "<gml:Box><gml:coordinates>10,20 30,40</gml:coordinates></gml:Box>" //$NON-NLS-1$
+            + "</ogc:BBOX></ogc:Filter>"; //$NON-NLS-1$
 
     private final FilterFactory ff = CommonFactoryFinder
             .getFilterFactory(GeoTools.getDefaultHints());
 
     @Test
     public void testCacheInterceptorComparisonFilter() throws Exception {
-        assertRoundTrip(new CacheInterceptor.ViewStyleContent(), comparisonFilter());
+        assertComparisonFilter(load(new CacheInterceptor.ViewStyleContent(), COMPARISON_FILTER));
     }
 
     @Test
     public void testCacheInterceptorBBoxFilter() throws Exception {
-        assertRoundTrip(new CacheInterceptor.ViewStyleContent(), bboxFilter());
+        assertBBoxFilter(load(new CacheInterceptor.ViewStyleContent(), BBOX_FILTER));
     }
 
     @Test
     public void testShowViewInterceptorComparisonFilter() throws Exception {
-        assertRoundTrip(new ShowViewInterceptor.ViewStyleContent(), comparisonFilter());
+        assertComparisonFilter(load(new ShowViewInterceptor.ViewStyleContent(), COMPARISON_FILTER));
     }
 
     @Test
     public void testShowViewInterceptorBBoxFilter() throws Exception {
-        assertRoundTrip(new ShowViewInterceptor.ViewStyleContent(), bboxFilter());
+        assertBBoxFilter(load(new ShowViewInterceptor.ViewStyleContent(), BBOX_FILTER));
     }
 
-    private Filter comparisonFilter() {
-        return ff.equals(ff.property("name"), ff.literal("udig")); //$NON-NLS-1$ //$NON-NLS-2$
-    }
-
-    private Filter bboxFilter() {
-        return ff.bbox("geom", 10, 20, 30, 40, null); //$NON-NLS-1$
-    }
-
-    private void assertRoundTrip(StyleContent content, Filter filter) {
+    private Filter load(StyleContent content, String filterXml) throws Exception {
         XMLMemento memento = XMLMemento.createWriteRoot("root"); //$NON-NLS-1$
-        content.save(memento, new Query("Feature", filter)); //$NON-NLS-1$
+        // the style contents store the filter URL encoded as text data
+        memento.putTextData(URLEncoder.encode(filterXml, "UTF-8")); //$NON-NLS-1$
 
         Query loaded = (Query) content.load(memento);
-
         assertNotNull(loaded);
-        assertNotSame("GML filter could not be parsed", Filter.INCLUDE, loaded.getFilter()); //$NON-NLS-1$
-        assertEquals(filter, loaded.getFilter());
+        return loaded.getFilter();
+    }
+
+    private void assertComparisonFilter(Filter filter) {
+        assertEquals(ff.equals(ff.property("name"), ff.literal("udig")), filter); //$NON-NLS-1$ //$NON-NLS-2$
+    }
+
+    private void assertBBoxFilter(Filter filter) {
+        assertTrue("expected a BBOX filter but was " + filter, filter instanceof BBOX); //$NON-NLS-1$
+        BoundingBox bounds = ((BBOX) filter).getBounds();
+        assertEquals(10, bounds.getMinX(), 0);
+        assertEquals(20, bounds.getMinY(), 0);
+        assertEquals(30, bounds.getMaxX(), 0);
+        assertEquals(40, bounds.getMaxY(), 0);
     }
 }
