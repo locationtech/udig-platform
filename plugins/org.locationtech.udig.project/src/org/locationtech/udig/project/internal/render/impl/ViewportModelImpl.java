@@ -309,10 +309,35 @@ public class ViewportModelImpl extends EObjectImpl implements ViewportModel {
         ReferencedEnvelope nullReferenceEnvelope = ViewportModel.getNullReferenceEnvelope();
         if (bounds == null || nullReferenceEnvelope.equals(bounds)) {
             ReferencedEnvelope calculateExtent = calculateExtent(getMap(), getCRS());
-            bounds = (calculateExtent == null ? nullReferenceEnvelope : calculateExtent);
+            bounds = (calculateExtent == null ? nullReferenceEnvelope
+                    : toCRS(calculateExtent, getCRS()));
         }
 
         return bounds;
+    }
+
+    /**
+     * Returns the envelope in the given CRS. The extent of a map can be in another CRS than the
+     * viewport (e.g. the area of interest or the default bounds of the map in WGS84).
+     *
+     * @return the envelope transformed to the CRS, or an empty envelope in the CRS if it cannot be
+     *         transformed
+     */
+    private static ReferencedEnvelope toCRS(ReferencedEnvelope envelope,
+            CoordinateReferenceSystem crs) {
+        CoordinateReferenceSystem envelopeCRS = envelope.getCoordinateReferenceSystem();
+        if (crs == null || envelopeCRS == null || CRS.equalsIgnoreMetadata(envelopeCRS, crs)) {
+            return envelope;
+        }
+        if (envelope.isNull()) {
+            return new ReferencedEnvelope(crs);
+        }
+        try {
+            return envelope.transform(crs, true);
+        } catch (TransformException | FactoryException e) {
+            ProjectPlugin.log("Unable to transform the map extent to the viewport CRS", e); //$NON-NLS-1$
+            return new ReferencedEnvelope(crs);
+        }
     }
 
     @Override
@@ -847,7 +872,7 @@ public class ViewportModelImpl extends EObjectImpl implements ViewportModel {
                 Envelope oldBounds = getBounds();
 
                 if (newSizeIsSmaller(event)) {
-                    calculateNewBounds(event, oldBounds);
+                    bounds = calculateNewBounds(event, oldBounds);
                     return;
                 }
 
@@ -1065,7 +1090,10 @@ public class ViewportModelImpl extends EObjectImpl implements ViewportModel {
             unsetCRS();
             return;
         case RenderPackage.VIEWPORT_MODEL__BOUNDS:
-            setBounds(BOUNDS_EDEFAULT);
+            // forget the bounds; getBounds() computes the extent of the map again
+            synchronized (this) {
+                bounds = null;
+            }
             return;
         case RenderPackage.VIEWPORT_MODEL__CENTER:
             setCenter(CENTER_EDEFAULT);
@@ -1100,7 +1128,7 @@ public class ViewportModelImpl extends EObjectImpl implements ViewportModel {
         case RenderPackage.VIEWPORT_MODEL__CRS:
             return isSetCRS();
         case RenderPackage.VIEWPORT_MODEL__BOUNDS:
-            return BOUNDS_EDEFAULT == null ? bounds != null : !BOUNDS_EDEFAULT.equals(bounds);
+            return bounds != null && !BOUNDS_EDEFAULT.equals(bounds);
         case RenderPackage.VIEWPORT_MODEL__CENTER:
             return CENTER_EDEFAULT == null ? getCenter() != null
                     : !CENTER_EDEFAULT.equals(getCenter());
