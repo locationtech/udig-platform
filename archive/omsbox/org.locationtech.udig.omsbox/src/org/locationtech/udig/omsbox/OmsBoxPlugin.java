@@ -35,7 +35,6 @@ import org.eclipse.core.runtime.Status;
 import org.eclipse.jface.preference.IPreferenceStore;
 import org.eclipse.osgi.service.datalocation.Location;
 import org.eclipse.ui.plugin.AbstractUIPlugin;
-import org.geotools.data.DataUtilities;
 import org.geotools.util.URLs;
 import org.osgi.framework.Bundle;
 import org.osgi.framework.BundleContext;

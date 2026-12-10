@@ -34,7 +34,6 @@ import org.locationtech.udig.tool.edit.tests.TestsPlugin;
 import org.locationtech.udig.tools.edit.preferences.PreferenceUtil;
 import org.locationtech.udig.tools.edit.support.EditBlackboardEvent.EventType;
 
-import org.geotools.data.simple.SimpleFeatureCollection;
 import org.geotools.feature.DefaultFeatureCollection;
 import org.geotools.geometry.jts.JTS;
 import org.geotools.geometry.jts.ReferencedEnvelope;

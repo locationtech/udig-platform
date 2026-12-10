@@ -11,10 +11,6 @@
 package org.locationtech.udig.tutorials.render.csv;
 
 import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
 
 import org.locationtech.udig.project.ILayer;
 import org.locationtech.udig.project.internal.render.Renderer;
@@ -22,7 +18,6 @@ import org.locationtech.udig.project.render.AbstractRenderMetrics;
 import org.locationtech.udig.project.render.IRenderContext;
 import org.locationtech.udig.project.render.IRenderMetricsFactory;
 
-import org.geotools.util.Range;
 
 public class CSVRenderMetrics extends AbstractRenderMetrics {
     public CSVRenderMetrics( IRenderContext context, IRenderMetricsFactory factory ) {

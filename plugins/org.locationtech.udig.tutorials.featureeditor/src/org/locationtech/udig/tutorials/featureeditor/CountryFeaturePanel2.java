@@ -17,16 +17,11 @@ import org.locationtech.udig.feature.editor.field.ComboAttributeField2;
 import org.locationtech.udig.feature.editor.field.FeaturePanel;
 import org.locationtech.udig.feature.editor.field.IntegerAttributeField;
 import org.locationtech.udig.feature.editor.field.StringAttributeField;
-import org.locationtech.udig.feature.panel.FeaturePanelWidgetFactory;
 import org.locationtech.udig.project.ui.IFeatureSite;
 
 import org.eclipse.jface.util.PropertyChangeEvent;
-import org.eclipse.jface.viewers.ComboViewer;
-import org.eclipse.jface.viewers.LabelProvider;
 import org.eclipse.ui.IMemento;
 import org.eclipse.ui.PartInitException;
-import org.eclipse.ui.forms.IMessageManager;
-import org.eclipse.ui.forms.ManagedForm;
 
 /**
  * Country Feature Panel used to show the use of AttributeFields.

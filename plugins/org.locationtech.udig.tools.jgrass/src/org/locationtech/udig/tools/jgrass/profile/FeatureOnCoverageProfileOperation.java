@@ -9,9 +9,7 @@
  */
 package org.locationtech.udig.tools.jgrass.profile;
 
-import static java.lang.Math.abs;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import org.locationtech.udig.catalog.IGeoResource;

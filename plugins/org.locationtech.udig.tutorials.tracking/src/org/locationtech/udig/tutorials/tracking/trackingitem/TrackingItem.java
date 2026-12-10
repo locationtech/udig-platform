@@ -13,7 +13,6 @@ package org.locationtech.udig.tutorials.tracking.trackingitem;
 import java.util.List;
 
 import org.locationtech.udig.mapgraphic.MapGraphicContext;
-import org.locationtech.udig.project.internal.render.impl.CompositeContextListener;
 
 import org.opengis.referencing.crs.CoordinateReferenceSystem;
 import org.opengis.util.InternationalString;

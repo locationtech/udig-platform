@@ -16,7 +16,6 @@ import org.locationtech.udig.project.command.UndoableMapCommand;
 import org.locationtech.udig.project.internal.EditManager;
 import org.locationtech.udig.project.ui.render.displayAdapter.MapMouseEvent;
 import org.locationtech.udig.tool.edit.internal.Messages;
-import org.locationtech.udig.tools.edit.EditPlugin;
 import org.locationtech.udig.tools.edit.EditToolHandler;
 import org.locationtech.udig.tools.edit.EnablementBehaviour;
 import org.locationtech.udig.tools.edit.EventType;

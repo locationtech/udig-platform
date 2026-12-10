@@ -14,7 +14,6 @@ import java.io.StringWriter;
 import java.lang.reflect.InvocationTargetException;
 import java.text.MessageFormat;
 
-import org.locationtech.udig.ui.PlatformGIS;
 import org.locationtech.udig.ui.internal.Messages;
 
 import org.eclipse.core.runtime.CoreException;
