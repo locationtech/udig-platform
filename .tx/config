@@ -463,8 +463,8 @@ source_file = plugins/org.locationtech.udig.render.wmt.basic/src/org/locationtec
 source_lang = en
 
 [udig.udig_style-messages]
-file_filter = plugins/org.locationtech.udig.style/src/org/locationtech/udig/style/internal/messages_<lang>.properties
-source_file = plugins/org.locationtech.udig.style/src/org/locationtech/udig/style/internal/messages.properties
+file_filter = plugins/org.locationtech.udig.style.ui/src/org/locationtech/udig/style/ui/internal/messages_<lang>.properties
+source_file = plugins/org.locationtech.udig.style.ui/src/org/locationtech/udig/style/ui/internal/messages.properties
 source_lang = en
 
 [udig.udig_style_sld-messages]
