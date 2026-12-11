@@ -11,7 +11,6 @@
 package org.locationtech.udig.tutorials.render.csv;
 
 import java.io.IOException;
-import java.util.ArrayList;
 
 import org.locationtech.udig.catalog.IGeoResource;
 import org.locationtech.udig.project.render.AbstractRenderMetrics;

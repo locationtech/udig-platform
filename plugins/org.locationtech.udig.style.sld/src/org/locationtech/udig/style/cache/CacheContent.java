@@ -22,7 +22,6 @@ import org.locationtech.udig.project.StyleContent;
 
 import org.eclipse.core.runtime.IProgressMonitor;
 import org.eclipse.ui.IMemento;
-import org.geotools.styling.Style;
 
 /**
  * Used to indicate if we are caching content (in memory or otherwise).
