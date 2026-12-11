@@ -25,6 +25,7 @@ import org.eclipse.ui.IWorkbenchWindow;
 import org.eclipse.ui.PlatformUI;
 import org.junit.After;
 import org.junit.Before;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.locationtech.udig.tool.info.internal.InfoView2;
 
@@ -68,6 +69,8 @@ public class InfoView2Test {
         }
     }
 
+    @Ignore("SWT 4.23 cannot create the browser where only WebKitGTK 4.1 is installed (current Linux " //$NON-NLS-1$
+            + "distributions): enable again with a newer Eclipse target platform") //$NON-NLS-1$
     @Test
     public void testInformationViewCreatesItsControls() throws Exception {
         view = page.showView(InfoView2.VIEW_ID);
