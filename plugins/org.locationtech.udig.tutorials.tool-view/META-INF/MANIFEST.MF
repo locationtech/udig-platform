@@ -19,5 +19,5 @@ Require-Bundle: org.eclipse.ui,
  org.locationtech.udig.style.sld,
  org.locationtech.udig.mapgraphic
 Bundle-ActivationPolicy: lazy
-Bundle-RequiredExecutionEnvironment: JavaSE-11
+Bundle-RequiredExecutionEnvironment: JavaSE-17
 Export-Package: org.locationtech.udig.tutorials.toolview

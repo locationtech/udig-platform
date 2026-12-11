@@ -10,5 +10,5 @@ Eclipse-RegisterBuddy: org.locationtech.udig.libs,
  org.locationtech.udig.catalog.oracle
 Require-Bundle: org.locationtech.udig.libs,
  org.locationtech.udig.catalog.oracle
-Bundle-RequiredExecutionEnvironment: JavaSE-11
+Bundle-RequiredExecutionEnvironment: JavaSE-17
 Eclipse-BundleShape: dir

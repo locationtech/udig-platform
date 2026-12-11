@@ -6,5 +6,5 @@ Bundle-Version: 3.0.0.qualifier
 Bundle-Vendor: udig.refractions.net
 Require-Bundle: org.junit;bundle-version="[4.0.0,5.0.0)"
 Bundle-ActivationPolicy: lazy
-Bundle-RequiredExecutionEnvironment: JavaSE-11
+Bundle-RequiredExecutionEnvironment: JavaSE-17
 Fragment-Host: org.locationtech.udig.socket
