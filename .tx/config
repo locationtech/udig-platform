@@ -527,11 +527,6 @@ file_filter = plugins/org.locationtech.udig.image.georeferencing/src/org/locatio
 source_file = plugins/org.locationtech.udig.image.georeferencing/src/org/locationtech/udig/image/georeferencing/internal/i18n/messages.properties
 source_lang = en
 
-[udig.udig_omsbox-messages]
-file_filter = plugins/org.locationtech.udig.omsbox/src/i18n/omsbox/messages_<lang>.properties
-source_file = plugins/org.locationtech.udig.omsbox/src/i18n/omsbox/messages.properties
-source_lang = en
-
 [udig.udig_style_advanced-messages]
 file_filter = plugins/org.locationtech.udig.style.advanced/src/org/locationtech/udig/style/advanced/internal/messages_<lang>.properties
 source_file = plugins/org.locationtech.udig.style.advanced/src/org/locationtech/udig/style/advanced/internal/messages.properties
@@ -560,9 +555,4 @@ source_lang = en
 [udig.udig_catalog_geotools-plugin]
 file_filter = plugins/org.locationtech.udig.catalog.geotools/plugin_<lang>.properties
 source_file = plugins/org.locationtech.udig.catalog.geotools/plugin.properties
-source_lang = en
-
-[udig.udig_jconsole-plugin]
-file_filter = plugins/org.locationtech.udig.jconsole/src/org/locationtech/udig/jconsole/JavaEditorMessages_<lang>.properties
-source_file = plugins/org.locationtech.udig.jconsole/src/org/locationtech/udig/jconsole/JavaEditorMessages.properties
 source_lang = en
