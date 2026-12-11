@@ -163,7 +163,7 @@ public class LoggingSupport {
     public static void trace(Plugin plugin, String traceID, Class<?> caller, String message,
             Throwable e) {
         if (isDebugging(plugin, traceID)) {
-            trace(plugin, traceID, caller, message, e);
+            trace(plugin, caller, message, e);
         }
     }
 

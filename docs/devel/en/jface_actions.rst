@@ -206,7 +206,7 @@ Then create the ZoomToLayer class that implements IViewActionDelegate
                        }
                    });
             } catch (Exception e) {
-                CorePlugin.log(ProjectUIPlugin.getDefault(), e);
+                LoggingSupport.log(ProjectUIPlugin.getDefault(), e);
             }
         }
 
