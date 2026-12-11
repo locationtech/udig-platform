@@ -38,44 +38,33 @@ Here you can see the debug and debug/rendering options in the Run... dialog:
 That is really all that is required, but there are some recommendations to make using tracing
 easier.
 
-Plugin class
-^^^^^^^^^^^^
+LoggingSupport
+^^^^^^^^^^^^^^
 
-Static isDebugging method:
+There is no need to add your own ``isDebugging`` or ``trace`` methods to your Plugin class.
+The ``LoggingSupport`` class of the **org.locationtech.udig.core** bundle (package
+``org.locationtech.udig.core.logging``) provides them for every bundle. Just add the bundle
+to your ``Require-Bundle`` (or the package to your ``Import-Package``) in the MANIFEST.MF
+and pass the Plugin of your bundle as first parameter.
 
-In your Plugin class, add this method:
+``LoggingSupport.isDebugging( plugin, trace )``
+    Performs the Platform.getDebugOption true check on the provided trace. Returns true only if
+    debugging is enabled for the plug-in (``org.ossim.renderer/debug=true``) **and** the trace
+    option itself is "true".
 
-::
+``LoggingSupport.trace( plugin, message, e )``
+    Outputs a message or an Exception to the standard output if the plug-in is debugging.
 
-    /**
-         * Performs the Platform.getDebugOption true check on the provided trace
-         *
-         * @param trace constant, defined in the Trace class
-         * @return true if -debug is on for this plugin 
-         */
-        public static boolean isDebugging( final String trace ){
-            return getDefault().isDebugging() &&
-                "true".equalsIgnoreCase(Platform.getDebugOption(trace)); //$NON-NLS-1$    
-        }
+``LoggingSupport.trace( plugin, caller, message, e )``
+    Same as above, the simple name of the caller class is added to the message.
 
-Static trace method:
+``LoggingSupport.trace( plugin, traceID, caller, message, e )``
+    Same as above, but only if the trace option ``traceID`` (see below) is enabled, too.
 
-In your Plugin class, also add a method that provides a mechanism for tracing:
-
-::
-
-    /**
-         * Outputs a message or an Exception if the current plug-in is debugging.
-         * 
-         * @param message if not null, message will be sent to standard out
-         * @param e if not null, e.printStackTrace() will be called.
-         */
-        public static void trace( String message, Throwable e) {
-            if( getDefault().isDebugging() ) {
-                if( message != null ) System.out.println( message );
-                if( e != null ) e.printStackTrace();
-            }
-        }
+.. note::
+   Older bundles still have static ``log``, ``trace`` and ``isDebugging`` methods in their
+   Plugin or Activator class (for example ``ProjectPlugin.isDebugging( trace )``). Some of them
+   are marked as ``@deprecated``. Do not copy this pattern, use ``LoggingSupport`` instead.
 
 Trace contants class
 ^^^^^^^^^^^^^^^^^^^^
@@ -94,7 +83,7 @@ Create a constants class for your tracing constants. I used
      * Sample use:<pre><code>
      * import static org.ossim.renderer.Trace.RENDERING;
      * 
-     * if( RendererPlugin.isDebugging( RENDERING ) ){
+     * if( LoggingSupport.isDebugging( RendererPlugin.getDefault(), RENDERING ) ){
      *      System.out.println( "your message here" );
      * }
      * </code></pre>
@@ -114,10 +103,20 @@ That's it. Now you can use it:
 ::
 
     int width = Math.abs(max.x - min.x);
-          int height = Math.abs(max.y - min.y);
-                
-          if (RendererPlugin.isDebugging(Trace.RENDERING)) {
-              System.out.println("Width: " + width + ", height: " + height);
-          }
+    int height = Math.abs(max.y - min.y);
+
+    if (LoggingSupport.isDebugging(RendererPlugin.getDefault(), Trace.RENDERING)) {
+        System.out.println("Width: " + width + ", height: " + height);
+    }
+
+Or, if you just want to write a message to the standard output while the trace option is enabled:
+
+::
+
+    LoggingSupport.trace(RendererPlugin.getDefault(), Trace.RENDERING, getClass(),
+            "Width: " + width + ", height: " + height, null);
+
+To write messages that are always visible in the Error Log View, see
+:doc:`coding_conventions` (Logging in Bundles).
 
 .. |image0| image:: /images/plugin_debug_and_tracing_support/tracing.jpg
