@@ -11,6 +11,5 @@ Require-Bundle: org.eclipse.core.runtime;visibility:=reexport,
  org.junit;bundle-version="[4.0.0,5.0.0)";visibility:=reexport,
  org.locationtech.udig.catalog;visibility:=reexport,
  org.locationtech.udig.catalog.rasterings,
- org.mockito.mockito-core;bundle-version="4.8.1",
- net.bytebuddy.byte-buddy;bundle-version="1.12.18",
- org.objenesis;bundle-version="3.3.0"
+ org.mockito.mockito-core;bundle-version="5.25.0",
+ net.bytebuddy.byte-buddy;bundle-version="1.18.17"
