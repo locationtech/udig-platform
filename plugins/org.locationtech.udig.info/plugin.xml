@@ -66,19 +66,14 @@
             id="org.locationtech.udig.info.property.infoPage"
             name="%infoPage.name">
          <enabledWhen>
-            <and>
-               <or>
-                  <instanceof
-                        value="org.locationtech.udig.catalog.IGeoResource">
-                  </instanceof>
-                  <adapt
-                        type="org.locationtech.udig.catalog.IGeoResource">
-                  </adapt>
-               </or>
+            <!-- the resource itself or the resource of a layer: the property tester is
+                 registered for IResolve, so the test must run on the adapted object -->
+            <adapt
+                  type="org.locationtech.udig.catalog.IGeoResource">
                <test
                      property="org.locationtech.udig.catalog.featureSource">
                </test>
-            </and>
+            </adapt>
          </enabledWhen>
       </page>
    </extension>
