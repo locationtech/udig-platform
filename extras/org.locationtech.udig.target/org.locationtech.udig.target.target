@@ -93,10 +93,6 @@
 <repository location="https://download.eclipse.org/tools/orbit/downloads/drops/R20180330011457/repository/"/>
 </location>
 <location includeAllPlatforms="false" includeConfigurePhase="false" includeMode="slicer" includeSource="true" type="InstallableUnit">
-<unit id="net.bytebuddy.byte-buddy" version="1.9.0.v20181107-1410"/>
-<unit id="net.bytebuddy.byte-buddy-agent" version="1.9.0.v20181106-1534"/>
-<unit id="org.mockito" version="2.23.0.v20200310-1642"/>
-<unit id="org.objenesis" version="2.6.0.v20180420-1519"/>
 <unit id="com.sun.jna" version="4.5.1.v20190425-1842"/>
 <unit id="com.sun.jna.platform" version="4.5.1.v20190425-1842"/>
 <unit id="com.google.guava" version="27.1.0.v20190517-1946"/>
@@ -131,6 +127,28 @@
 <unit id="org.apache.commons.io" version="2.6.0.v20190123-2029"/>
 <unit id="org.apache.xml.resolver" version="1.2.0.v201005080400"/>
 <repository location="https://download.eclipse.org/tools/orbit/downloads/drops/R20201130205003/repository/"/>
+</location>
+<location includeSource="true" missingManifest="error" type="Maven">
+<dependencies>
+<dependency>
+<groupId>org.mockito</groupId>
+<artifactId>mockito-core</artifactId>
+<version>5.25.0</version>
+<type>jar</type>
+</dependency>
+<dependency>
+<groupId>net.bytebuddy</groupId>
+<artifactId>byte-buddy</artifactId>
+<version>1.18.17</version>
+<type>jar</type>
+</dependency>
+<dependency>
+<groupId>net.bytebuddy</groupId>
+<artifactId>byte-buddy-agent</artifactId>
+<version>1.18.17</version>
+<type>jar</type>
+</dependency>
+</dependencies>
 </location>
 </locations>
 </target>
