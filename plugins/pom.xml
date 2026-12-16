@@ -121,6 +121,7 @@
         <module>org.locationtech.udig.style.tests</module>
         <module>org.locationtech.udig.tool.default.tests</module>
         <module>org.locationtech.udig.tool.edit.tests</module>
+        <module>org.locationtech.udig.tool.measure.tests</module>
         <module>org.locationtech.udig.tool.select.tests</module>
         <module>org.locationtech.udig.tools.tests</module>
         <module>org.locationtech.udig.ui.tests</module>
