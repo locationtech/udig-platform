@@ -49,6 +49,36 @@ A common scenario is logging in case of an exception shown as follows:
 The first parameter is the Plugin of the bundle to create log-entries for. A message without a Throwable just creates an **INFO** entry
 in Error Log View. Throwable is a **WARNING** whereas any other Exception is reported as an **ERROR**.
 
+Do not add your own static ``log`` methods to the Plugin or Activator class of a bundle, and do not
+use such methods of other bundles if they are marked as ``@deprecated``. ``LoggingSupport`` does the same
+for every bundle. If you already have a ``org.eclipse.core.runtime.IStatus``, pass it directly:
+
+.. code-block:: java
+
+    LoggingSupport.log(PluginImplementation.getDefault(), status);
+
+Tracing in Bundles
+------------------
+Messages that are only useful for developers should not be written to the Error Log View, but be
+traced. Tracing is only active if debugging is enabled for the bundle in the *Tracing* tab of the
+Run/Debug dialog (see :doc:`plugin_debug_and_tracing_support`). Again, use the ``LoggingSupport``-class
+of the core bundle, with the Plugin of your bundle as first parameter:
+
+.. code-block:: java
+
+    // written to standard output, if debugging is enabled for the bundle
+    LoggingSupport.trace(PluginImplementation.getDefault(), getClass(), "doing something", null);
+
+    // written to standard output, if the trace option "PluginId/debug/dnd" is true as well
+    LoggingSupport.trace(PluginImplementation.getDefault(), Trace.DND, getClass(), "dropped " + data, null);
+
+    // to guard more expensive code
+    if (LoggingSupport.isDebugging(PluginImplementation.getDefault(), Trace.DND)) {
+        // collect and print trace information
+    }
+
+The trace options (for example ``Trace.DND``) are constants for the entries of the ``.options`` file of the bundle.
+
 Example Checklist for an Import Wizard
 --------------------------------------
 
