@@ -18,15 +18,15 @@ Updated Runtime: Java 17
 
 **Java 17 is required to build and run uDig**, Java 8 and Java 11 are not supported anymore. The update was done in two steps:
 
-* **Java 11** (`#686 <https://github.com/locationtech/udig-platform/pull/686>`_): uDig has been updated to Eclipse Platform Release 2022-03 and Tycho 2.7.5. Java Advanced Imaging and ImageIO are shipped as bundles with uDig.
-* **Java 17**: uDig is compiled for and requires Java 17. The test dependencies have been updated to versions supporting Java 17: Mockito 4.8.1, ByteBuddy 1.12.18, Objenesis 3.3.0 and JNA 5.12.1 (from Eclipse Orbit 2023-03).
+* **Java 11** (`#686 <https://github.com/locationtech/udig-platform/pull/686>`_): uDig has been updated to Eclipse Platform Release 2022-03 and Tycho 2.7.5. Java Advanced Imaging and ImageIO are shipped as bundles with uDig. The tests use Mockito 5.25.0 and ByteBuddy 1.18.17 (`#701 <https://github.com/locationtech/udig-platform/pull/701>`_).
+* **Java 17**: uDig is compiled for and requires Java 17. The test dependency JNA has been updated to 5.12.1 (from Eclipse Orbit 2023-03), a version supporting Java 17.
 
 Updated 3rd-party Dependencies
 ------------------------------
 
 * Eclipse Platform Release 2022-03 (previously 2019-03)
 * Tycho 2.7.5 (previously 1.6.0)
-* Mockito 4.8.1, ByteBuddy 1.12.18, Objenesis 3.3.0 and JNA 5.12.1 for tests
+* Mockito 5.25.0, ByteBuddy 1.18.17 and JNA 5.12.1 for tests
 
 .. _what_is_new_3_0_upgrade_notes:
 
@@ -41,7 +41,7 @@ The uDig API is the same as in uDig 2.3, so applications and plug-ins based on t
 * **Java Advanced Imaging and ImageIO** are shipped as bundles with uDig, a Java installation with JAI and ImageIO installed into the JRE is not required anymore.
 * **Internal Eclipse APIs** might have been changed or removed with Eclipse 2022-03. For example ``org.eclipse.ui.internal.dialogs.DialogUtil.removeAccel(String)`` does not exist anymore, use ``org.eclipse.jface.action.LegacyActionTools.removeMnemonics(String)`` instead.
 * ``org.eclipse.core.runtime.Status`` created without message now uses the message of the given exception instead of an empty string.
-* **Tests using Mockito** need Mockito 4: the bundle is called ``org.mockito.mockito-core`` instead of ``org.mockito``. Mockito 2 and ByteBuddy 1.9 cannot create mocks on Java 17.
+* **Tests using Mockito** need Mockito 4 or newer (uDig uses Mockito 5.25.0): the bundle is called ``org.mockito.mockito-core`` instead of ``org.mockito``. Mockito 2 and ByteBuddy 1.9 cannot create mocks on Java 17.
 
 If you build your application with Tycho, please consider the following changes when updating from Tycho 1.x to Tycho 2.7.5:
 
