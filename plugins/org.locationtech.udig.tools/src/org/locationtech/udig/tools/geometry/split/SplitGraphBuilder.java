@@ -3,7 +3,7 @@
  * (C) 2012, Refractions Research Inc.
  * (C) 2006, Axios Engineering S.L. (Axios)
  * (C) 2006, County Council of Gipuzkoa, Department of Environment and Planning
- * 
+ *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v1.0
  * (http://www.eclipse.org/legal/epl-v10.html), and the Axios BSD
@@ -29,32 +29,32 @@ import org.locationtech.jts.geom.MultiLineString;
 import org.locationtech.jts.geom.Point;
 import org.locationtech.jts.geom.Polygon;
 import org.locationtech.jts.geomgraph.PlanarGraph;
-import org.locationtech.jts.geomgraph.Position;
+import org.locationtech.jts.geom.Position;
 
 import org.locationtech.udig.tools.geometry.internal.util.GeometryList;
 
 /**
- * A {@link PlanarGraph} that builds itself from a {@link Polygon} and a {@link LineString split
- * line}.
+ * A {@link PlanarGraph} that builds itself from a {@link Polygon} and a {@link LineString split line}.
  * <p>
  * The resulting graph will have the following characteristics:
  * <ul>
- * <li>It will contain as many edges as lineStrings in the boundary of the intersection geometry
- * between the polygon and the splitting line string.
+ * <li>It will contain as many edges as lineStrings in the boundary of the intersection geometry between the polygon and
+ * the splitting line string.
  * <li>All edges will be labeled {@link Location#BOUNDARY} at {@link Position#ON}</li>
  * <li>The edges from the polygon's exterior ring will be labeled {@link Location#EXTERIOR} at the
  * {@link Position#LEFT}, {@link Location#INTERIOR} at {@link Position#RIGHT}</li>
- * <li>The edges from the polygon's holes will be labeled {@link Location#INTERIOR} at the
- * {@link Position#LEFT}, {@link Location#EXTERIOR} at {@link Position#RIGHT}</li>
+ * <li>The edges from the polygon's holes will be labeled {@link Location#INTERIOR} at the {@link Position#LEFT},
+ * {@link Location#EXTERIOR} at {@link Position#RIGHT}</li>
  * </ul>
  * <p>
- * Note the provided polygon may result modified as the result of {@link Polygon#normalize()}, which
- * is called in order to ensure proper orientation of the shell and holes.
+ * Note the provided polygon may result modified as the result of {@link Polygon#normalize()}, which is called in order
+ * to ensure proper orientation of the shell and holes.
  * </p>
  * </p>
- * 
+ *
  * @author Mauricio Pazos (www.axios.es)
  * @author Aritz Davila (www.axios.es)
+ *
  * @since 1.1.0
  */
 class SplitGraphBuilder {
@@ -69,15 +69,16 @@ class SplitGraphBuilder {
 
     public String toString() {
 
-        return this.usefulSplitLineBuilder.getClass().getName()
-                + ":" + this.usefulSplitLineBuilder.toString(); //$NON-NLS-1$
+        return this.usefulSplitLineBuilder.getClass().getName() + ":" + this.usefulSplitLineBuilder.toString(); //$NON-NLS-1$
     }
 
     /**
      * Constructor for split graph.
-     * 
-     * @param polygon The polygon to analyze.
-     * @param splitter The split line.
+     *
+     * @param polygon
+     *            The polygon to analyze.
+     * @param splitter
+     *            The split line.
      */
     public SplitGraphBuilder(final Polygon polygon, final UsefulSplitLineBuilder splitLine) {
 
@@ -91,7 +92,7 @@ class SplitGraphBuilder {
 
     /**
      * Build the graph using the given polygon and the split line.
-     * 
+     *
      * @return this builder
      */
     public SplitGraphBuilder build() {
@@ -116,7 +117,7 @@ class SplitGraphBuilder {
      * <pre>
      * Build the graph using the given polygon and the split line.
      * &lt;code&gt;
-     *                             
+     *
      *                  +----------o-----------+
      *                  |          |           |
      *                  |          |           |
@@ -127,15 +128,17 @@ class SplitGraphBuilder {
      *                  |    o__\__o_____|     |
      *                  |       /  |           |
      *                 /|\        /|\          |
-     *                  o__________o___________| 
-     *                                        
-     *                             
+     *                  o__________o___________|
+     *
+     *
      * &lt;/code&gt;
      * </pre>
-     * 
-     * @param utilSplitLine the part of split line that can be used to split the polygon
-     * @param polygon the polygon to be split
-     * 
+     *
+     * @param utilSplitLine
+     *            the part of split line that can be used to split the polygon
+     * @param polygon
+     *            the polygon to be split
+     *
      */
     private void buildGraph(final Geometry utilSplitLine, final Polygon polygon) {
 
@@ -156,7 +159,7 @@ class SplitGraphBuilder {
 
     /**
      * split intersection segments have interior location at both left and right
-     * 
+     *
      * @param utilSplitLine
      * @param polygon
      * @param holesList
@@ -174,17 +177,18 @@ class SplitGraphBuilder {
         }
 
         // use the same input used to create hole edges
-        Geometry holeCollection = intersectingLineStrings.getFactory().createMultiLineString(
-                holesList.toArray(new LineString[holesList.size()]));
+        Geometry holeCollection = intersectingLineStrings.getFactory()
+                .createMultiLineString(holesList.toArray(new LineString[holesList.size()]));
         Geometry holeGeometries = holeCollection.difference(utilSplitLine);
-        insertEdge(intersectingLineStrings, holeGeometries, Location.BOUNDARY, Location.INTERIOR,
-                Location.INTERIOR);
+        insertEdge(intersectingLineStrings, holeGeometries, Location.BOUNDARY, Location.INTERIOR, Location.INTERIOR);
     }
 
     /**
      * Only return the lines contained on the given geometry, the non lines geometry are rejected.
-     * 
-     * @param geometry Intersection geometry between split line and source geometry.
+     *
+     * @param geometry
+     *            Intersection geometry between split line and source geometry.
+     *
      * @return The valid geometries needed for the graph, those are lines and multiLines.
      */
     private Geometry filterLineString(Geometry geometry) {
@@ -211,7 +215,7 @@ class SplitGraphBuilder {
 
     /**
      * hole segments oriented CCW means interior at the left, exterior at the right
-     * 
+     *
      * @param holesList
      */
     private void addHolesInCCW(List<Geometry> holesList) {
@@ -221,7 +225,7 @@ class SplitGraphBuilder {
 
     /**
      * shell segments oriented CW means exterior at the left, interior at the right;
-     * 
+     *
      * @param shellList
      */
     private void addShellInCW(List<Geometry> shellList) {
@@ -229,11 +233,12 @@ class SplitGraphBuilder {
     }
 
     /**
-     * Makes a List using the polygon shell (hull) and the lineString that are common to polygon
-     * shell and intersection edges.
-     * 
+     * Makes a List using the polygon shell (hull) and the lineString that are common to polygon shell and intersection
+     * edges.
+     *
      * @param polygon
      * @param utilSplitLine
+     *
      * @return a list with the shell and the common edges
      */
     private List<Geometry> makeShellGeometryList(final Polygon polygon, final Geometry utilSplitLine) {
@@ -255,12 +260,11 @@ class SplitGraphBuilder {
     }
 
     /**
-     * Adds the geometries present in the intersection result if they are {@link LineString} into
-     * the geometry list
-     * 
+     * Adds the geometries present in the intersection result if they are {@link LineString} into the geometry list
+     *
      * @param intersectResult
      * @param geometryList
-     * 
+     *
      * @return the geometry list updated with the geometries intersection
      */
     private List<Geometry> addLinesInCommon(Geometry intersectResult, List<Geometry> geometryList) {
@@ -275,8 +279,7 @@ class SplitGraphBuilder {
                         geometryList.add(part);
                     }
                 }
-            } else if (intersectResult instanceof LineString
-                    || intersectResult instanceof MultiLineString) {
+            } else if (intersectResult instanceof LineString || intersectResult instanceof MultiLineString) {
                 geometryList.add(intersectResult);
             }
         }
@@ -285,17 +288,20 @@ class SplitGraphBuilder {
 
     /**
      * Makes a list of polygon holes that intersect with the split line.
-     * 
-     * @param polygonHolesArray polygon holes
-     * @param utilSplitLine Line or MultiLine
+     *
+     * @param polygonHolesArray
+     *            polygon holes
+     * @param utilSplitLine
+     *            Line or MultiLine
+     *
      * @return a List of holes
      */
     private List<Geometry> makeHoleGeometryList(final List<LineString> polygonHolesArray,
             final Geometry utilSplitLine) {
 
         GeometryFactory factory = this.polygon.getFactory();
-        Geometry holeCollection = factory.createMultiLineString(polygonHolesArray
-                .toArray(new LineString[polygonHolesArray.size()]));
+        Geometry holeCollection = factory
+                .createMultiLineString(polygonHolesArray.toArray(new LineString[polygonHolesArray.size()]));
         Geometry nodedHoles = holeCollection.difference(utilSplitLine);
         List<Geometry> geometriesBelongHole = new ArrayList<Geometry>();
         geometriesBelongHole.add(nodedHoles);
@@ -309,13 +315,13 @@ class SplitGraphBuilder {
 
     /**
      * Make a list of holes involved in the split operation
-     * 
+     *
      * @param polygon
      * @param nonSplitRings
+     *
      * @return the holes involved in the split operation
      */
-    private List<LineString> makeValidSplitHoles(final Polygon polygon,
-            Set<LinearRing> nonSplitRings) {
+    private List<LineString> makeValidSplitHoles(final Polygon polygon, Set<LinearRing> nonSplitRings) {
 
         List<LineString> holesArray = new GeometryList<LineString>();
 
@@ -333,14 +339,18 @@ class SplitGraphBuilder {
 
     /**
      * Each edge will be built with 2 coordinates.
-     * 
-     * @param intersectingLineStrings The geometry which edges will be based on.
-     * @param onLoc position for ON.
-     * @param leftLoc position for LEFT.
-     * @param rightLoc position for RIGHT.
+     *
+     * @param intersectingLineStrings
+     *            The geometry which edges will be based on.
+     * @param onLoc
+     *            position for ON.
+     * @param leftLoc
+     *            position for LEFT.
+     * @param rightLoc
+     *            position for RIGHT.
      */
-    private void insertEdge(final Geometry intersectingLineStrings, final Geometry holeGeometries,
-            final int onLoc, final int leftLoc, final int rightLoc) {
+    private void insertEdge(final Geometry intersectingLineStrings, final Geometry holeGeometries, final int onLoc,
+            final int leftLoc, final int rightLoc) {
 
         for (int i = 0; i < intersectingLineStrings.getNumGeometries(); i++) {
 
@@ -349,15 +359,13 @@ class SplitGraphBuilder {
             if ((intersectingSegment.getNumPoints() == 2) && !holeGeometries.isEmpty()) {
                 // special case, when the line has 2 coordinates and
                 // its orientation can't be calculated because it hasn't.
-                intersectingSegment = adjustSegmentToHoleDirection(intersectingSegment,
-                        holeGeometries);
+                intersectingSegment = adjustSegmentToHoleDirection(intersectingSegment, holeGeometries);
             }
 
             Coordinate[] coords = intersectingSegment.getCoordinates();
             for (int j = 0; j < coords.length - 1; j++) {
 
-                final SplitEdge edge = SplitEdge.newInstance(coords[j], coords[j + 1], onLoc,
-                        leftLoc, rightLoc);
+                final SplitEdge edge = SplitEdge.newInstance(coords[j], coords[j + 1], onLoc, leftLoc, rightLoc);
 
                 // add the list that only contains one edge because it will
                 // create 2 directedEdge.
@@ -367,14 +375,15 @@ class SplitGraphBuilder {
     }
 
     /**
-     * Checks if the intersecting segment intersects with a hole in two points. In that case, the
-     * segment might be adjusted following the orientation of the intersected hole.
-     * 
-     * @param intersectingSegment this segment that could intersect with a hole
-     * @param holeGeometries the polygon hole list
+     * Checks if the intersecting segment intersects with a hole in two points. In that case, the segment might be
+     * adjusted following the orientation of the intersected hole.
+     *
+     * @param intersectingSegment
+     *            this segment that could intersect with a hole
+     * @param holeGeometries
+     *            the polygon hole list
      */
-    private LineString adjustSegmentToHoleDirection(final Geometry intersectingSegment,
-            final Geometry holeGeometries) {
+    private LineString adjustSegmentToHoleDirection(final Geometry intersectingSegment, final Geometry holeGeometries) {
 
         LineString intersectedHole = intersectionHole(intersectingSegment, holeGeometries);
 
@@ -415,8 +424,7 @@ class SplitGraphBuilder {
         while (true) {
             Geometry intersection = intersectionWithSegment(holeCoords, j, intersectingSegment);
 
-            if (intersection instanceof Point
-                    && !intersection.getCoordinate().equals2D(firstIntersection)) {
+            if (intersection instanceof Point && !intersection.getCoordinate().equals2D(firstIntersection)) {
                 secondIntersection = intersection.getCoordinate();
                 ring.add(secondIntersection);
                 // close the ring
@@ -454,14 +462,13 @@ class SplitGraphBuilder {
 
     /**
      * Finds the hole that intersects in two points with the the segment.
-     * 
+     *
      * @param splitLineSegment
      * @param holeGeometries
-     * 
+     *
      * @return the hole that intersect with the segment, null in other case
      */
-    private LineString intersectionHole(final Geometry splitLineSegment,
-            final Geometry holeGeometries) {
+    private LineString intersectionHole(final Geometry splitLineSegment, final Geometry holeGeometries) {
 
         List<LineString> holeList = convertHolesGeometriesToHoleList(holeGeometries);
 
@@ -480,8 +487,9 @@ class SplitGraphBuilder {
 
     /**
      * converts the collection of holes (LineString) to a List of String
-     * 
+     *
      * @param holeGeometries
+     *
      * @return List of holes as LineString
      */
     private List<LineString> convertHolesGeometriesToHoleList(final Geometry holeGeometries) {
@@ -498,19 +506,19 @@ class SplitGraphBuilder {
         return holeList;
     }
 
-    private LineString createAdjustedSegment(final Coordinate firstIntersection,
-            final Coordinate secondIntersection, final GeometryFactory factory) {
+    private LineString createAdjustedSegment(final Coordinate firstIntersection, final Coordinate secondIntersection,
+            final GeometryFactory factory) {
 
-        Coordinate[] adjustedSegmentCoords = new Coordinate[] { firstIntersection,
-                secondIntersection };
+        Coordinate[] adjustedSegmentCoords = new Coordinate[] { firstIntersection, secondIntersection };
 
         return factory.createLineString(adjustedSegmentCoords);
     }
 
     /**
      * Check if it's CW.
-     * 
+     *
      * @param linearRing
+     *
      * @return true if the ring has a clock wise orientation
      */
     private boolean isCW(final LinearRing linearRing) {
@@ -520,8 +528,7 @@ class SplitGraphBuilder {
         return !Orientation.isCCW(ringCoord);
     }
 
-    private Geometry intersectionWithSegment(Coordinate[] holeCoords, int i,
-            Geometry intersectingSegment) {
+    private Geometry intersectionWithSegment(Coordinate[] holeCoords, int i, Geometry intersectingSegment) {
 
         Coordinate[] holeSegmentCoord = new Coordinate[] { holeCoords[i], holeCoords[i + 1] };
 
@@ -535,7 +542,7 @@ class SplitGraphBuilder {
 
     /**
      * The set of rings that have not suffered split
-     * 
+     *
      * @return a list of rings
      */
     public Set<LinearRing> getNonSplitRings() {
@@ -544,7 +551,7 @@ class SplitGraphBuilder {
 
     /**
      * The resultant of {@link #build()} method.
-     * 
+     *
      * @return The built graph
      */
     public Graph getResultantGraph() {

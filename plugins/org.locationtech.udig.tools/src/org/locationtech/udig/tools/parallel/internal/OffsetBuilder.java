@@ -29,22 +29,22 @@ import org.locationtech.jts.geom.LineSegment;
 import org.locationtech.jts.geom.LineString;
 import org.locationtech.jts.geom.Point;
 import org.locationtech.jts.geom.PrecisionModel;
-import org.locationtech.jts.geomgraph.Position;
+import org.locationtech.jts.geom.Position;
 import org.locationtech.udig.tools.geometry.internal.util.GeometryUtil;
 
 /**
  * Responsible of calculating the parallel curve.
  *
- * Receives input coordinates, start position and offset position. Calculate the parallel curve also
- * called the offset curve.
+ * Receives input coordinates, start position and offset position. Calculate the parallel curve also called the offset
+ * curve.
  *
  * Input coordinates: An array with the coordinates of the geometry.
  *
- * Start position: The position of where a click have been done, based on the direction of the line.
- * It will be RIGHT or LEFT.
+ * Start position: The position of where a click have been done, based on the direction of the line. It will be RIGHT or
+ * LEFT.
  *
- * Offset position: Based on the reference line, the position of the parallel curve, that means, if
- * it's inside or outside the reference line.
+ * Offset position: Based on the reference line, the position of the parallel curve, that means, if it's inside or
+ * outside the reference line.
  * </pre>
  *
  * </p>
@@ -120,9 +120,10 @@ public class OffsetBuilder {
      *
      * </p>
      *
-     * @param offsetPosition The position of the offset(outside curve or inside).
-     * @param startPosition The position of the offset respect the segment and its direction(Left or
-     *        right).
+     * @param offsetPosition
+     *            The position of the offset(outside curve or inside).
+     * @param startPosition
+     *            The position of the offset respect the segment and its direction(Left or right).
      */
     public OffsetBuilder(OffsetPosition offsetPosition, int startPosition, double errorMargin) {
 
@@ -134,13 +135,13 @@ public class OffsetBuilder {
     }
 
     /**
-     * This method handles single points as well as lines. Lines are assumed to <b>not</b> be closed
-     * (the function will not fail for closed lines, but will generate superfluous line caps).
+     * This method handles single points as well as lines. Lines are assumed to <b>not</b> be closed (the function will
+     * not fail for closed lines, but will generate superfluous line caps).
      *
      * @return a List of Coordinate[]
      */
-    public List<Geometry> getLineCurve(Coordinate[] inputPts, double distance,
-            GeometryFactory geometryFactory) throws IllegalArgumentException {
+    public List<Geometry> getLineCurve(Coordinate[] inputPts, double distance, GeometryFactory geometryFactory)
+            throws IllegalArgumentException {
 
         List<Coordinate> coordList = new ArrayList<>();
         List<Geometry> resultGeom = new ArrayList<>();
@@ -192,16 +193,21 @@ public class OffsetBuilder {
      *
      * Apply all the post-operations to the preBuild geometry.
      *
-     * @param coordList The list off coordinates calculated during the computeParallelCurve
-     *        (preBuild geometry).
-     * @param gf GeometryFactory.
-     * @param sourceList Original geometry's coordinates.
-     * @param isClosed True if the result geometry will be a closed geometry.
-     * @param resultGeom The list of the resultan geometries.
+     * @param coordList
+     *            The list off coordinates calculated during the computeParallelCurve (preBuild geometry).
+     * @param gf
+     *            GeometryFactory.
+     * @param sourceList
+     *            Original geometry's coordinates.
+     * @param isClosed
+     *            True if the result geometry will be a closed geometry.
+     * @param resultGeom
+     *            The list of the resultan geometries.
+     *
      * @return The final list with the resultant geometries.
      */
-    private List<Geometry> postBuild(List<Coordinate> coordList, GeometryFactory gf,
-            List<Coordinate> sourceList, boolean isClosed, List<Geometry> resultGeom) {
+    private List<Geometry> postBuild(List<Coordinate> coordList, GeometryFactory gf, List<Coordinate> sourceList,
+            boolean isClosed, List<Geometry> resultGeom) {
 
         Map<Integer, List<DataSegmentIntersection>> intersectionData = null;
 
@@ -212,8 +218,7 @@ public class OffsetBuilder {
         intersectionData = intersectsWithOffset(preBuildGeom, gf, coordList);
 
         // TODO change the name ???.
-        OffsetOrientationAnalyzer ori = new OffsetOrientationAnalyzer(coordList, gf, sourceList,
-                intersectionData);
+        OffsetOrientationAnalyzer ori = new OffsetOrientationAnalyzer(coordList, gf, sourceList, intersectionData);
 
         if (isClosed) {
             resultGeom = ori.discardClosed();
@@ -224,16 +229,16 @@ public class OffsetBuilder {
     }
 
     /**
-     * Using the offsetList, mount lines that will intersect with the preBuild geometry. The result
-     * of that intersection, if it's a point, multiPoint or geomCollection, it will be stored for
-     * later usage.
+     * Using the offsetList, mount lines that will intersect with the preBuild geometry. The result of that
+     * intersection, if it's a point, multiPoint or geomCollection, it will be stored for later usage.
      *
      * @param preBuild
      * @param gf
-     * @param coordList Raw result of the builder.
+     * @param coordList
+     *            Raw result of the builder.
      */
-    private Map<Integer, List<DataSegmentIntersection>> intersectsWithOffset(Geometry preBuild,
-            GeometryFactory gf, List<Coordinate> coordList) {
+    private Map<Integer, List<DataSegmentIntersection>> intersectsWithOffset(Geometry preBuild, GeometryFactory gf,
+            List<Coordinate> coordList) {
 
         Map<Integer, List<DataSegmentIntersection>> pointsList = new LinkedHashMap<>();
         Iterator<Entry<LineSegment, LineSegment>> iterator = offsetList.entrySet().iterator();
@@ -261,11 +266,11 @@ public class OffsetBuilder {
      * @param gf
      * @param preBuild
      * @param index
+     *
      * @return
      */
-    private List<DataSegmentIntersection> getRelationData(
-            Iterator<Entry<LineSegment, LineSegment>> iterator, GeometryFactory gf,
-            Geometry preBuild, int index) {
+    private List<DataSegmentIntersection> getRelationData(Iterator<Entry<LineSegment, LineSegment>> iterator,
+            GeometryFactory gf, Geometry preBuild, int index) {
 
         List<DataSegmentIntersection> relationSegmIntersect = new ArrayList<>();
 
@@ -278,14 +283,13 @@ public class OffsetBuilder {
         // mount the line that will intersect with the preBuild geometry.
         LineString subjectLine = lineBuilder.mountTheLine(key, value, gf);
 
-        relationSegmIntersect = getIntersectSegmentsData(subjectLine, preBuild, index,
-                relationSegmIntersect);
+        relationSegmIntersect = getIntersectSegmentsData(subjectLine, preBuild, index, relationSegmIntersect);
 
         return relationSegmIntersect;
     }
 
-    private List<DataSegmentIntersection> getIntersectSegmentsData(LineString subjectLine,
-            Geometry preBuild, int index, List<DataSegmentIntersection> relationSegmIntersect) {
+    private List<DataSegmentIntersection> getIntersectSegmentsData(LineString subjectLine, Geometry preBuild, int index,
+            List<DataSegmentIntersection> relationSegmIntersect) {
 
         Coordinate[] coords = preBuild.getCoordinates();
         GeometryFactory gf = preBuild.getFactory();
@@ -308,30 +312,27 @@ public class OffsetBuilder {
                 Coordinate intersectionCoord = subjectLine.intersection(segment).getCoordinate();
                 // calculate if this segment is before or after the line.
 
-                boolean isForward = calculateForwardOrBackward(subjectLine,
-                        subjectLine.getCoordinates(), index, coords.length, coords, gf,
-                        intersectionCoord);
+                boolean isForward = calculateForwardOrBackward(subjectLine, subjectLine.getCoordinates(), index,
+                        coords.length, coords, gf, intersectionCoord);
 
-                relationSegmIntersect
-                        .add(new DataSegmentIntersection(i, intersectionCoord, isForward));
+                relationSegmIntersect.add(new DataSegmentIntersection(i, intersectionCoord, isForward));
             }
         }
         return relationSegmIntersect;
     }
 
-    private boolean calculateForwardOrBackward(LineString subjectLine,
-            Coordinate[] subjectLineCoord, int i, int n, Coordinate[] inputList, GeometryFactory gf,
-            Coordinate intersectionCoord) {
+    private boolean calculateForwardOrBackward(LineString subjectLine, Coordinate[] subjectLineCoord, int i, int n,
+            Coordinate[] inputList, GeometryFactory gf, Coordinate intersectionCoord) {
 
         // first, go segment by segment in forward direction and return how many
         // segment does it have gone through until it finds the intersection.
 
-        int forwardCounter = AlgorithmUtils.forwardIntersectedSegmentsCounter(subjectLine,
-                subjectLineCoord, i, n, inputList, gf, intersectionCoord);
+        int forwardCounter = AlgorithmUtils.forwardIntersectedSegmentsCounter(subjectLine, subjectLineCoord, i, n,
+                inputList, gf, intersectionCoord);
         // second, do the same, but this time going backward.
 
-        int backwardCounter = AlgorithmUtils.backwardIntersectedSegmentCounter(subjectLine,
-                subjectLineCoord, i, n, inputList, gf, intersectionCoord);
+        int backwardCounter = AlgorithmUtils.backwardIntersectedSegmentCounter(subjectLine, subjectLineCoord, i, n,
+                inputList, gf, intersectionCoord);
 
         return forwardCounter < backwardCounter;
     }
@@ -339,8 +340,10 @@ public class OffsetBuilder {
     /**
      * Close the ring, it could be an interior ring or an exterior ring.
      *
-     * @param arrayList The resultant array list with the parallel coordinates.
+     * @param arrayList
+     *            The resultant array list with the parallel coordinates.
      * @param geometryFactory
+     *
      * @return The list of coordinates that form a closed ring.
      */
     private List<Coordinate> closeRing(List<Coordinate> arrayList, GeometryFactory gf) {
@@ -359,8 +362,7 @@ public class OffsetBuilder {
         if (first.intersects(last)) {
 
             intersectionCoord = first.intersection(last).getGeometryN(0).getCoordinate();
-            if (!lastSeg[0].equals2D(intersectionCoord)
-                    && !lastSeg[1].equals2D(intersectionCoord)) {
+            if (!lastSeg[0].equals2D(intersectionCoord) && !lastSeg[1].equals2D(intersectionCoord)) {
 
                 // change the first and the last coordinate.
                 arrayList.remove(0);
@@ -373,8 +375,8 @@ public class OffsetBuilder {
 
         // get where the segment one and the last segment will intersects.
         intersectionCoord = new Coordinate();
-        lineIntersector.computeIntersection(arrayList.get(0), arrayList.get(1),
-                arrayList.get(arrayList.size() - 2), arrayList.get(arrayList.size() - 1));
+        lineIntersector.computeIntersection(arrayList.get(0), arrayList.get(1), arrayList.get(arrayList.size() - 2),
+                arrayList.get(arrayList.size() - 1));
         if (lineIntersector.hasIntersection()) {
 
             intersectionCoord = lineIntersector.getIntersection(0);
@@ -449,16 +451,19 @@ public class OffsetBuilder {
     }
 
     /**
-     * Compute an offset segment for an input segment on a given side and at a given distance. The
-     * offset points are computed in full double precision, for accuracy.
+     * Compute an offset segment for an input segment on a given side and at a given distance. The offset points are
+     * computed in full double precision, for accuracy.
      *
-     * @param seg the segment to offset
-     * @param side the side of the segment ({@link Position}) the offset lies on
-     * @param distance the offset distance
-     * @param offset the points computed for the offset segment
+     * @param seg
+     *            the segment to offset
+     * @param side
+     *            the side of the segment ({@link Position}) the offset lies on
+     * @param distance
+     *            the offset distance
+     * @param offset
+     *            the points computed for the offset segment
      */
-    private void computeOffsetSegment(LineSegment seg, int side, double distance,
-            LineSegment offset) {
+    private void computeOffsetSegment(LineSegment seg, int side, double distance, LineSegment offset) {
         int sideSign = side == Position.LEFT ? 1 : -1;
         double dx = seg.p1.x - seg.p0.x;
         double dy = seg.p1.y - seg.p0.y;
@@ -524,8 +529,7 @@ public class OffsetBuilder {
         // create the key and value.
         // key
         LineSegment referencedFromList = new LineSegment();
-        referencedFromList.setCoordinates(vertexList.getSecondToLastItem(),
-                vertexList.getLastItem());
+        referencedFromList.setCoordinates(vertexList.getSecondToLastItem(), vertexList.getLastItem());
         // value
         LineSegment fromOffset = new LineSegment();
         fromOffset.setCoordinates(offset0);
@@ -538,8 +542,7 @@ public class OffsetBuilder {
 
         // key
         LineSegment derivatedFromList = new LineSegment();
-        derivatedFromList.setCoordinates(vertexList.getSecondToLastItem(),
-                vertexList.getLastItem());
+        derivatedFromList.setCoordinates(vertexList.getSecondToLastItem(), vertexList.getLastItem());
         // value
         LineSegment referenceOffset = new LineSegment();
         referenceOffset.setCoordinates(offset0);
@@ -548,8 +551,8 @@ public class OffsetBuilder {
     }
 
     /**
-     * When 2 offset segment intersects or will intersect if they would be larger, calculate the
-     * intersection and add this coordinate.
+     * When 2 offset segment intersects or will intersect if they would be larger, calculate the intersection and add
+     * this coordinate.
      *
      * @param offset0
      * @param offset1
@@ -615,10 +618,11 @@ public class OffsetBuilder {
      * @param line1P2
      * @param line2P1
      * @param line2P2
+     *
      * @return True if they are parallel or near to be parallel.
      */
-    private boolean linesParallel(Coordinate line1P1, Coordinate line1P2, Coordinate line2P1,
-            Coordinate line2P2, double despreciate_value) {
+    private boolean linesParallel(Coordinate line1P1, Coordinate line1P2, Coordinate line2P1, Coordinate line2P2,
+            double despreciate_value) {
         double B1 = line1P1.x - line1P2.x;
         double B2 = line2P1.x - line2P2.x;
         double A1 = line1P2.y - line1P1.y;
