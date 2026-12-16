@@ -1,9 +1,9 @@
-.. _what_is_new_2_4:
+.. _what_is_new_3_0:
 
-What is new for uDig 2.4
+What is new for uDig 3.0
 ========================
 
-This is a release candidate, prior to the creation of a stable 2.4.x series. uDig 2.4 provides the same API as uDig 2.3 but runs on an updated runtime and is based on GeoTools 29. Please consult :ref:`what_is_new_2_4_upgrade_notes` in case you are using SDK to build your own geospatial application with uDig.
+This is a release candidate, prior to the creation of a stable 3.0.x series. uDig 3.0 provides the same API as uDig 2.3 but runs on an updated runtime and is based on GeoTools 29. Please consult :ref:`what_is_new_3_0_upgrade_notes` in case you are using SDK to build your own geospatial application with uDig.
 
 .. contents:: :local:
    :depth: 1
@@ -34,7 +34,7 @@ GeoTools 29 does not provide the ArcSDE and the validation modules anymore, so t
 * ``org.locationtech.udig.catalog.arcsde``: ArcSDE connections in the catalog, the **Add Data** wizard and the preferences
 * ``org.locationtech.udig.validation``: the **Validation** operation (only part of the unstable feature)
 
-.. _what_is_new_2_4_upgrade_notes:
+.. _what_is_new_3_0_upgrade_notes:
 
 Upgrade notes for SDK users
 ---------------------------
