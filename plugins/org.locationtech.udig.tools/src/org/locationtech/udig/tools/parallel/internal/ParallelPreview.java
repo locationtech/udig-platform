@@ -15,8 +15,8 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Observable;
-import java.util.Observer;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
 
 import org.locationtech.udig.project.command.UndoableComposite;
 import org.locationtech.udig.project.ui.tool.IToolContext;
@@ -42,121 +42,124 @@ import org.locationtech.udig.tools.parallel.internal.command.AddCustomVertexComm
  * @author Mauricio Pazos (www.axios.es)
  *
  */
-public class ParallelPreview implements Observer {
+public class ParallelPreview implements PropertyChangeListener {
 
-	private ParallelContext					parallelContext	= null;
-	private IToolContext					context			= null;
-	private EditToolHandler					handler			= null;
+    private ParallelContext parallelContext = null;
+    private IToolContext context = null;
+    private EditToolHandler handler = null;
 
-	private static final ParallelPreview	THIS			= new ParallelPreview();
+    private static final ParallelPreview THIS = new ParallelPreview();
 
-	/**
-	 * use {@link #getInstance()}
-	 */
-	private ParallelPreview() {
-		// singleton
-	}
+    /**
+     * use {@link #getInstance()}
+     */
+    private ParallelPreview() {
+        // singleton
+    }
 
-	/**
-	 *
-	 * @return The instance of this class.
-	 */
-	public static ParallelPreview getInstance() {
-		return THIS;
-	}
+    /**
+     *
+     * @return The instance of this class.
+     */
+    public static ParallelPreview getInstance() {
+        return THIS;
+    }
 
-	/**
-	 * Set the parameters needed for working with class.
-	 *
-	 * @param toolContext
-	 * @param editToolHandler
-	 * @param parallelContext
-	 */
-	public void setParameters(IToolContext toolContext, EditToolHandler editToolHandler, ParallelContext parallelContext) {
+    /**
+     * Set the parameters needed for working with class.
+     *
+     * @param toolContext
+     * @param editToolHandler
+     * @param parallelContext
+     */
+    public void setParameters(IToolContext toolContext, EditToolHandler editToolHandler,
+            ParallelContext parallelContext) {
 
-		this.context = toolContext;
-		this.handler = editToolHandler;
-		this.parallelContext = parallelContext;
-	}
+        this.context = toolContext;
+        this.handler = editToolHandler;
+        this.parallelContext = parallelContext;
+    }
 
-	public void update(Observable o, Object arg) {
+    public void propertyChange(PropertyChangeEvent event) {
 
-		if (PrecisionToolsContext.UPDATE_LAYER.equals(arg) || PrecisionToolsContext.UPDATE_ERROR.equals(arg)) {
+        Object arg = event.getNewValue();
 
-			redraw();
-		}
-	}
+        if (PrecisionToolsContext.UPDATE_LAYER.equals(arg) || PrecisionToolsContext.UPDATE_ERROR.equals(arg)) {
 
-	/**
-	 * Deletes the previous parallel preview and draws a new one.
-	 */
-	private void redraw() {
+            redraw();
+        }
+    }
 
-		UndoableComposite composite = new UndoableComposite();
+    /**
+     * Deletes the previous parallel preview and draws a new one.
+     */
+    private void redraw() {
 
-		delete(composite);
-		draw(composite);
+        UndoableComposite composite = new UndoableComposite();
 
-		composite.setMap(handler.getContext().getMap());
-		context.sendASyncCommand(composite);
+        delete(composite);
+        draw(composite);
 
-		handler.getContext().getViewportPane().repaint();
-	}
+        composite.setMap(handler.getContext().getMap());
+        context.sendASyncCommand(composite);
 
-	/**
-	 * Deletes the parallel preview or any selected feature.
-	 *
-	 * @param composite
-	 */
-	private void delete(UndoableComposite composite) {
+        handler.getContext().getViewportPane().repaint();
+    }
 
-		List<EditGeom> list = new LinkedList<EditGeom>();
-		EditBlackboard bb = handler.getCurrentEditBlackboard();
-		list.addAll(bb.getGeoms());
+    /**
+     * Deletes the parallel preview or any selected feature.
+     *
+     * @param composite
+     */
+    private void delete(UndoableComposite composite) {
 
-		// Deselects the selected painted geometry
-		composite.addCommand(new DeselectEditGeomCommand(handler, list));
-	}
+        List<EditGeom> list = new LinkedList<EditGeom>();
+        EditBlackboard bb = handler.getCurrentEditBlackboard();
+        list.addAll(bb.getGeoms());
 
-	/**
-	 * Draw the parallel preview. The context have a state which is used to know
-	 * when the parallel tool is ready for drawing the preview.
-	 *
-	 * @param composite
-	 *
-	 */
-	public void draw(UndoableComposite composite) {
+        // Deselects the selected painted geometry
+        composite.addCommand(new DeselectEditGeomCommand(handler, list));
+    }
 
-		// check if it's ready.
-		if (!(parallelContext.mode == PrecisionToolsMode.READY)) {
-			return;
-		}
+    /**
+     * Draw the parallel preview. The context have a state which is used to know when the parallel tool is ready for
+     * drawing the preview.
+     *
+     * @param composite
+     *
+     */
+    public void draw(UndoableComposite composite) {
 
-		EditBlackboard bb = handler.getEditBlackboard(handler.getEditLayer());
+        // check if it's ready.
+        if (!(parallelContext.mode == PrecisionToolsMode.READY)) {
+            return;
+        }
 
-		List<Geometry> resultList = parallelContext.getOutputCoordinates();
-		for (Geometry result : resultList) {
+        EditBlackboard bb = handler.getEditBlackboard(handler.getEditLayer());
 
-			Coordinate[] coordinates = result.getCoordinates();
-			List<Coordinate> array = new ArrayList<Coordinate>();
-			for (Coordinate coord : coordinates) {
-				array.add(coord);
-			}
-			Iterator<Coordinate> coorIt = array.iterator();
+        List<Geometry> resultList = parallelContext.getOutputCoordinates();
+        for (Geometry result : resultList) {
 
-			EditGeom newEditGeom = bb.newGeom("", ShapeType.LINE); //$NON-NLS-1$
-			PrimitiveShape shape = newEditGeom.getShell();
-			handler.setCurrentShape(shape);
-			handler.setCurrentState(EditState.MODIFYING);
+            Coordinate[] coordinates = result.getCoordinates();
+            List<Coordinate> array = new ArrayList<Coordinate>();
+            for (Coordinate coord : coordinates) {
+                array.add(coord);
+            }
+            Iterator<Coordinate> coorIt = array.iterator();
 
-			Coordinate coor = null;
-			while (coorIt.hasNext()) {
+            EditGeom newEditGeom = bb.newGeom("", ShapeType.LINE); //$NON-NLS-1$
+            PrimitiveShape shape = newEditGeom.getShell();
+            handler.setCurrentShape(shape);
+            handler.setCurrentState(EditState.MODIFYING);
 
-				coor = coorIt.next();
-				composite.addFinalizerCommand(new AddCustomVertexCommand(handler, bb,
-							new EditUtils.EditToolHandlerShapeProvider(handler), coor, shape));
-			}
-		}
-	}
+            Coordinate coor = null;
+            while (coorIt.hasNext()) {
+
+                coor = coorIt.next();
+                composite.addFinalizerCommand(new AddCustomVertexCommand(handler, bb,
+                        new EditUtils.EditToolHandlerShapeProvider(handler), coor, shape));
+            }
+        }
+    }
 
 }
