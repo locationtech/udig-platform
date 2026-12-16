@@ -9,8 +9,6 @@ The data page allows you to directly import spatial data into the :doc:`Catalog 
 
 You can choose between the following options:
 
-* :doc:`ArcSDE page`
-
 * :doc:`DataStore page`
 
 * :doc:`DB2 page`

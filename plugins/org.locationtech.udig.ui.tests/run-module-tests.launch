@@ -19,7 +19,6 @@
         <setEntry value="org.locationtech.udig.browser"/>
         <setEntry value="org.locationtech.udig.catalog"/>
         <setEntry value="org.locationtech.udig.catalog.arcgrid"/>
-        <setEntry value="org.locationtech.udig.catalog.arcsde"/>
         <setEntry value="org.locationtech.udig.catalog.csw"/>
         <setEntry value="org.locationtech.udig.catalog.db2"/>
         <setEntry value="org.locationtech.udig.catalog.geotiff"/>
@@ -125,8 +124,6 @@
         <setEntry value="org.locationtech.udig.tutorials.tracking"/>
         <setEntry value="org.locationtech.udig.tutorials.urladapter"/>
         <setEntry value="org.locationtech.udig.tutorials.workbench"/>
-        <setEntry value="org.locationtech.udig.validation"/>
-        <setEntry value="org.locationtech.udig.validation.tests"/>
         <setEntry value="org.locationtech.udig_base"/>
     </setAttribute>
     <booleanAttribute key="includeOptional" value="true"/>

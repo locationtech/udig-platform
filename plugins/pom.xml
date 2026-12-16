@@ -33,7 +33,6 @@
     <module>org.locationtech.udig.browser</module>
     <module>org.locationtech.udig.catalog</module>
     <module>org.locationtech.udig.catalog.arcgrid</module>
-    <module>org.locationtech.udig.catalog.arcsde</module>
     <module>org.locationtech.udig.catalog.db2</module>
     <module>org.locationtech.udig.catalog.geotiff</module>
     <module>org.locationtech.udig.catalog.geotools</module>
@@ -87,7 +86,6 @@
     <module>org.locationtech.udig.tool.measure</module>
     <module>org.locationtech.udig.tool.select</module>
     <module>org.locationtech.udig.ui</module>
-    <module>org.locationtech.udig.validation</module>
     <module>org.locationtech.udig.bookmarks</module>
     <module>org.locationtech.udig.cheatsheets</module>
   </modules>
@@ -124,7 +122,6 @@
         <module>org.locationtech.udig.tool.select.tests</module>
         <module>org.locationtech.udig.tools.tests</module>
         <module>org.locationtech.udig.ui.tests</module>
-        <module>org.locationtech.udig.validation.tests</module>
       </modules>
     </profile>
 

@@ -17,11 +17,6 @@ file_filter = plugins/org.locationtech.udig.catalog/plugin_<lang>.properties
 source_file = plugins/org.locationtech.udig.catalog/plugin.properties
 source_lang = en
 
-[udig.udig_catalog_arcsde-plugin]
-file_filter = plugins/org.locationtech.udig.catalog.arcsde/plugin_<lang>.properties
-source_file = plugins/org.locationtech.udig.catalog.arcsde/plugin.properties
-source_lang = en
-
 [udig.udig_catalog_db2-plugin]
 file_filter = plugins/org.locationtech.udig.catalog.db2/plugin_<lang>.properties
 source_file = plugins/org.locationtech.udig.catalog.db2/plugin.properties
@@ -237,11 +232,6 @@ file_filter = plugins/org.locationtech.udig.ui/plugin_<lang>.properties
 source_file = plugins/org.locationtech.udig.ui/plugin.properties
 source_lang = en
 
-[udig.udig_validation-plugin]
-file_filter = plugins/org.locationtech.udig.validation/plugin_<lang>.properties
-source_file = plugins/org.locationtech.udig.validation/plugin.properties
-source_lang = en
-
 [udig.udig_base-plugin]
 file_filter = plugins/org.locationtech.udig_base/plugin_<lang>.properties
 source_file = plugins/org.locationtech.udig_base/plugin.properties
@@ -290,11 +280,6 @@ source_lang = en
 [udig.udig_catalog_arcgrid-messages]
 file_filter = plugins/org.locationtech.udig.catalog.arcgrid/src/org/locationtech/udig/arcgrid/internal/messages_<lang>.properties
 source_file = plugins/org.locationtech.udig.catalog.arcgrid/src/org/locationtech/udig/arcgrid/internal/messages.properties
-source_lang = en
-
-[udig.udig_catalog_arcsde-messages]
-file_filter = plugins/org.locationtech.udig.catalog.arcsde/src/org/locationtech/udig/catalog/arcsde/internal/messages_<lang>.properties
-source_file = plugins/org.locationtech.udig.catalog.arcsde/src/org/locationtech/udig/catalog/arcsde/internal/messages.properties
 source_lang = en
 
 [udig.udig_catalog_db2-messages]
@@ -495,11 +480,6 @@ source_lang = en
 [udig.udig_ui-messages]
 file_filter = plugins/org.locationtech.udig.ui/src/org/locationtech/udig/ui/internal/messages_<lang>.properties
 source_file = plugins/org.locationtech.udig.ui/src/org/locationtech/udig/ui/internal/messages.properties
-source_lang = en
-
-[udig.udig_validation-messages]
-file_filter = plugins/org.locationtech.udig.validation/src/org/locationtech/udig/validation/internal/messages_<lang>.properties
-source_file = plugins/org.locationtech.udig.validation/src/org/locationtech/udig/validation/internal/messages.properties
 source_lang = en
 
 [udig.udig_catalog_jgrass-messages]
