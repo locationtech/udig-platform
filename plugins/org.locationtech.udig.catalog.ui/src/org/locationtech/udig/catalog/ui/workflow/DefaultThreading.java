@@ -10,6 +10,7 @@
  */
 package org.locationtech.udig.catalog.ui.workflow;
 
+import java.lang.ref.Cleaner;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 
@@ -20,9 +21,12 @@ import org.locationtech.udig.catalog.ui.CatalogUIPlugin;
  * Threading strategy that uses eclipse Jobs to run through the workflow
  *
  * @author jesse
+ *
  * @since 1.1.0
  */
 public class DefaultThreading implements ThreadingStrategy {
+    private static final Cleaner CLEANER = Cleaner.create();
+
     /** A thread that drives the workflow */
     private WorkflowThread thread;
 
@@ -33,13 +37,28 @@ public class DefaultThreading implements ThreadingStrategy {
             thread.setDaemon(true);
             thread.setName("Workflow Thread"); //$NON-NLS-1$
             thread.start();
+            // stops the thread if this strategy is no longer used without a call to shutdown()
+            CLEANER.register(this, new StopWorkflowThread(thread));
         }
     }
 
-    @Override
-    protected void finalize() throws Throwable {
-        shutdown();
-        super.finalize();
+    /**
+     * Stops the workflow thread once the strategy is no longer used. It must not reference the strategy itself,
+     * otherwise the strategy is never cleaned up.
+     */
+    private static final class StopWorkflowThread implements Runnable {
+        private final WorkflowThread thread;
+
+        StopWorkflowThread(WorkflowThread thread) {
+            this.thread = thread;
+        }
+
+        @Override
+        public void run() {
+            if (thread.running) {
+                thread.requests.add(() -> thread.running = false);
+            }
+        }
     }
 
     @Override
@@ -108,13 +127,13 @@ public class DefaultThreading implements ThreadingStrategy {
         @Override
         public void run() {
             while (running) {
-                Runnable runnable;
+                // no local variable: it would keep the last request, and with it the strategy,
+                // reachable while the thread waits for the next one
                 try {
-                    runnable = requests.take();
+                    requests.take().run();
                 } catch (InterruptedException e) {
                     continue;
                 }
-                runnable.run();
             }
         }
     }
