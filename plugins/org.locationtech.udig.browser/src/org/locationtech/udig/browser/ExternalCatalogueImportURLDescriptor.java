@@ -15,15 +15,16 @@ import org.eclipse.jface.resource.ImageDescriptor;
 import org.eclipse.swt.browser.LocationListener;
 
 /**
- * TODO Purpose of 
+ * TODO Purpose of
  * <p>
  *
  * </p>
+ *
  * @author mleslie
+ *
  * @since 1.0.0
  */
-public class ExternalCatalogueImportURLDescriptor 
-        implements ExternalCatalogueImportDescriptor {
+public class ExternalCatalogueImportURLDescriptor implements ExternalCatalogueImportDescriptor {
     private URL url;
     private String description;
     private ImageDescriptor descImage;
@@ -32,16 +33,16 @@ public class ExternalCatalogueImportURLDescriptor
     private String id;
     private LocationListener listener;
     private String viewName;
-    
+
     /**
-     * @param url1 
-     * 
+     * @param url1
+     *
      */
     public ExternalCatalogueImportURLDescriptor(URL url1) {
         super();
         this.url = url1;
     }
-    
+
     /**
      *
      * @return URL of the catalog
@@ -49,11 +50,11 @@ public class ExternalCatalogueImportURLDescriptor
     public URL getUrl() {
         return this.url;
     }
-    
+
     public String getID() {
         return this.id;
     }
-    
+
     /**
      *
      * @param id
@@ -61,11 +62,11 @@ public class ExternalCatalogueImportURLDescriptor
     public void setID(String id) {
         this.id = id;
     }
-    
+
     public String getLabel() {
         return (this.label == null) ? "" : this.label; //$NON-NLS-1$
     }
-    
+
     /**
      *
      * @param label
@@ -73,7 +74,7 @@ public class ExternalCatalogueImportURLDescriptor
     public void setLabel(String label) {
         this.label = label;
     }
-    
+
     public ImageDescriptor getIcon() {
         return icon;
     }
@@ -90,7 +91,7 @@ public class ExternalCatalogueImportURLDescriptor
      *
      * @param attribute
      */
-    public void setDescription( String attribute ) {
+    public void setDescription(String attribute) {
         this.description = attribute;
     }
 
@@ -98,7 +99,7 @@ public class ExternalCatalogueImportURLDescriptor
      *
      * @param descriptor
      */
-    public void setDescriptionImage( ImageDescriptor descriptor ) {
+    public void setDescriptionImage(ImageDescriptor descriptor) {
         this.descImage = descriptor;
     }
 
@@ -106,30 +107,26 @@ public class ExternalCatalogueImportURLDescriptor
      *
      * @param descriptor
      */
-    public void setIcon( ImageDescriptor descriptor ) {
+    public void setIcon(ImageDescriptor descriptor) {
         this.icon = descriptor;
     }
-    
+
     /**
      *
      * @param name
      */
     public void setListener(String name) {
         LocationListener blah = null;
-        if(name != null) {
+        if (name != null) {
             try {
-                blah = (LocationListener)Class.forName(name).newInstance();
-            } catch (InstantiationException e) {
-                //
-            } catch (IllegalAccessException e) {
-                //
-            } catch (ClassNotFoundException e) {
+                blah = (LocationListener) Class.forName(name).getDeclaredConstructor().newInstance();
+            } catch (ReflectiveOperationException e) {
                 //
             }
         }
         this.listener = blah;
     }
-    
+
     /**
      *
      * @param listener
@@ -137,11 +134,11 @@ public class ExternalCatalogueImportURLDescriptor
     public void setListener(LocationListener listener) {
         this.listener = listener;
     }
-    
+
     public LocationListener getListener() {
         return this.listener;
-   }
-    
+    }
+
     public void setViewName(String viewName) {
         this.viewName = viewName;
     }
