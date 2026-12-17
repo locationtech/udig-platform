@@ -1,10 +1,10 @@
-Automatic-Module-Name: org.locationtech.udig.document
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: %plugin.name
 Bundle-Vendor: udig.refractions.net
 Bundle-Localization: plugin
 Bundle-SymbolicName: org.locationtech.udig.document;singleton:=true
+Automatic-Module-Name: org.locationtech.udig.document
 Bundle-Version: 3.0.0.qualifier
 Bundle-Activator: org.locationtech.udig.document.DocumentPlugin
 Require-Bundle: org.eclipse.ui,

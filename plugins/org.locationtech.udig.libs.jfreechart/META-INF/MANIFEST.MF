@@ -1,8 +1,8 @@
-Automatic-Module-Name: org.locationtech.udig.libs.jfreechart
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: JFreechart
 Bundle-SymbolicName: org.locationtech.udig.libs.jfreechart;singleton:=true
+Automatic-Module-Name: org.locationtech.udig.libs.jfreechart
 Bundle-Version: 3.0.0.qualifier
 Bundle-Vendor: udig.refractions.net
 Bundle-ClassPath: lib/jcommon-1.0.23.jar,

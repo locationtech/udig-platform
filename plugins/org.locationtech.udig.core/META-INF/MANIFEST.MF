@@ -1,8 +1,8 @@
-Automatic-Module-Name: org.locationtech.udig.core
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: %plugin.name
 Bundle-SymbolicName: org.locationtech.udig.core;singleton:=true
+Automatic-Module-Name: org.locationtech.udig.core
 Bundle-Version: 3.0.0.qualifier
 Bundle-Activator: org.locationtech.udig.core.internal.CorePlugin
 Bundle-Vendor: udig.refractions.net

@@ -1,8 +1,8 @@
-Automatic-Module-Name: org.locationtech.udig.validation
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: Validation Plug-in
 Bundle-SymbolicName: org.locationtech.udig.validation; singleton:=true
+Automatic-Module-Name: org.locationtech.udig.validation
 Bundle-Version: 3.0.0.qualifier
 Bundle-Activator: org.locationtech.udig.validation.ValidationPlugin
 Bundle-Vendor: udig.refractions.net

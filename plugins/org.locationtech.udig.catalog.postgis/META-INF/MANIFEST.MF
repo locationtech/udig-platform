@@ -1,8 +1,8 @@
-Automatic-Module-Name: org.locationtech.udig.catalog.postgis
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: %plugin.name
 Bundle-SymbolicName: org.locationtech.udig.catalog.postgis; singleton:=true
+Automatic-Module-Name: org.locationtech.udig.catalog.postgis
 Bundle-Version: 3.0.0.qualifier
 Bundle-Activator: org.locationtech.udig.catalog.internal.postgis.PostgisPlugin
 Bundle-Vendor: udig.refractions.net

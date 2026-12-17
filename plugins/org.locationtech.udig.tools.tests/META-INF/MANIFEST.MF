@@ -1,8 +1,8 @@
-Automatic-Module-Name: org.locationtech.udig.tools.tests
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: Tools Tests
 Bundle-SymbolicName: org.locationtech.udig.tools.tests; singleton:=true
+Automatic-Module-Name: org.locationtech.udig.tools.tests
 Bundle-Version: 3.0.0.qualifier
 Bundle-Activator: org.locationtech.udig.tools.tests.Activator
 Bundle-Vendor: uDig Community

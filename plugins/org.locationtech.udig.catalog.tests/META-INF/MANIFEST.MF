@@ -1,8 +1,8 @@
-Automatic-Module-Name: org.locationtech.udig.catalog.tests
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: Catalog Test Plug In
 Bundle-SymbolicName: org.locationtech.udig.catalog.tests; singleton:=true
+Automatic-Module-Name: org.locationtech.udig.catalog.tests
 Bundle-Version: 3.0.0.qualifier
 Bundle-Vendor: udig.refractions.net
 Export-Package: org.locationtech.udig.catalog.tests,

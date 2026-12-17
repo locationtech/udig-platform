@@ -1,8 +1,8 @@
-Automatic-Module-Name: org.locationtech.udig.document.tests
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: Document Plug-in Tests
 Bundle-SymbolicName: org.locationtech.udig.document.tests;singleton:=true
+Automatic-Module-Name: org.locationtech.udig.document.tests
 Bundle-Version: 3.0.0.qualifier
 Bundle-RequiredExecutionEnvironment: JavaSE-11
 Require-Bundle: org.locationtech.udig.document,

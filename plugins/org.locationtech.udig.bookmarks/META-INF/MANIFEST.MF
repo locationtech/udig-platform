@@ -1,8 +1,8 @@
-Automatic-Module-Name: org.locationtech.udig.bookmarks
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: Bookmarks Plug-in
 Bundle-SymbolicName: org.locationtech.udig.bookmarks; singleton:=true
+Automatic-Module-Name: org.locationtech.udig.bookmarks
 Bundle-Version: 3.0.0.qualifier
 Bundle-Activator: org.locationtech.udig.bookmarks.BookmarksPlugin
 Bundle-Localization: plugin

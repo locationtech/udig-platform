@@ -1,8 +1,8 @@
-Automatic-Module-Name: org.locationtech.udig.tutorials.tool.coordinate
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: Coordinate Tool Plug-in
 Bundle-SymbolicName: org.locationtech.udig.tutorials.tool.coordinate; singleton:=true
+Automatic-Module-Name: org.locationtech.udig.tutorials.tool.coordinate
 Bundle-Version: 3.0.0.qualifier
 Bundle-Activator: org.locationtech.udig.tutorial.tool.coordinate.Activator
 Bundle-Vendor: udig.refractions.net

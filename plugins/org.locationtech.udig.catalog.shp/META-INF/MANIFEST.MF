@@ -1,8 +1,8 @@
-Automatic-Module-Name: org.locationtech.udig.catalog.shp
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: %plugin.name
 Bundle-SymbolicName: org.locationtech.udig.catalog.shp; singleton:=true
+Automatic-Module-Name: org.locationtech.udig.catalog.shp
 Bundle-Version: 3.0.0.qualifier
 Bundle-Localization: plugin
 Bundle-Activator: org.locationtech.udig.catalog.internal.shp.ShpPlugin

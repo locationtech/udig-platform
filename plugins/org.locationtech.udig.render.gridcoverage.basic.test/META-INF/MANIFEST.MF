@@ -1,8 +1,8 @@
-Automatic-Module-Name: org.locationtech.udig.render.gridcoverage.basic.test
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: Basic Feature Renderer Test Plug-in
 Bundle-SymbolicName: org.locationtech.udig.render.gridcoverage.basic.test
+Automatic-Module-Name: org.locationtech.udig.render.gridcoverage.basic.test
 Bundle-Version: 2.1.0.qualifier
 Bundle-Activator: org.locationtech.udig.render.gridcoverage.basic.test.Activator
 Bundle-Vendor: udig.refractions.net

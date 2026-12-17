@@ -1,8 +1,8 @@
-Automatic-Module-Name: org.locationtech.udig.libs.oracle
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: Oracle Libs Plug-in
 Bundle-SymbolicName: org.locationtech.udig.libs.oracle
+Automatic-Module-Name: org.locationtech.udig.libs.oracle
 Bundle-Version: 3.0.0.qualifier
 Bundle-Vendor: udig.refractions.net
 Bundle-ClassPath: .,libs/oracle-driver.jar,

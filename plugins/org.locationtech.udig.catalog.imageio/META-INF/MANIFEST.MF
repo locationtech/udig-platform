@@ -1,8 +1,8 @@
-Automatic-Module-Name: org.locationtech.udig.catalog.imageio
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: %pluginName
 Bundle-SymbolicName: org.locationtech.udig.catalog.imageio;singleton:=true
+Automatic-Module-Name: org.locationtech.udig.catalog.imageio
 Bundle-Version: 3.0.0.qualifier
 Bundle-Vendor: udig.refractions.net
 Bundle-Localization: plugin

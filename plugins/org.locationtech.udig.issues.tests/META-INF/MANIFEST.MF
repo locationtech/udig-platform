@@ -1,8 +1,8 @@
-Automatic-Module-Name: org.locationtech.udig.issues.tests
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: Issues Test Plug-in
 Bundle-SymbolicName: org.locationtech.udig.issues.tests;singleton:=true
+Automatic-Module-Name: org.locationtech.udig.issues.tests
 Bundle-Version: 3.0.0.qualifier
 Bundle-Activator: org.locationtech.udig.issues.test.IssuesTestActivator
 Bundle-Vendor: udig.refractions.net

@@ -1,8 +1,8 @@
-Automatic-Module-Name: org.locationtech.udig.context
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: Context Plug-in
 Bundle-SymbolicName: org.locationtech.udig.context; singleton:=true
+Automatic-Module-Name: org.locationtech.udig.context
 Bundle-Version: 3.0.0.qualifier
 Bundle-Activator: org.locationtech.udig.context.ContextPlugin
 Bundle-Vendor: udig.refractions.net

@@ -1,8 +1,8 @@
-Automatic-Module-Name: org.locationtech.udig.tutorials.tool.view
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: Tool View
 Bundle-SymbolicName: org.locationtech.udig.tutorials.tool-view;singleton:=true
+Automatic-Module-Name: org.locationtech.udig.tutorials.tool.view
 Bundle-Version: 3.0.0.qualifier
 Bundle-Activator: org.locationtech.udig.tutorials.toolview.Activator
 Require-Bundle: org.eclipse.ui,

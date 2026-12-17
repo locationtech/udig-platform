@@ -1,8 +1,8 @@
-Automatic-Module-Name: org.locationtech.udig.style.tests
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: Style Tests
 Bundle-SymbolicName: org.locationtech.udig.style.tests
+Automatic-Module-Name: org.locationtech.udig.style.tests
 Bundle-Version: 3.0.0.qualifier
 Bundle-Vendor: udig.refractions.net
 Require-Bundle: org.eclipse.core.runtime,

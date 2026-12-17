@@ -1,8 +1,8 @@
-Automatic-Module-Name: org.locationtech.udig.tutorials.preferredzoomlevels
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: Preferred Zoom Levels
 Bundle-SymbolicName: org.locationtech.udig.tutorials.preferredzoomlevels;singleton:=true
+Automatic-Module-Name: org.locationtech.udig.tutorials.preferredzoomlevels
 Bundle-Version: 3.0.0.qualifier
 Bundle-Activator: org.locationtech.udig.tutorials.preferredzoomlevels.Activator
 Require-Bundle: org.eclipse.ui,

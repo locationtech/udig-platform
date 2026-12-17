@@ -1,8 +1,8 @@
-Automatic-Module-Name: org.locationtech.udig.tutorials.workbench
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: Workbench Plug-in
 Bundle-SymbolicName: org.locationtech.udig.tutorials.workbench;singleton:=true
+Automatic-Module-Name: org.locationtech.udig.tutorials.workbench
 Bundle-Version: 3.0.0.qualifier
 Bundle-Activator: org.locationtech.udig.tutorials.workbench.Activator
 Bundle-Vendor: udig.refractions.net

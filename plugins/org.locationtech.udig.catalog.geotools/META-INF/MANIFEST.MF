@@ -1,8 +1,8 @@
-Automatic-Module-Name: org.locationtech.udig.catalog.geotools
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: GeoTools
 Bundle-SymbolicName: org.locationtech.udig.catalog.geotools;singleton:=true
+Automatic-Module-Name: org.locationtech.udig.catalog.geotools
 Bundle-Version: 3.0.0.qualifier
 Bundle-Activator: org.locationtech.udig.catalog.geotools.Activator
 Bundle-Vendor: udig.refractions.net

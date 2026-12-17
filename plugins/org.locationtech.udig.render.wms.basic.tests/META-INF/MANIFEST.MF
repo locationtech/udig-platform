@@ -1,8 +1,8 @@
-Automatic-Module-Name: org.locationtech.udig.render.wms.basic.tests
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: WMS Renderer Test Plug-in
 Bundle-SymbolicName: org.locationtech.udig.render.wms.basic.tests
+Automatic-Module-Name: org.locationtech.udig.render.wms.basic.tests
 Bundle-Version: 3.0.0.qualifier
 Bundle-Activator: org.locationtech.udig.render.wms.basic.test.Activator
 Bundle-Vendor: udig.refractions.net
