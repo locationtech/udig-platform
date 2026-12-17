@@ -20,7 +20,6 @@ import java.util.List;
 
 import org.eclipse.core.runtime.NullProgressMonitor;
 import org.geotools.data.FeatureStore;
-import org.geotools.referencing.crs.DefaultGeographicCRS;
 import org.geotools.styling.Style;
 import org.locationtech.jts.geom.Envelope;
 import org.locationtech.udig.catalog.CatalogPlugin;
@@ -92,8 +91,6 @@ public class MapTests {
                 ProjectPlugin.getPlugin().getProjectRegistry().getDefaultProject(), "testMap", //$NON-NLS-1$
                 new ArrayList<Layer>());
 
-        map.getViewportModelInternal().setCRS(DefaultGeographicCRS.WGS84);
-
         Layer tmp = map.getLayerFactory().createLayer(resource);
         Layer layer = new TestLayer();
         layer.setID(tmp.getID());
@@ -140,6 +137,8 @@ public class MapTests {
             RenderManager rm = map.getRenderManagerInternal();
             rm.setMapDisplay(new TestMapDisplay(displaySize));
             rm.getRendererCreator().getLayers().add(layer);
+
+            map.getViewportModelInternal().setCRS(layer.getCRS());
 
             final Runnable job = new Runnable() {
                 @Override

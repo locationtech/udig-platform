@@ -235,10 +235,6 @@
               <styles xmi:type="notation:FontStyle" xmi:id="_KZMoITc_EeyqO-0vXgFf5A" fontName="Segoe UI" fontHeight="8"/>
               <layoutConstraint xmi:type="notation:Location" xmi:id="_KZMoIjc_EeyqO-0vXgFf5A"/>
             </children>
-            <children xmi:type="notation:Node" xmi:id="_KZMoIzc_EeyqO-0vXgFf5A" type="3010" element="_KXL18jc_EeyqO-0vXgFf5A">
-              <styles xmi:type="notation:FontStyle" xmi:id="_KZMoJDc_EeyqO-0vXgFf5A" fontName="Segoe UI" fontHeight="8"/>
-              <layoutConstraint xmi:type="notation:Location" xmi:id="_KZMoJTc_EeyqO-0vXgFf5A"/>
-            </children>
             <styles xmi:type="notation:SortingStyle" xmi:id="_KYxKWDc_EeyqO-0vXgFf5A"/>
             <styles xmi:type="notation:FilteringStyle" xmi:id="_KYxKWTc_EeyqO-0vXgFf5A"/>
           </children>
@@ -1943,15 +1939,6 @@
         <semanticElements xmi:type="ecore:EOperation" href="internal.ecore#//Layer/getQuery"/>
         <semanticElements xmi:type="ecore:EParameter" href="internal.ecore#//Layer/getQuery/selection"/>
         <ownedStyle xmi:type="diagram:BundledImage" uid="_KXL18Tc_EeyqO-0vXgFf5A" labelAlignment="LEFT">
-          <description xmi:type="style:BundledImageDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']/@style"/>
-        </ownedStyle>
-        <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']"/>
-      </ownedElements>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="_KXL18jc_EeyqO-0vXgFf5A" name="getCRS(monitor IProgressMonitor) : CoordinateReferenceSystem" tooltipText="getCRS(monitor) : CoordinateReferenceSystem">
-        <target xmi:type="ecore:EOperation" href="internal.ecore#//Layer/getCRS"/>
-        <semanticElements xmi:type="ecore:EOperation" href="internal.ecore#//Layer/getCRS"/>
-        <semanticElements xmi:type="ecore:EParameter" href="internal.ecore#//Layer/getCRS/monitor"/>
-        <ownedStyle xmi:type="diagram:BundledImage" uid="_KXMdADc_EeyqO-0vXgFf5A" labelAlignment="LEFT">
           <description xmi:type="style:BundledImageDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']/@style"/>
         </ownedStyle>
         <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='Operation']"/>

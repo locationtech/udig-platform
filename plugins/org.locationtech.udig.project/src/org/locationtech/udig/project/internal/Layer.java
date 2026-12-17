@@ -378,7 +378,8 @@ public interface Layer
     public Query getQuery(boolean selection);
 
     /**
-     * A convenience method for getCRS(null). Logs any exceptions with the Plugin log.
+     * Returns the CRS set for this layer or, if none is set, the CRS of its GeoResources. Logs any
+     * exceptions with the Plugin log.
      * <p>
      * This method also allows the CRS to be viewed as an attribute by EMF so ui components and
      * events can be raised. This method may block.

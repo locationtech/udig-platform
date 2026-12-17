@@ -215,6 +215,8 @@ public class ViewportModelImpl extends EObjectImpl implements ViewportModel {
 
     @Override
     public void setCRS(CoordinateReferenceSystem newCRS) {
+        // the scale in the old CRS, it is kept after the CRS change
+        double scale = getScaleDenominator();
         if (newCRS == null)
             throw new IllegalArgumentException("A CRS cannot be null"); //$NON-NLS-1$
         if (newCRS.equals(cRS))
@@ -238,7 +240,6 @@ public class ViewportModelImpl extends EObjectImpl implements ViewportModel {
                     DirectPosition newCenter = transform.transform(position,
                             new DirectPosition2D());
                     setCenter(new Coordinate(newCenter.getOrdinate(0), newCenter.getOrdinate(1)));
-                    double scale = getScaleDenominator();
                     setScale(scale);
                 }
             } catch (FactoryException e) {

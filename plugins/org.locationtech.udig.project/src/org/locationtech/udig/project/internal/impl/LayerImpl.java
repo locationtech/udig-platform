@@ -1452,10 +1452,48 @@ public class LayerImpl extends EObjectImpl implements Layer {
      */
     @Override
     public CoordinateReferenceSystem getCRS() {
-        if (cRS == null) {
-            return UNKNOWN_CRS;
+        return getCRS(null);
+    }
+
+    /**
+     * Returns the CRS set for this layer or, if none is set, the CRS of its GeoResources.
+     *
+     * @param monitor may be null
+     * @return the CRS of the layer or {@link #UNKNOWN_CRS} if it cannot be determined
+     */
+    private CoordinateReferenceSystem getCRS(IProgressMonitor monitor) {
+        if (cRS != null) {
+            return cRS;
         }
-        return cRS;
+        return getCRSInternal(monitor);
+    }
+
+    /**
+     * queries the georesources for a CRS
+     *
+     * @param monitor
+     * @return
+     */
+    private CoordinateReferenceSystem getCRSInternal(IProgressMonitor monitor) {
+        try {
+            CoordinateReferenceSystem crs = getGeoResource().getInfo(monitor).getCRS();
+            if (crs != null)
+                return crs;
+        } catch (Exception e) {
+            ProjectPlugin.log(null, e);
+        }
+
+        List<IGeoResource> list = getGeoResources();
+        for (IGeoResource resource : list) {
+            try {
+                if (resource.getInfo(monitor).getCRS() != null)
+                    return resource.getInfo(monitor).getCRS();
+            } catch (Exception e) {
+                ProjectPlugin.log(null, e);
+            }
+        }
+
+        return UNKNOWN_CRS;
     }
 
     /**
@@ -1480,6 +1518,7 @@ public class LayerImpl extends EObjectImpl implements Layer {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public void setCRSGen(CoordinateReferenceSystem newCRS) {
@@ -2261,7 +2300,7 @@ public class LayerImpl extends EObjectImpl implements Layer {
             return list.get(0);
         }
         if (adapter.isAssignableFrom(CoordinateReferenceSystem.class)) {
-            return adapter.cast(getCRS());
+            return adapter.cast(getCRS(monitor));
         }
         return null;
     }

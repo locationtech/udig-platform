@@ -51,9 +51,6 @@
     <eOperations name="getQuery" eType="#//Query">
       <eParameters name="selection" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
     </eOperations>
-    <eOperations name="getCRS" eType="#//CoordinateReferenceSystem">
-      <eParameters name="monitor" eType="#//IProgressMonitor"/>
-    </eOperations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="contextModel" eType="#//ContextModel"
         transient="true" eOpposite="#//ContextModel/layers"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="filter" eType="#//Filter"

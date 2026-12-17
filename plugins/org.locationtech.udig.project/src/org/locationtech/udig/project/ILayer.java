@@ -243,7 +243,7 @@ public interface ILayer extends ILegendItem, Comparable<ILayer> {
      * toolsets may need to perform a more detailed examination.
      * </p>
      *
-     * @see isSelectable
+     * @see Interaction
      * @param interaction
      * @return
      */
