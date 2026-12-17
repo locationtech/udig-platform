@@ -23,19 +23,26 @@ public class DistanceToolCommandHandler extends AbstractHandler implements ITool
     private DistanceTool tool;
     private String current;
     private static final String ID = "org.locationtech.udig.tool.edit.clearAction"; //$NON-NLS-1$
+
     @Override
-    public void setTool( Tool tool ) {
+    public void setTool(Tool tool) {
         this.tool = (DistanceTool) tool;
     }
 
     @Override
-    public void setCurrentCommandId( String currentCommandId ) {
+    public void setCurrentCommandId(String currentCommandId) {
         this.current = currentCommandId;
     }
 
+    /**
+     * Clears the measurement of the distance tool (ESC).
+     * <p>
+     * The tool manager registers this handler for the command when it loads the tools, so the command also runs while
+     * another tool is active. Then the distance tool has no context and there is nothing to clear.
+     */
     @Override
-    public Object execute( ExecutionEvent event ) throws ExecutionException {
-        if (ID.equals(current)) {
+    public Object execute(ExecutionEvent event) throws ExecutionException {
+        if (ID.equals(current) && isToolActive()) {
             tool.reset();
             IActionBars actionBars = tool.getContext().getActionBars();
             if (actionBars == null) {
@@ -43,7 +50,7 @@ public class DistanceToolCommandHandler extends AbstractHandler implements ITool
             }
             final IStatusLineManager statusBar = actionBars.getStatusLineManager();
             if (statusBar != null) {
-                tool.getContext().updateUI(new Runnable(){
+                tool.getContext().updateUI(new Runnable() {
                     @Override
                     public void run() {
                         statusBar.setErrorMessage(null);
@@ -54,6 +61,10 @@ public class DistanceToolCommandHandler extends AbstractHandler implements ITool
             }
         }
         return null;
+    }
+
+    private boolean isToolActive() {
+        return tool != null && tool.isActive() && tool.getContext() != null;
     }
 
 }
