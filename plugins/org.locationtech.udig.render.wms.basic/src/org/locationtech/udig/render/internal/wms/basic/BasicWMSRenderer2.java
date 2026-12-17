@@ -154,7 +154,7 @@ public class BasicWMSRenderer2 extends RendererImpl implements IMultiLayerRender
 
     @Override
     public void render(Graphics2D destination, IProgressMonitor monitor) throws RenderException {
-        render(destination, getContext().getImageBounds(), monitor);
+        render(destination, getRenderBounds(), monitor);
     }
 
     @Override
@@ -261,6 +261,8 @@ public class BasicWMSRenderer2 extends RendererImpl implements IMultiLayerRender
             // check that a request is needed (not out of a bounds, invalid, etc)
             if (requestBBox == NILL_BOX) {
                 endLayerStatus = ILayer.WARNING;
+                WMSPlugin.log(
+                        "WMS skip rendering : Bounds of the data are outside the bounds of the viewscreen.");
                 return;
             }
             assert requestBBox.getCoordinateReferenceSystem().equals(requestCRS);
