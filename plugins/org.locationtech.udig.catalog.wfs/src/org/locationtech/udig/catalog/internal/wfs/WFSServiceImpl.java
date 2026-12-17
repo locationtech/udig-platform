@@ -66,10 +66,10 @@ public class WFSServiceImpl extends IService {
     }
 
     /**
-     * Required adoptions:
+     * Required adaptations:
      * <ul>
      * <li>IServiceInfo.class
-     * <li>List.class <IGeoResource>
+     * <li>{@code List<IGeoResource>}
      * </ul>
      *
      * @see org.locationtech.udig.catalog.IService#resolve(java.lang.Class,

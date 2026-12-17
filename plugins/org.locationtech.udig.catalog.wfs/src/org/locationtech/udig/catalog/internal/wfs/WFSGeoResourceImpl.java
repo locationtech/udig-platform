@@ -80,7 +80,7 @@ public class WFSGeoResourceImpl extends IGeoResource {
     }
 
     /**
-     * Required adoptions:
+     * Required adaptations:
      * <ul>
      * <li>IGeoResourceInfo.class
      * <li>IService.class
