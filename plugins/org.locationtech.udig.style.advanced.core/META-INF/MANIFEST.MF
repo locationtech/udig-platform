@@ -2,6 +2,7 @@ Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: Advanced Style Core
 Bundle-SymbolicName: org.locationtech.udig.style.advanced.core
+Automatic-Module-Name: org.locationtech.udig.style.advanced.core
 Bundle-Version: 3.0.0.qualifier
 Bundle-Activator: org.locationtech.udig.style.advanced.core.AdvancedStylePlugin
 Bundle-Vendor: HydroloGIS S.r.l.
