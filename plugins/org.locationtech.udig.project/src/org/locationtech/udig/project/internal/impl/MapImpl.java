@@ -1450,11 +1450,6 @@ public class MapImpl extends EObjectImpl implements Map {
                     }
                 }
                 break;
-            case RenderPackage.VIEWPORT_MODEL__BOUNDS:
-                if (msg.getNotifier() == viewportModelInternal && eResource() != null) {
-                    eResource().setModified(true);
-                }
-                break;
             }
         }
     };
