@@ -11,6 +11,7 @@
 package org.locationtech.udig.catalog;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 import java.io.IOException;
 import java.io.Serializable;
@@ -20,6 +21,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicReference;
 
 import org.eclipse.core.runtime.IProgressMonitor;
 import org.eclipse.core.runtime.NullProgressMonitor;
@@ -105,19 +107,31 @@ public class ServiceParameterPersisterTest {
         assertPersistance(service);
     }
 
+    /**
+     * {@link AtomicReference} has no constructor that takes a String, so the restorer creates it with its default
+     * constructor and sets the value with a setter.
+     */
+    @Test
+    public void testPersistValueRestoredWithSetter() throws Exception {
+        URL url = new URL("http://someurl.org"); //$NON-NLS-1$
+        AtomicReference<String> id = new AtomicReference<>("SomeValue"); //$NON-NLS-1$
+        TestService service = new TestService(url, id);
+
+        assertPersistance(service);
+        assertTrue(restorer.map.get(TestService.PARAM_VALUE) instanceof AtomicReference);
+    }
+
     class TestPersister extends ServiceParameterPersister {
         ID id;
 
         Map<String, Serializable> map;
 
         public TestPersister() {
-            super(CatalogPlugin.getDefault().getLocalCatalog(),
-                    CatalogPlugin.getDefault().getServiceFactory());
+            super(CatalogPlugin.getDefault().getLocalCatalog(), CatalogPlugin.getDefault().getServiceFactory());
         }
 
         @Override
-        protected void locateService(ID url, Map<String, Serializable> map,
-                Map<String, Serializable> properties,
+        protected void locateService(ID url, Map<String, Serializable> map, Map<String, Serializable> properties,
                 Map<ID, Map<String, Serializable>> resourcePropertyMap) {
 
             this.id = url;
