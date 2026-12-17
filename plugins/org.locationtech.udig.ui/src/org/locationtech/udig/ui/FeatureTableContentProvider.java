@@ -651,6 +651,7 @@ class FeatureTableContentProvider implements ILazyContentProvider, IProvider<Col
                 }
                 
                 selectionFids.clear();
+                owningFeatureTableControl.getViewer().setItemCount(features.size());
                 owningFeatureTableControl.getViewer().getTable().clearAll();
             }
         };
