@@ -14,6 +14,7 @@ import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.locationtech.udig.project.interceptor.LayerInterceptor;
 import org.locationtech.udig.project.internal.Layer;
 import org.locationtech.udig.project.internal.Map;
+import org.locationtech.udig.project.internal.render.ViewportModel;
 import org.locationtech.udig.project.internal.render.impl.ViewportModelImpl;
 import org.locationtech.udig.ui.ProgressManager;
 
@@ -26,7 +27,7 @@ import org.locationtech.udig.ui.ProgressManager;
 public class InitMapBoundsInterceptor implements LayerInterceptor {
 
     @Override
-    public void run(Layer layer) {
+    public void run(final Layer layer) {
         if (layer.getMap() == null) {
             // this check is here because we could be doing a copy
             return;
@@ -35,14 +36,15 @@ public class InitMapBoundsInterceptor implements LayerInterceptor {
             // this check is here because we are probably loading
             return;
         }
-        Map map = layer.getMapInternal();
+        final Map map = layer.getMapInternal();
+        final ViewportModel viewportModel = map.getViewportModelInternal();
 
-        ReferencedEnvelope bounds = map.getViewportModelInternal().getBounds();
+        ReferencedEnvelope bounds = viewportModel.getBounds();
         // If first layer or if the CRS has been unchanged from the original BBox
         if (map.getMapLayers().size() == 1
                 || bounds == ViewportModelImpl.getDefaultReferencedEnvelope()) {
             bounds = map.getBounds(ProgressManager.instance().get());
-            map.getViewportModelInternal().setBounds(bounds);
+            viewportModel.setBounds(bounds);
         }
     }
 
