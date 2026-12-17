@@ -24,8 +24,9 @@ import org.osgi.framework.BundleContext;
  */
 public class WfsPlugin extends AbstractUIPlugin {
     // The shared instance.
-    private static WfsPlugin plugin = new WfsPlugin();
+    private static WfsPlugin plugin;
 
+    // Resource bundle.
     private ResourceBundle resourceBundle;
 
     public static final String ID = "org.locationtech.udig.catalog.internal.wfs"; //$NON-NLS-1$
@@ -33,7 +34,7 @@ public class WfsPlugin extends AbstractUIPlugin {
     /**
      * The constructor.
      */
-    private WfsPlugin() {
+    public WfsPlugin() {
         super();
         plugin = this;
     }
@@ -94,7 +95,7 @@ public class WfsPlugin extends AbstractUIPlugin {
      * <p>
      * This will be a user visible ERROR iff:
      * <ul>
-     * <li>t is an Exception we are assuming it is human readable or if a message is provided
+     * <li>t is an Exception we are assuming it is human readable or if a message is provided</li>
      * </ul>
      * </p>
      *
@@ -114,8 +115,8 @@ public class WfsPlugin extends AbstractUIPlugin {
      * <pre>
      * <code>
      * private static final String RENDERING = "org.locationtech.udig.project/render/trace";
-     * if( ProjectUIPlugin.getDefault().isDebugging() && "true".equalsIgnoreCase( RENDERING ) ){
-     *      System.out.println( "your message here" );
+     * if (ProjectUIPlugin.getDefault().isDebugging() && "true".equalsIgnoreCase(RENDERING)){
+     *      System.out.println("your message here");
      * }
      * </code>
      * </pre>
@@ -138,7 +139,7 @@ public class WfsPlugin extends AbstractUIPlugin {
      * <p>
      * Note: ProjectUIPlugin.getDefault().isDebugging() must also be on.
      * <ul>
-     * <li>Trace.RENDER - trace rendering progress
+     * <li>Trace.RENDER - trace rendering progress</li>
      * </ul>
      * </p>
      *

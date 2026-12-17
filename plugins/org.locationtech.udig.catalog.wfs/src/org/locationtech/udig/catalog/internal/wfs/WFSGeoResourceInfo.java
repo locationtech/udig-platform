@@ -89,9 +89,6 @@ class WFSGeoResourceInfo extends IGeoResourceInfo {
         icon = Glyph.icon(ft);
     }
 
-    /**
-     * @see org.locationtech.udig.catalog.IGeoResourceInfo#getCRS()
-     */
     @Override
     public CoordinateReferenceSystem getCRS() {
         if (crs != null)
