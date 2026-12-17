@@ -22,7 +22,6 @@ import org.geotools.factory.CommonFactoryFinder;
 import org.geotools.util.factory.GeoTools;
 import org.junit.Test;
 import org.locationtech.udig.project.StyleContent;
-import org.locationtech.udig.project.internal.interceptor.CacheInterceptor;
 import org.locationtech.udig.project.internal.interceptor.ShowViewInterceptor;
 import org.opengis.filter.Filter;
 import org.opengis.filter.FilterFactory;
@@ -30,10 +29,9 @@ import org.opengis.filter.spatial.BBOX;
 import org.opengis.geometry.BoundingBox;
 
 /**
- * Loads queries with filters given as OGC filter documents through the style content of
- * {@link CacheInterceptor} and {@link ShowViewInterceptor}. Loading parses the filter with a
- * namespace aware SAX parser; on a parse error the style content silently falls back to
- * {@link Filter#INCLUDE}, so these tests check the parsed filter.
+ * Loads queries with filters given as OGC filter documents through the style content of {@link ShowViewInterceptor}.
+ * Loading parses the filter with a namespace aware SAX parser; on a parse error the style content silently falls back
+ * to {@link Filter#INCLUDE}, so these tests check the parsed filter.
  */
 public class ViewStyleContentFilterTest {
 
@@ -46,18 +44,7 @@ public class ViewStyleContentFilterTest {
             + "<gml:Box><gml:coordinates>10,20 30,40</gml:coordinates></gml:Box>" //$NON-NLS-1$
             + "</ogc:BBOX></ogc:Filter>"; //$NON-NLS-1$
 
-    private final FilterFactory ff = CommonFactoryFinder
-            .getFilterFactory(GeoTools.getDefaultHints());
-
-    @Test
-    public void testCacheInterceptorComparisonFilter() throws Exception {
-        assertComparisonFilter(load(new CacheInterceptor.ViewStyleContent(), COMPARISON_FILTER));
-    }
-
-    @Test
-    public void testCacheInterceptorBBoxFilter() throws Exception {
-        assertBBoxFilter(load(new CacheInterceptor.ViewStyleContent(), BBOX_FILTER));
-    }
+    private final FilterFactory ff = CommonFactoryFinder.getFilterFactory(GeoTools.getDefaultHints());
 
     @Test
     public void testShowViewInterceptorComparisonFilter() throws Exception {

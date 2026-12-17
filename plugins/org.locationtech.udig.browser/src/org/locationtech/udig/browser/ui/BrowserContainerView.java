@@ -70,6 +70,7 @@ import org.locationtech.udig.project.ui.internal.ApplicationGISInternal;
  * </p>
  *
  * @author mleslie
+ *
  * @since 1.0.0
  */
 public class BrowserContainerView extends ViewPart {
@@ -127,8 +128,7 @@ public class BrowserContainerView extends ViewPart {
 
         private CTabItem item;
 
-        public BrowserProgressListener(final IProgressMonitor monitor, final CTabItem item,
-                CTabFolder tabFolder) {
+        public BrowserProgressListener(final IProgressMonitor monitor, final CTabItem item, CTabFolder tabFolder) {
             this.monitor = monitor;
             this.item = item;
             tabFolder.addCTabFolder2Listener(new CTabFolder2Adapter() {
@@ -184,8 +184,7 @@ public class BrowserContainerView extends ViewPart {
                     completed(event);
                 }
             } else {
-                String msg = MessageFormat.format(Messages.BrowserContainerView_loadingMessage,
-                        item.getText());
+                String msg = MessageFormat.format(Messages.BrowserContainerView_loadingMessage, item.getText());
                 monitor.beginTask(msg, event.total);
                 monitor.worked(event.current);
                 current = event.current;
@@ -216,8 +215,7 @@ public class BrowserContainerView extends ViewPart {
         }
 
         BrowserData(IMemento m) {
-            this(m.getString(BROWSER_NAME), m.getString(BROWSER_URL),
-                    m.getString(BROWSER_LISTENER));
+            this(m.getString(BROWSER_NAME), m.getString(BROWSER_URL), m.getString(BROWSER_LISTENER));
         }
 
         /**
@@ -244,12 +242,8 @@ public class BrowserContainerView extends ViewPart {
             if (this.listener == null || this.listener.equals("DEFAULT")) //$NON-NLS-1$
                 return null;
             try {
-                return (LocationListener) Class.forName(this.listener).newInstance();
-            } catch (InstantiationException e) {
-                //
-            } catch (IllegalAccessException e) {
-                //
-            } catch (ClassNotFoundException e) {
+                return (LocationListener) Class.forName(this.listener).getDeclaredConstructor().newInstance();
+            } catch (ReflectiveOperationException e) {
                 //
             }
             return null;
@@ -298,10 +292,8 @@ public class BrowserContainerView extends ViewPart {
             }
             this.browserData = null;
         } else {
-            String initialBrowserURL = System.getProperty(BROWSER_INITIAL_URL_PROPERTY,
-                    "http://udig.github.io/data/");
-            addTab(Messages.BrowserContainerView_tabTitle, initialBrowserURL, (Image) null,
-                    getListener()); // $NON-NLS-1$
+            String initialBrowserURL = System.getProperty(BROWSER_INITIAL_URL_PROPERTY, "http://udig.github.io/data/");
+            addTab(Messages.BrowserContainerView_tabTitle, initialBrowserURL, (Image) null, getListener()); // $NON-NLS-1$
         }
     }
 
@@ -330,10 +322,8 @@ public class BrowserContainerView extends ViewPart {
             };
             this.forward.setEnabled(false);
             this.forward.setText(Messages.BrowserContainerView_forward_text);
-            this.forward
-                    .setImageDescriptor(BrowserPlugin.getImageDescriptor(this.forwardIconEnabled));
-            this.forward.setDisabledImageDescriptor(
-                    BrowserPlugin.getImageDescriptor(this.forwardIconDisabled));
+            this.forward.setImageDescriptor(BrowserPlugin.getImageDescriptor(this.forwardIconEnabled));
+            this.forward.setDisabledImageDescriptor(BrowserPlugin.getImageDescriptor(this.forwardIconDisabled));
             this.forward.setToolTipText(Messages.BrowserContainerView_forward_tooltip);
         }
         return this.forward;
@@ -360,10 +350,8 @@ public class BrowserContainerView extends ViewPart {
             };
             this.backward.setEnabled(false);
             this.backward.setText(Messages.BrowserContainerView_back_text);
-            this.backward
-                    .setImageDescriptor(BrowserPlugin.getImageDescriptor(this.backwardIconEnabled));
-            this.backward.setDisabledImageDescriptor(
-                    BrowserPlugin.getImageDescriptor(this.backwardIconDisabled));
+            this.backward.setImageDescriptor(BrowserPlugin.getImageDescriptor(this.backwardIconEnabled));
+            this.backward.setDisabledImageDescriptor(BrowserPlugin.getImageDescriptor(this.backwardIconDisabled));
             this.backward.setToolTipText(Messages.BrowserContainerView_back_tooltip);
         }
         return this.backward;
@@ -387,10 +375,8 @@ public class BrowserContainerView extends ViewPart {
             };
             this.refresh.setEnabled(true);
             this.refresh.setText(Messages.BrowserContainerView_refresh);
-            this.refresh
-                    .setImageDescriptor(BrowserPlugin.getImageDescriptor(this.refreshIconEnabled));
-            this.refresh
-                    .setImageDescriptor(BrowserPlugin.getImageDescriptor(this.refreshIconEnabled));
+            this.refresh.setImageDescriptor(BrowserPlugin.getImageDescriptor(this.refreshIconEnabled));
+            this.refresh.setImageDescriptor(BrowserPlugin.getImageDescriptor(this.refreshIconEnabled));
             this.refresh.setToolTipText(Messages.BrowserContainerView_refresh);
         }
         return this.refresh;
@@ -501,8 +487,7 @@ public class BrowserContainerView extends ViewPart {
         if (name != null) {
             item.setText(name);
         } else {
-            item.setText(MessageFormat.format(Messages.BrowserContainerView_pageCount,
-                    new Object[] { count++ }));
+            item.setText(MessageFormat.format(Messages.BrowserContainerView_pageCount, new Object[] { count++ }));
         }
         Browser browser = createBrowser(item, listen);
         browser.setUrl(url);
@@ -602,8 +587,7 @@ public class BrowserContainerView extends ViewPart {
         item.setControl(browser);
         tabMap.put(browser, item);
 
-        final IProgressMonitor monitor = getViewSite().getActionBars().getStatusLineManager()
-                .getProgressMonitor();
+        final IProgressMonitor monitor = getViewSite().getActionBars().getStatusLineManager().getProgressMonitor();
 
         browser.addProgressListener(new BrowserProgressListener(monitor, item, tabFolder));
 
@@ -614,8 +598,8 @@ public class BrowserContainerView extends ViewPart {
         addTab(null, url, listen);
     }
 
-    private class ChangeListener implements LocationListener, VisibilityWindowListener,
-            SelectionListener, OpenWindowListener, CloseWindowListener, TitleListener {
+    private class ChangeListener implements LocationListener, VisibilityWindowListener, SelectionListener,
+            OpenWindowListener, CloseWindowListener, TitleListener {
 
         @Override
         public void changing(LocationEvent event) {
@@ -668,8 +652,7 @@ public class BrowserContainerView extends ViewPart {
         public void open(WindowEvent event) {
             CTabItem item = new CTabItem(tabFolder, SWT.NONE);
             Browser browser = createBrowser(item, null);
-            item.setText(MessageFormat.format(Messages.BrowserContainerView_pageCount,
-                    new Object[] { count++ }));
+            item.setText(MessageFormat.format(Messages.BrowserContainerView_pageCount, new Object[] { count++ }));
             tabFolder.setSelection(item);
             event.browser = browser;
         }
