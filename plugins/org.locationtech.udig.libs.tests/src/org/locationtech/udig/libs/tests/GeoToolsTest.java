@@ -10,7 +10,6 @@
  */
 package org.locationtech.udig.libs.tests;
 
-
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 
@@ -33,10 +32,10 @@ import org.opengis.filter.expression.Literal;
 import org.osgi.framework.Bundle;
 
 /**
- * This JUnit TestCase is used to verify that GeoTools has been correctly
- * obtained from the libs plugin.
+ * This JUnit TestCase is used to verify that GeoTools has been correctly obtained from the libs plugin.
  *
  * @author Jody Garnett
+ *
  * @since 1.2.0
  */
 public class GeoToolsTest {
@@ -46,17 +45,17 @@ public class GeoToolsTest {
      */
     @BeforeClass
     public static void setUpBeforeClass() throws Exception {
-        Bundle bundle = Platform.getBundle( Activator.ID );
-        if( bundle == null ){
+        Bundle bundle = Platform.getBundle(Activator.ID);
+        if (bundle == null) {
             throw new IllegalStateException("Please run as a JUnit Plug-in Test");
         }
     }
 
     @Test
-    public void testGeoTools(){
+    public void testGeoTools() {
         Version version = GeoTools.getVersion();
-        assertEquals( 22, version.getMajor() );
-        assertEquals( 1, version.getMinor() );
+        assertEquals(29, version.getMajor());
+        assertEquals(6, version.getMinor());
     }
 
     @Ignore("FIXME: due to migration to batik bundle from Orbit")
@@ -66,25 +65,26 @@ public class GeoToolsTest {
 
         SVGGraphicFactory svgFactory = new SVGGraphicFactory();
         FilterFactory2 ff = CommonFactoryFinder.getFilterFactory2(null);
-        Literal expr = ff.literal( url.toExternalForm() );
+        Literal expr = ff.literal(url.toExternalForm());
 
-        Icon icon = svgFactory.getIcon(null, expr, "image/svg",16 );
-        assertNotNull( icon );
+        Icon icon = svgFactory.getIcon(null, expr, "image/svg", 16);
+        assertNotNull(icon);
 
     }
 
-//    @Ignore("FIXME: due to migration to batik bundle from Orbit")
-//    @Test
-//    public void testParseSVG() throws Exception {
-//        URL url = GeoToolsTest.class.getResource("example.svg");
-//        String parser = XMLResourceDescriptor.getXMLParserClassName();
-//        System.out.println("used parser : " + parser);
-//        SAXSVGDocumentFactory f = new SAXSVGDocumentFactory(parser);
-//        f.createDocument(url.toString());
-//    }
+    // @Ignore("FIXME: due to migration to batik bundle from Orbit")
+    // @Test
+    // public void testParseSVG() throws Exception {
+    // URL url = GeoToolsTest.class.getResource("example.svg");
+    // String parser = XMLResourceDescriptor.getXMLParserClassName();
+    // System.out.println("used parser : " + parser);
+    // SAXSVGDocumentFactory f = new SAXSVGDocumentFactory(parser);
+    // f.createDocument(url.toString());
+    // }
 
     @Test
     public void testLoadClassSchemaCatalogWithResolverDependencies() throws Exception {
-        assertNotNull("class need org.apache.xml.resolver dependency to load", SchemaCatalog.build(new URL("http://maven.apache.org/xsd/maven-4.0.0.xsd")));
+        assertNotNull("class need org.apache.xml.resolver dependency to load",
+                SchemaCatalog.build(new URL("http://maven.apache.org/xsd/maven-4.0.0.xsd")));
     }
 }

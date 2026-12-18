@@ -42,7 +42,6 @@ Additional plug-ins are defined teach the catalog about additional file formats,
 catalogs:
 
 -  org.locationtech.udig.catalog.arcgrid
--  org.locationtech.udig.catalog.arcsde
 -  org.locationtech.udig.catalog.db2
 -  org.locationtech.udig.catalog.geotiff
 -  org.locationtech.udig.catalog.imageio - requires ImageIO-Ext installed into your JRE

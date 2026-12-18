@@ -21,7 +21,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import org.geotools.data.ows.HTTPResponse;
+import org.geotools.http.HTTPResponse;
 import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.geotools.ows.ServiceException;
 import org.geotools.ows.wms.Layer;
@@ -73,8 +73,7 @@ public class WMSBasicTest {
 
     @Before
     public void setUp() throws Exception {
-        stableWMS = new URL(
-                "http://vmap0.tiles.osgeo.org/wms/vmap0?SERVICE=wms&VERSION=1.1.0&REQUEST=GetCapabilities");
+        stableWMS = new URL("http://vmap0.tiles.osgeo.org/wms/vmap0?SERVICE=wms&VERSION=1.1.0&REQUEST=GetCapabilities");
         CatalogTestUtils.assumeNoConnectionException(stableWMS, 2000);
 
         crs = CRS.decode("EPSG:4326");
@@ -106,13 +105,12 @@ public class WMSBasicTest {
     public void testWMSBasic() throws Exception {
         InfoTool infoTool = new InfoTool();
 
-        IToolContext context = new TestToolContext(this.bufferedClickBbox, this.crs,
-                this.viewportPane, this.layers, this.viewportModel);
+        IToolContext context = new TestToolContext(this.bufferedClickBbox, this.crs, this.viewportPane, this.layers,
+                this.viewportModel);
 
         infoTool.setContext(context);
 
-        MapMouseEvent e = new MapMouseEvent(null, 5, 5, MapMouseEvent.NONE, MapMouseEvent.NONE,
-                MapMouseEvent.NONE);
+        MapMouseEvent e = new MapMouseEvent(null, 5, 5, MapMouseEvent.NONE, MapMouseEvent.NONE, MapMouseEvent.NONE);
 
         /*
          * box from from InfoTool.mouseReleased()
@@ -149,8 +147,7 @@ public class WMSBasicTest {
         }
 
         @Override
-        public GetFeatureInfoResponse issueRequest(GetFeatureInfoRequest request)
-                throws IOException, ServiceException {
+        public GetFeatureInfoResponse issueRequest(GetFeatureInfoRequest request) throws IOException, ServiceException {
 
             if ((request.getProperties().get(GetFeatureInfoRequest.QUERY_X).equals("200"))
                     && (request.getProperties().get(GetFeatureInfoRequest.QUERY_Y).equals("200"))) {

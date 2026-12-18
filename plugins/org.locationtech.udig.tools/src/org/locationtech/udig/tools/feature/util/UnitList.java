@@ -42,8 +42,8 @@ import org.osgi.framework.Bundle;
 import si.uom.NonSI;
 import si.uom.SI;
 import systems.uom.common.USCustomary;
-import tec.uom.se.quantity.Quantities;
-import tec.uom.se.unit.MetricPrefix;
+import tech.units.indriya.quantity.Quantities;
+import javax.measure.MetricPrefix;
 
 /**
  * Class responsible of managing the most common used units.
@@ -147,10 +147,10 @@ public final class UnitList {
     }
 
     /**
-     * Returns a set of the most commonly used units of measure for measuring lengths at a GIS
-     * application scale
+     * Returns a set of the most commonly used units of measure for measuring lengths at a GIS application scale
      *
      * @return a set of the most common units to use in operations like buffer, Parallels, etc.
+     *
      * @throws Exception
      */
     public synchronized Set<Unit<?>> getCommonLengthUnits() throws Exception {
@@ -242,7 +242,9 @@ public final class UnitList {
     /**
      * Returns the localized unit name
      *
-     * @param unit the unit
+     * @param unit
+     *            the unit
+     *
      * @return the localized
      */
     public synchronized String getUnitName(final Unit<?> unit) {

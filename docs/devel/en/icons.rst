@@ -437,7 +437,6 @@ Catalog:
 -  icons/etool16/wfs\_wiz.gif WFS Wizard
 -  icons/etool16/postgis\_wiz.gif PostGIS wizard
 -  icons/etool16/oracle\_wiz.gif Oracle Wizard
--  icons/etool16/acrsde\_wiz.gif ArcSDE Wizard
 
 Edit Tools
 
@@ -494,7 +493,6 @@ view16
 wizban
 ^^^^^^
 
--  icons/wizban/arcsde\_wiz.gif ArcSDE Wizard
 -  icons/wizban/oracle\_wiz.gif Oracle Wizard
 -  icons/wizban/postgis\_wiz.gif PostGIS Wizard
 -  icons/wizban/shapefile\_wiz.gif ShapeFile Wizard
