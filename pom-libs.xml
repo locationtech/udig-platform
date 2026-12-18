@@ -58,8 +58,8 @@
 
   <dependencies>
     <!-- globally excluded dependencies for udig.libs (host) bundle and udig.libs.xxx (extensions) using fragments -->
-    <!-- Java Advanced Imaging is bundled into our JRE - as such we don't need 
-           them to be downloaded now; however we must run with: -Dosgi.parentClassloader=ext -->
+    <!-- Java Advanced Imaging and ImageIO are not packed into udig.libs: uDig ships them as
+           bundles of the feature javax.media.jai_imageio-feature -->
     <dependency>
       <groupId>javax.media</groupId>
       <artifactId>jai_imageio</artifactId>
