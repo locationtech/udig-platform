@@ -20,6 +20,8 @@ import java.net.URL;
 import java.net.URLDecoder;
 import java.net.URLEncoder;
 
+import javax.xml.parsers.SAXParser;
+import javax.xml.parsers.SAXParserFactory;
 import javax.xml.transform.TransformerException;
 
 import org.eclipse.core.runtime.IProgressMonitor;
@@ -53,7 +55,6 @@ import org.xml.sax.SAXException;
 import org.xml.sax.XMLReader;
 import org.xml.sax.helpers.AttributesImpl;
 import org.xml.sax.helpers.XMLFilterImpl;
-import org.xml.sax.helpers.XMLReaderFactory;
 
 /**
  * If a filter or a query is in the layer style blackboard under the key: the {@link #KEY} then this interceptor will
@@ -311,8 +312,12 @@ public class ShowViewInterceptor implements IResourceInterceptor<FeatureSource<S
             GMLFilterDocument filterDocument = new GMLFilterDocument(filterGeometry);
 
             try {
-                // parse xml
-                XMLReader reader = new FilterElementReader(XMLReaderFactory.createXMLReader());
+                // parse XML
+                SAXParserFactory factory = SAXParserFactory.newInstance();
+                factory.setNamespaceAware(true);
+
+                SAXParser parser = factory.newSAXParser();
+                XMLReader reader = new FilterElementReader(parser.getXMLReader());
                 reader.setContentHandler(filterDocument);
                 reader.parse(input);
             } catch (Exception e) {
