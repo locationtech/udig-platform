@@ -41,13 +41,13 @@ import org.locationtech.udig.project.internal.ProjectPackage;
  * end-user-doc -->
  * <p>
  * The following features are implemented:
+ * </p>
  * <ul>
  * <li>{@link org.locationtech.udig.printing.model.impl.PageImpl#getName <em>Name</em>}</li>
  * <li>{@link org.locationtech.udig.printing.model.impl.PageImpl#getProjectInternal <em>Project
  * Internal</em>}</li>
  * <li>{@link org.locationtech.udig.printing.model.impl.PageImpl#getBoxes <em>Boxes</em>}</li>
  * </ul>
- * </p>
  *
  * @generated
  */
@@ -387,7 +387,7 @@ public class PageImpl extends ElementImpl implements Page {
         if (eIsProxy())
             return super.toString();
 
-        StringBuffer result = new StringBuffer(super.toString());
+        StringBuilder result = new StringBuilder(super.toString());
         result.append(" (name: ");
         result.append(name);
         result.append(')');

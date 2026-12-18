@@ -23,6 +23,7 @@ import org.locationtech.udig.printing.model.ModelPackage;
  * end-user-doc -->
  * <p>
  * The following features are implemented:
+ * </p>
  * <ul>
  * <li>{@link org.locationtech.udig.printing.model.impl.ConnectionImpl#isConnected
  * <em>Connected</em>}</li>
@@ -31,7 +32,6 @@ import org.locationtech.udig.printing.model.ModelPackage;
  * <li>{@link org.locationtech.udig.printing.model.impl.ConnectionImpl#getTarget
  * <em>Target</em>}</li>
  * </ul>
- * </p>
  *
  * @generated
  */
@@ -295,7 +295,7 @@ public class ConnectionImpl extends ElementImpl implements Connection {
         if (eIsProxy())
             return super.toString();
 
-        StringBuffer result = new StringBuffer(super.toString());
+        StringBuilder result = new StringBuilder(super.toString());
         result.append(" (connected: ");
         result.append(connected);
         result.append(')');

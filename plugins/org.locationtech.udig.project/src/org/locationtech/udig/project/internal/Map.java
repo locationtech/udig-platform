@@ -47,9 +47,9 @@ public interface Map extends ProjectElement, IMap {
     public ContextModel getContextModel();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.Map#getContextModel <em>Context Model</em>}' containment reference.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * Sets the value of the '{@link org.locationtech.udig.project.internal.Map#getContextModel
+     * <em>Context Model</em>}' containment reference. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>Context Model</em>' containment reference.
      * @see #getContextModel()
      * @generated
@@ -65,8 +65,10 @@ public interface Map extends ProjectElement, IMap {
     public ViewportModel getViewportModelInternal();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.Map#getViewportModelInternal <em>Viewport Model Internal</em>}' containment reference.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Sets the value of the
+     * '{@link org.locationtech.udig.project.internal.Map#getViewportModelInternal <em>Viewport
+     * Model Internal</em>}' containment reference. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>Viewport Model Internal</em>' containment reference.
      * @see #getViewportModelInternal()
      * @generated
@@ -82,8 +84,9 @@ public interface Map extends ProjectElement, IMap {
     BrewerPalette getColorPalette();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.Map#getColorPalette <em>Color Palette</em>}' attribute.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Sets the value of the '{@link org.locationtech.udig.project.internal.Map#getColorPalette
+     * <em>Color Palette</em>}' attribute. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>Color Palette</em>' attribute.
      * @see #getColorPalette()
      * @generated
@@ -97,8 +100,9 @@ public interface Map extends ProjectElement, IMap {
     public ColourScheme getColourScheme();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.Map#getColourScheme <em>Colour Scheme</em>}' attribute.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Sets the value of the '{@link org.locationtech.udig.project.internal.Map#getColourScheme
+     * <em>Colour Scheme</em>}' attribute. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>Colour Scheme</em>' attribute.
      * @see #getColourScheme()
      * @generated
@@ -123,8 +127,9 @@ public interface Map extends ProjectElement, IMap {
     String getAbstract();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.Map#getAbstract <em>Abstract</em>}' attribute.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Sets the value of the '{@link org.locationtech.udig.project.internal.Map#getAbstract
+     * <em>Abstract</em>}' attribute. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>Abstract</em>' attribute.
      * @see #getAbstract()
      * @generated
@@ -168,8 +173,10 @@ public interface Map extends ProjectElement, IMap {
     public EditManager getEditManagerInternal();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.Map#getEditManagerInternal <em>Edit Manager Internal</em>}' containment reference.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Sets the value of the
+     * '{@link org.locationtech.udig.project.internal.Map#getEditManagerInternal <em>Edit Manager
+     * Internal</em>}' containment reference. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>Edit Manager Internal</em>' containment reference.
      * @see #getEditManagerInternal()
      * @generated
@@ -185,8 +192,10 @@ public interface Map extends ProjectElement, IMap {
     public RenderManager getRenderManagerInternal();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.Map#getRenderManagerInternal <em>Render Manager Internal</em>}' reference.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Sets the value of the
+     * '{@link org.locationtech.udig.project.internal.Map#getRenderManagerInternal <em>Render
+     * Manager Internal</em>}' reference. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>Render Manager Internal</em>' reference.
      * @see #getRenderManagerInternal()
      * @generated
@@ -242,8 +251,9 @@ public interface Map extends ProjectElement, IMap {
     LayerFactory getLayerFactory();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.Map#getLayerFactory <em>Layer Factory</em>}' containment reference.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Sets the value of the '{@link org.locationtech.udig.project.internal.Map#getLayerFactory
+     * <em>Layer Factory</em>}' containment reference. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>Layer Factory</em>' containment reference.
      * @see #getLayerFactory()
      * @generated
@@ -257,8 +267,10 @@ public interface Map extends ProjectElement, IMap {
     Blackboard getBlackBoardInternal();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.Map#getBlackBoardInternal <em>Black Board Internal</em>}' containment reference.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Sets the value of the
+     * '{@link org.locationtech.udig.project.internal.Map#getBlackBoardInternal <em>Black Board
+     * Internal</em>}' containment reference. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>Black Board Internal</em>' containment reference.
      * @see #getBlackBoardInternal()
      * @generated
@@ -266,14 +278,15 @@ public interface Map extends ProjectElement, IMap {
     void setBlackBoardInternal(Blackboard value);
 
     /**
-     * Returns the value of the '<em><b>Legend</b></em>' containment reference list.
-     * The list contents are of type {@link org.locationtech.udig.project.ILegendItem}.
-     * <!-- begin-user-doc -->
+     * Returns the value of the '<em><b>Legend</b></em>' containment reference list. The list
+     * contents are of type {@link org.locationtech.udig.project.ILegendItem}. <!-- begin-user-doc
+     * -->
      * <p>
-     * If the meaning of the '<em>Legend</em>' containment reference list isn't clear,
-     * there really should be more of a description here...
+     * If the meaning of the '<em>Legend</em>' containment reference list isn't clear, there really
+     * should be more of a description here...
      * </p>
      * <!-- end-user-doc -->
+     *
      * @return the value of the '<em>Legend</em>' containment reference list.
      * @see org.locationtech.udig.project.internal.ProjectPackage#getMap_Legend()
      * @model type="org.locationtech.udig.project.internal.ILegendItem" containment="true"
@@ -290,8 +303,8 @@ public interface Map extends ProjectElement, IMap {
     List<Layer> getLayersInternal();
 
     /**
-     * Adds an adapter to the context model and all of the layers in the model.
-     * Each time a layer is added the adapter will be added to the model as well.
+     * Adds an adapter to the context model and all of the layers in the model. Each time a layer is
+     * added the adapter will be added to the model as well.
      *
      * @param adapter adapter to add as a deep adapter
      */
@@ -300,7 +313,7 @@ public interface Map extends ProjectElement, IMap {
     /**
      * Removes the adapter from all layers and context model.
      *
-     *@see #addDeepAdapter(Adapter)
+     * @see #addDeepAdapter(Adapter)
      * @param adapter adapter to remove.
      */
     public void removeDeepAdapter(Adapter adapter);
@@ -395,8 +408,8 @@ public interface Map extends ProjectElement, IMap {
     public void select(Filter filter, boolean add);
 
     /**
-     * Makes a selection in a specified layer of this map (not necessarily a selected layer ).
-     * Does nothing if the specified layer does not belong to this map.
+     * Makes a selection in a specified layer of this map (not necessarily a selected layer ). Does
+     * nothing if the specified layer does not belong to this map.
      *
      * @param filter
      * @param layer

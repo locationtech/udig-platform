@@ -44,8 +44,10 @@ public interface ProjectRegistry extends EObject {
     public Project getCurrentProject();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.ProjectRegistry#getCurrentProject <em>Current Project</em>}' reference.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Sets the value of the
+     * '{@link org.locationtech.udig.project.internal.ProjectRegistry#getCurrentProject <em>Current
+     * Project</em>}' reference. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>Current Project</em>' reference.
      * @see #getCurrentProject()
      * @generated
@@ -86,7 +88,7 @@ public interface ProjectRegistry extends EObject {
 
     /**
      * @model type="Project" containment="false" resolveProxies="true"
-     * @return All the projects registered with the ProjectRegistry.  This is a muteable list.
+     * @return All the projects registered with the ProjectRegistry. This is a muteable list.
      */
     public List<Project> getProjects();
 

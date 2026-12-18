@@ -15,6 +15,7 @@ import org.locationtech.udig.project.IProjectElement;
 
 /**
  * The interface that describes an Element that can be part of a Project.
+ *
  * @author Jesse
  * @since 1.0.0
  * @model interface="true"
@@ -30,8 +31,10 @@ public interface ProjectElement extends EObject, IProjectElement, IAdaptable {
     public Project getProjectInternal();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.ProjectElement#getProjectInternal <em>Project Internal</em>}' reference.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Sets the value of the
+     * '{@link org.locationtech.udig.project.internal.ProjectElement#getProjectInternal <em>Project
+     * Internal</em>}' reference. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>Project Internal</em>' reference.
      * @see #getProjectInternal()
      * @generated
@@ -58,6 +61,7 @@ public interface ProjectElement extends EObject, IProjectElement, IAdaptable {
 
     /**
      * Returns the default file extension for this type of project element.
+     *
      * @return
      */
     public String getFileExtension();

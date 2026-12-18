@@ -21,9 +21,9 @@ import org.locationtech.udig.project.internal.StyleEntry;
 public class StyleEntryImpl extends EObjectImpl implements StyleEntry {
 
     /**
-     * The default value of the '{@link #getID() <em>ID</em>}' attribute.
-     * <!-- begin-user-doc -->
+     * The default value of the '{@link #getID() <em>ID</em>}' attribute. <!-- begin-user-doc -->
      * <!-- end-user-doc -->
+     *
      * @see #getID()
      * @generated
      * @ordered
@@ -31,9 +31,9 @@ public class StyleEntryImpl extends EObjectImpl implements StyleEntry {
     protected static final String ID_EDEFAULT = null;
 
     /**
-     * The cached value of the '{@link #getID() <em>ID</em>}' attribute.
-     * <!-- begin-user-doc -->
+     * The cached value of the '{@link #getID() <em>ID</em>}' attribute. <!-- begin-user-doc -->
      * <!-- end-user-doc -->
+     *
      * @see #getID()
      * @generated
      * @ordered
@@ -61,8 +61,8 @@ public class StyleEntryImpl extends EObjectImpl implements StyleEntry {
     protected String memento = MEMENTO_EDEFAULT;
 
     /**
-     * The default value of the '{@link #getStyle() <em>Style</em>}' attribute. <!--
-     * begin-user-doc --> <!-- end-user-doc -->
+     * The default value of the '{@link #getStyle() <em>Style</em>}' attribute. <!-- begin-user-doc
+     * --> <!-- end-user-doc -->
      *
      * @see #getStyle()
      * @generated
@@ -86,12 +86,14 @@ public class StyleEntryImpl extends EObjectImpl implements StyleEntry {
 
     /**
      * Indicates whether the entry is <em>selected</em>
+     *
      * @see StyleBlackboard#setSelected(String[])
      */
     private volatile boolean selected = false;
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     protected StyleEntryImpl() {
@@ -100,6 +102,7 @@ public class StyleEntryImpl extends EObjectImpl implements StyleEntry {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -109,6 +112,7 @@ public class StyleEntryImpl extends EObjectImpl implements StyleEntry {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -118,6 +122,7 @@ public class StyleEntryImpl extends EObjectImpl implements StyleEntry {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -131,6 +136,7 @@ public class StyleEntryImpl extends EObjectImpl implements StyleEntry {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -140,6 +146,7 @@ public class StyleEntryImpl extends EObjectImpl implements StyleEntry {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -196,8 +203,8 @@ public class StyleEntryImpl extends EObjectImpl implements StyleEntry {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -216,8 +223,8 @@ public class StyleEntryImpl extends EObjectImpl implements StyleEntry {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -240,8 +247,8 @@ public class StyleEntryImpl extends EObjectImpl implements StyleEntry {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -264,8 +271,8 @@ public class StyleEntryImpl extends EObjectImpl implements StyleEntry {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -285,6 +292,7 @@ public class StyleEntryImpl extends EObjectImpl implements StyleEntry {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated NOT
      */
     @Override

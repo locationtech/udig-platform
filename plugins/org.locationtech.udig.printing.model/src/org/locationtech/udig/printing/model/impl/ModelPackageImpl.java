@@ -21,6 +21,7 @@ import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EDataType;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
+import org.eclipse.emf.ecore.EcorePackage;
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 import org.locationtech.udig.printing.model.Box;
 import org.locationtech.udig.printing.model.BoxPrinter;
@@ -152,15 +153,17 @@ public class ModelPackageImpl extends EPackageImpl implements ModelPackage {
             return (ModelPackage) EPackage.Registry.INSTANCE.getEPackage(ModelPackage.eNS_URI);
 
         // Obtain or create and register package
-        ModelPackageImpl theModelPackage = (ModelPackageImpl) (EPackage.Registry.INSTANCE
-                .get(eNS_URI) instanceof ModelPackageImpl ? EPackage.Registry.INSTANCE.get(eNS_URI)
-                        : new ModelPackageImpl());
+        Object registeredModelPackage = EPackage.Registry.INSTANCE.get(eNS_URI);
+        ModelPackageImpl theModelPackage = registeredModelPackage instanceof ModelPackageImpl
+                ? (ModelPackageImpl) registeredModelPackage
+                : new ModelPackageImpl();
 
         isInited = true;
 
         // Initialize simple dependencies
         ProjectPackage.eINSTANCE.eClass();
         RenderPackage.eINSTANCE.eClass();
+        EcorePackage.eINSTANCE.eClass();
 
         // Create package meta-data objects
         theModelPackage.createPackageContents();
