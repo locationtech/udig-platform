@@ -2,6 +2,7 @@ Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: %Manifest.name
 Bundle-SymbolicName: org.locationtech.udig.browser; singleton:=true
+Automatic-Module-Name: org.locationtech.udig.browser
 Bundle-Version: 3.0.0.qualifier
 Bundle-Activator: org.locationtech.udig.browser.BrowserPlugin
 Bundle-Vendor: udig.refractions.net
@@ -14,5 +15,4 @@ Require-Bundle: org.eclipse.ui,
  org.locationtech.udig.project.ui,
  org.locationtech.udig.mapgraphic
 Bundle-ActivationPolicy: lazy
-Export-Package: org.locationtech.udig.browser,org.locationtech.udig.br
- owser.ui
+Export-Package: org.locationtech.udig.browser,org.locationtech.udig.browser.ui
