@@ -1,32 +1,29 @@
 uDIG Application
 ----------------
-This java project is used to share common dependencies 
+This java project is used to share common dependencies
 between the plug-ins comprising the uDig Application.
 
-The refresh.xml ant file is set up to download the required
-jars into a lib folder if it has not done so already.
+The 3rd-party libraries (e.g. GeoTools) are not part of the
+git repository. They are downloaded with Maven into the lib
+and lib-src folders of this project by pom-libs.xml.
 
-To force it to download the files you will need to manually
-build the project. This will download the required files
-as needed.
+To download the libraries, you will need Maven installed and
+on your PATH. Run in the root folder of the repository:
+  >> mvn clean install -f pom-libs.xml
 
-To customize the servers used by refresh.xml modify
-pom.xml file - this is very helpful if you are building 
-uDig in other parts of the world.  You can also specify 
-the location of your local maven repository and the build 
-target will you that as well as downloading files.
-
-========================================
-
-There is now also an experimental MAVEN 3 script to do
-the same thing. If you use a Nexus, this option is
-generally a great deal faster.
-
-To execute maven libs fetch script, you will need maven 3 installed
-and on your PATH. Once you have that:
-
-To install dependencies:
+To download the libraries of this project only, run in this
+folder:
   >> mvn install -f pom-libs.xml
-  
-To clean lib directory:
+
+To clean the lib and lib-src directories of this project:
   >> mvn clean -f pom-libs.xml
+
+Afterwards refresh the org.locationtech.udig.libs project in
+Eclipse.
+
+To customize the Maven repositories used for the download,
+modify pom-libs.xml in the root folder - this is very helpful if you are building
+uDig in other parts of the world. Maven uses your local maven
+repository as well as downloading files.
+
+See docs/devel/en/building_with_maven.rst for details.
