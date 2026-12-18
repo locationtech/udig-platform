@@ -1,7 +1,7 @@
-/**
- * uDig - User Friendly Desktop Internet GIS client
- * http://udig.refractions.net
- * (C) 2012, Refractions Research Inc.
+/*
+ *    uDig - User Friendly Desktop Internet GIS client
+ *    http://udig.refractions.net
+ *    (C) 2012, Refractions Research Inc.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v1.0
@@ -116,11 +116,9 @@ public class WMSCTilePreferencesPage extends FieldEditorPreferencePage
      * Clear the tile cache for the given directory
      */
     private boolean clearCache() {
-        /**
-         * Make a TileImageReadWriter with the base directory based on the current value of the disk
-         * cache location (even if it is not "set" yet since the current value is what the user
-         * sees) otherwise use the current setting.
-         */
+        // Make a TileImageReadWriter with the base directory based on the current value of the disk
+        // cache location (even if it is not "set" yet since the current value is what the user
+        // sees) otherwise use the current setting.
         String dir = diskCacheFieldEditor.getStringValue();
 
         String setDir = CatalogPlugin.getDefault().getPreferenceStore()

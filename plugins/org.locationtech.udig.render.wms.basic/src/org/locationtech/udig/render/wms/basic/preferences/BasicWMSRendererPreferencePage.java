@@ -1,7 +1,7 @@
-/**
- * uDig - User Friendly Desktop Internet GIS client
- * http://udig.refractions.net
- * (C) 2012, Refractions Research Inc.
+/*
+ *    uDig - User Friendly Desktop Internet GIS client
+ *    http://udig.refractions.net
+ *    (C) 2012, Refractions Research Inc.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v1.0
@@ -101,7 +101,8 @@ public class BasicWMSRendererPreferencePage extends FieldEditorPreferencePage
         protected String getNewInputObject() {
             String str = new String("image/"); //$NON-NLS-1$
             InputDialog dialog = new InputDialog(Display.getCurrent().getActiveShell(),
-                    "New Image Type", "Enter the image type", str, null); //$NON-NLS-1$ //$NON-NLS-2$
+                    Messages.BasicWMSRendererPreferencePage_newImageTypeTitle,
+                    Messages.BasicWMSRendererPreferencePage_newImageTypeMessage, str, null);
             int result = dialog.open();
             if (result == Window.OK) {
                 str = dialog.getValue();

@@ -1,7 +1,7 @@
-/**
- * uDig - User Friendly Desktop Internet GIS client
- * http://udig.refractions.net
- * (C) 2004, Refractions Research Inc.
+/*
+ *    uDig - User Friendly Desktop Internet GIS client
+ *    http://udig.refractions.net
+ *    (C) 2004, Refractions Research Inc.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v1.0
@@ -181,10 +181,8 @@ public class BasicWMSRenderer2 extends RendererImpl implements IMultiLayerRender
 
             GetMapRequest request = wms.createGetMapRequest();
 
-            /**
-             * Put in default exception format we understand as a client (if supported by the
-             * server)
-             */
+            // Put in default exception format we understand as a client (if supported by the
+            // server)
             WMSCapabilities capabilities = wms.getCapabilities();
             if (capabilities.getRequest().getGetMap().getFormats()
                     .contains(GetMapRequest.EXCEPTION_XML)) {
@@ -444,10 +442,8 @@ public class BasicWMSRenderer2 extends RendererImpl implements IMultiLayerRender
             str = getPreferencesStore().getString(PreferenceConstants.P_IMAGE_TYPE_ORDER);
         }
         String[] preferredFormats = str.split(","); //$NON-NLS-1$
-        /**
-         * Select one of the available formats from the WMS server the order of preferred formats is
-         * set in the preferences
-         */
+        // Select one of the available formats from the WMS server.
+        // The order of preferred formats is set in the preferences.
         for (String format : preferredFormats) {
             if (formats.contains(format)) {
                 request.setProperty(GetMapRequest.FORMAT, format);
@@ -596,9 +592,7 @@ public class BasicWMSRenderer2 extends RendererImpl implements IMultiLayerRender
     public static ReferencedEnvelope calculateRequestBBox(List<Layer> wmsLayers,
             ReferencedEnvelope viewport, CoordinateReferenceSystem requestCRS, String version)
             throws MismatchedDimensionException, TransformException, FactoryException {
-        /**
-         * The bounds of all WMS layers on this server combined
-         */
+        // The bounds of all WMS layers on this server combined
         ReferencedEnvelope layersBBox = getLayersBoundingBox(requestCRS, wmsLayers, version);
         if (isEnvelopeNull(layersBBox)) {
             // the WMS server has no bounds
@@ -607,9 +601,7 @@ public class BasicWMSRenderer2 extends RendererImpl implements IMultiLayerRender
             // alternatively, we could impose a reprojected -180,180,-90,90
         }
 
-        /**
-         * The viewport bounds projected to the request CRS
-         */
+        // The viewport bounds projected to the request CRS
         ReferencedEnvelope reprojectedViewportBBox = viewport.transform(requestCRS, true);
         if (isEnvelopeNull(reprojectedViewportBBox)) {
             // viewport couldn't be reprojected
@@ -617,9 +609,7 @@ public class BasicWMSRenderer2 extends RendererImpl implements IMultiLayerRender
                     + " to " + requestCRS + " returned " + reprojectedViewportBBox); //$NON-NLS-1$ //$NON-NLS-2$
         }
 
-        /**
-         * The intersection of the viewport and the combined WMS layers
-         */
+        // The intersection of the viewport and the combined WMS layers
         Envelope interestBBox;
         if (layersBBox == null) {
             interestBBox = reprojectedViewportBBox;
@@ -632,9 +622,7 @@ public class BasicWMSRenderer2 extends RendererImpl implements IMultiLayerRender
             return NILL_BOX;
         }
 
-        /**
-         * The bounds of the request we are going to make
-         */
+        // The bounds of the request we are going to make
         ReferencedEnvelope requestBBox = new ReferencedEnvelope(interestBBox, requestCRS);
         return requestBBox;
     }
@@ -667,7 +655,7 @@ public class BasicWMSRenderer2 extends RendererImpl implements IMultiLayerRender
     /**
      * We have made this visible so that WMSDescribeLayer (used by InfoView2) can figure out how to
      * make the *exact* same request in order to a getInfo operation. We should really store the
-     * last request on the layer blackboard for this internal module communication.
+     * last request on the layer blackboard for this communication within the module.
      *
      * @return SRS code
      */

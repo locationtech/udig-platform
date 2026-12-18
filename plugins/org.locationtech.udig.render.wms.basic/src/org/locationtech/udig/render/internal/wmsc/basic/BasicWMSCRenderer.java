@@ -262,13 +262,11 @@ public class BasicWMSCRenderer extends RendererImpl implements IRenderer {
                         return;
                     }
 
-                    /**
-                     * Check that the tile's bounds are within the current context's bounds (if it's
-                     * not, don't bother drawing it) and also only draw tiles that haven't already
-                     * been drawn (panning fast can result in listeners being notified the same tile
-                     * is ready multiple times but we don't want to draw it more than once per
-                     * render cycle)
-                     */
+                    // Check that the tile's bounds are within the current context's bounds (if it's
+                    // not, don't bother drawing it) and also only draw tiles that haven't already
+                    // been drawn (panning fast can result in listeners being notified the same tile
+                    // is ready multiple times but we don't want to draw it more than once per
+                    // render cycle)
                     ReferencedEnvelope viewbounds = getContext().getImageBounds();
                     if (tile != null && tile.getBufferedImage() != null && viewbounds != null
                             && viewbounds.intersects(tile.getBounds())
@@ -280,11 +278,9 @@ public class BasicWMSCRenderer extends RendererImpl implements IRenderer {
                         setState(RENDERING); // tell renderer new data is ready
                     }
 
-                    /**
-                     * Remove the tile from the not rendered list regardless of whether it was
-                     * actually drawn (this is to prevent this render cycle from blocking endlessly
-                     * waiting for tiles that either didn't return or had some error)
-                     */
+                    // Remove the tile from the not rendered list regardless of whether it was
+                    // actually drawn (this is to prevent this render cycle from blocking endlessly
+                    // waiting for tiles that either didn't return or had some error)
                     notRenderedTiles.remove(tile.getId());
                 }
             }
@@ -448,11 +444,9 @@ public class BasicWMSCRenderer extends RendererImpl implements IRenderer {
         @Override
         public void notifyTileReady(Tile tile) {
 
-            /**
-             * If the rendering is already in a rendering state, queue this tile to draw and tell
-             * the renderer more data is ready, otherwise create a new rendering thread (which will
-             * check the tiles afresh)
-             */
+            // If the rendering is already in a rendering state, queue this tile to draw and tell
+            // the renderer more data is ready, otherwise create a new rendering thread (which will
+            // check the tiles afresh)
             int currentState = getState();
             if ((currentState == RENDERING || currentState == STARTING)) {
                 // queue the tile to draw
