@@ -15,7 +15,6 @@ import java.util.Arrays;
 import org.locationtech.udig.feature.editor.field.AttributeField;
 import org.locationtech.udig.feature.editor.field.ComboAttributeField2;
 import org.locationtech.udig.feature.editor.field.FeaturePanel;
-import org.locationtech.udig.feature.editor.field.IntegerAttributeField;
 import org.locationtech.udig.feature.editor.field.StringAttributeField;
 import org.locationtech.udig.project.ui.IFeatureSite;
 

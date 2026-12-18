@@ -3,7 +3,6 @@
  */
 package org.locationtech.udig.validation;
 
-import java.util.Iterator;
 
 import org.locationtech.udig.project.ILayer;
 import org.locationtech.udig.ui.PlatformGIS;

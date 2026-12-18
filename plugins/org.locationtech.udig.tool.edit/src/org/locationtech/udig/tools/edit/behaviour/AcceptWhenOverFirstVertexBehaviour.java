@@ -21,7 +21,6 @@ import org.locationtech.udig.tools.edit.EditState;
 import org.locationtech.udig.tools.edit.EditToolHandler;
 import org.locationtech.udig.tools.edit.EventBehaviour;
 import org.locationtech.udig.tools.edit.EventType;
-import org.locationtech.udig.tools.edit.commands.SetEditStateCommand;
 import org.locationtech.udig.tools.edit.preferences.PreferenceUtil;
 import org.locationtech.udig.tools.edit.support.Point;
 

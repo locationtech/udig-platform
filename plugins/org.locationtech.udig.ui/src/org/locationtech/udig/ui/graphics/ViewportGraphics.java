@@ -22,7 +22,6 @@ import java.awt.geom.AffineTransform;
 import java.awt.geom.Rectangle2D;
 import java.awt.image.RenderedImage;
 
-import org.eclipse.swt.graphics.GC;
 import org.eclipse.swt.graphics.Path;
 
 /**

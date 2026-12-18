@@ -22,10 +22,8 @@ import org.locationtech.udig.render.internal.gridcoverage.basic.RendererPlugin;
 
 import org.eclipse.jface.viewers.StructuredSelection;
 import org.eclipse.swt.widgets.Display;
-import org.eclipse.ui.IViewReference;
 import org.eclipse.ui.IWorkbenchPage;
 import org.eclipse.ui.PlatformUI;
-import org.eclipse.ui.internal.WorkbenchPage;
 import org.geotools.geometry.jts.ReferencedEnvelope;
 
 public class MoasicInfoTool extends AbstractModalTool implements ModalTool {

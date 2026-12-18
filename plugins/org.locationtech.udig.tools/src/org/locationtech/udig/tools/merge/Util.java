@@ -11,7 +11,6 @@ package org.locationtech.udig.tools.merge;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.LinkedList;
 import java.util.List;
 
 import org.locationtech.udig.project.ILayer;
@@ -19,8 +18,6 @@ import org.locationtech.udig.project.ui.tool.IToolContext;
 
 import org.geotools.data.FeatureSource;
 import org.geotools.data.Query;
-import org.geotools.data.simple.SimpleFeatureCollection;
-import org.geotools.data.simple.SimpleFeatureSource;
 import org.geotools.factory.CommonFactoryFinder;
 import org.geotools.feature.FeatureCollection;
 import org.geotools.feature.FeatureIterator;
