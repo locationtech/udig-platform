@@ -49,26 +49,22 @@ include:
 
 ::
 
-    the feature.xml file
-
     org.locationtech.udig.catalog
     org.locationtech.udig.catalog.wfs
 
     org.locationtech.udig.project
-    net.refractoins.udig.project.ui
+    org.locationtech.udig.project.ui
 
-the feature.xml file
-
-The naming convention for test plugins is [namespace].[major subsystem].\ **tests**.[minor
-subsystem]. Examples include:
+The naming convention for test plugins is the name of the plugin under test followed by
+**.tests**: [namespace].[major subsystem].[minor subsystem].\ **tests**. Examples include:
 
 ::
 
     org.locationtech.udig.catalog.tests
-    org.locationtech.udig.catalog.tests.wfs
+    org.locationtech.udig.catalog.wfs.tests
 
     org.locationtech.udig.project.tests
-    net.refractoins.udig.project.tests.ui
+    org.locationtech.udig.project.ui.tests
 
 Running Tests in the IDE
 ^^^^^^^^^^^^^^^^^^^^^^^^
