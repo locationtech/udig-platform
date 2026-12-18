@@ -49,8 +49,7 @@ class WFSGeoResourceInfo extends IGeoResourceInfo {
         try {
             ft = ds.getSchema(wfsResource.typename);
         } catch (Exception crippled) {
-            // unable to handle the describe feature type response for this
-            // typeName
+            // unable to handle the describe feature type response for this typeName
             if (WfsPlugin.getDefault().isDebugging()) {
                 crippled.printStackTrace();
             }

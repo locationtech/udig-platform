@@ -2,6 +2,7 @@ Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: Tests Plug-in
 Bundle-SymbolicName: org.locationtech.udig.info.tests
+Automatic-Module-Name: org.locationtech.udig.info.tests
 Bundle-Version: 3.0.0.qualifier
 Bundle-Activator: org.locationtech.udig.info.tests.Activator
 Require-Bundle: org.eclipse.ui,
@@ -16,4 +17,3 @@ Require-Bundle: org.eclipse.ui,
 Bundle-ActivationPolicy: lazy
 Bundle-Vendor: udig.refractions.net
 Bundle-RequiredExecutionEnvironment: JavaSE-11
-

@@ -2,6 +2,7 @@ Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: %plugin.name
 Bundle-SymbolicName: org.locationtech.udig.core.tests;singleton:=true
+Automatic-Module-Name: org.locationtech.udig.core.tests
 Bundle-Version: 3.0.0.qualifier
 Bundle-Vendor: udig.refractions.net
 Eclipse-BuddyPolicy: ext
@@ -15,4 +16,3 @@ Bundle-ActivationPolicy: lazy
 Bundle-RequiredExecutionEnvironment: JavaSE-11
 Fragment-Host: org.locationtech.udig.core
 Import-Package: org.locationtech.udig.core
-
