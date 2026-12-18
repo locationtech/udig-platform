@@ -2,6 +2,7 @@ Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: %plugin.name
 Bundle-SymbolicName: org.locationtech.udig.libs;singleton:=true
+Automatic-Module-Name: org.locationtech.udig.libs
 Bundle-Version: 3.0.0.qualifier
 Bundle-Vendor: udig.refractions.net
 Bundle-Localization: plugin
