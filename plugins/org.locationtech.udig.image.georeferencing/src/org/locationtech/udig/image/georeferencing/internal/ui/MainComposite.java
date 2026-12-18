@@ -20,8 +20,8 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import java.util.Observable;
-import java.util.Observer;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
 import java.util.logging.Logger;
 
 import org.eclipse.jface.resource.JFaceResources;
@@ -71,9 +71,10 @@ import org.opengis.referencing.crs.CoordinateReferenceSystem;
  *
  * @author Mauricio Pazos (www.axios.es)
  * @author Aritz Davila (www.axios.es)
+ *
  * @since 1.3.3
  */
-public class MainComposite extends Composite implements Observer, GeoReferencingComposite {
+public class MainComposite extends Composite implements PropertyChangeListener, GeoReferencingComposite {
 
     @SuppressWarnings("unused")
     private static final Logger LOGGER = Logger.getLogger(MainComposite.class.getName());
@@ -117,16 +118,19 @@ public class MainComposite extends Composite implements Observer, GeoReferencing
     /**
      * This composite will be the responsible to create all the composites.
      *
-     * @param cmd The GeoReferencingCommand.
-     * @param parent The parent composite which in this case is the view.
-     * @param style Style
+     * @param cmd
+     *            The GeoReferencingCommand.
+     * @param parent
+     *            The parent composite which in this case is the view.
+     * @param style
+     *            Style
      */
     public MainComposite(GeoReferencingCommand cmd, Composite parent, int style) {
         super(parent, style);
 
         assert cmd != null;
         this.cmd = cmd;
-        this.cmd.addObserver(this);
+        this.cmd.addPropertyChangeListener(this);
 
         createContent();
         this.pack();
@@ -307,19 +311,18 @@ public class MainComposite extends Composite implements Observer, GeoReferencing
     private void createImageComposite(Composite parent) {
 
         this.imageComposite = new ImageComposite(this.cmd, parent, SWT.BORDER | SWT.NO_FOCUS);
-        this.cmd.addObserver(this.imageComposite);
+        this.cmd.addPropertyChangeListener(this.imageComposite);
     }
 
     private void createCoordinateTableComposite(Composite parent) {
 
-        ScrolledComposite scrollComposite = new ScrolledComposite(parent,
-                SWT.NONE | SWT.H_SCROLL | SWT.V_SCROLL);
+        ScrolledComposite scrollComposite = new ScrolledComposite(parent, SWT.NONE | SWT.H_SCROLL | SWT.V_SCROLL);
         scrollComposite.setLayout(new FillLayout());
 
         this.coordinateTableComposite = new CoordinateTableComposite(this.cmd, scrollComposite,
                 SWT.NONE | SWT.NO_FOCUS);
         this.coordinateTableComposite.setLayout(new FillLayout());
-        this.cmd.addObserver(coordinateTableComposite);
+        this.cmd.addPropertyChangeListener(coordinateTableComposite);
 
         // adds the parameters container to scroll composite
         scrollComposite.setContent(coordinateTableComposite);
@@ -374,7 +377,9 @@ public class MainComposite extends Composite implements Observer, GeoReferencing
     }
 
     @Override
-    public void update(Observable o, Object arg) {
+    public void propertyChange(PropertyChangeEvent event) {
+
+        Object arg = event.getNewValue();
 
         InfoMessage message = this.cmd.getMessage();
 
@@ -417,8 +422,7 @@ public class MainComposite extends Composite implements Observer, GeoReferencing
             try {
                 createTheMapGraphic(map);
             } catch (IOException e) {
-                InfoMessage info = new InfoMessage(Messages.MainComposite_mapGraphicFailText,
-                        Type.FAIL);
+                InfoMessage info = new InfoMessage(Messages.MainComposite_mapGraphicFailText, Type.FAIL);
                 setMessage(info);
                 e.printStackTrace();
             }
@@ -432,8 +436,7 @@ public class MainComposite extends Composite implements Observer, GeoReferencing
         if (this.toolContext == null) {
             this.toolContext = context;
             // add the listeners the first time
-            this.mapMarkGraphic.associateListeners(this.coordinateTableComposite,
-                    this.imageComposite);
+            this.mapMarkGraphic.associateListeners(this.coordinateTableComposite, this.imageComposite);
         }
 
         ((GeoReferencingComposite) imageComposite).setContext(context);
@@ -442,6 +445,7 @@ public class MainComposite extends Composite implements Observer, GeoReferencing
 
     /**
      * @param map
+     *
      * @return the current map's CRS or null if current map is null
      */
     private CoordinateReferenceSystem getCurrentMapCrs(IMap map) {
@@ -464,8 +468,7 @@ public class MainComposite extends Composite implements Observer, GeoReferencing
         // remove the mapGraphic
         try {
             if (mapMarkGraphic != null) {
-                mapMarkGraphic.deleteAssociatedListeners(this.coordinateTableComposite,
-                        this.imageComposite);
+                mapMarkGraphic.deleteAssociatedListeners(this.coordinateTableComposite, this.imageComposite);
                 getMapMarkGraphic().clear();
                 IMap map = cmd.getMap();
                 removeOldMapGraphicFromLayer(map);
@@ -490,8 +493,7 @@ public class MainComposite extends Composite implements Observer, GeoReferencing
     }
 
     /**
-     * Given the loaded marks, create the marks and create the associated presenters for each one of
-     * them.
+     * Given the loaded marks, create the marks and create the associated presenters for each one of them.
      *
      * After creating all of them, refresh it so the established data can be seen.
      *
@@ -528,8 +530,8 @@ public class MainComposite extends Composite implements Observer, GeoReferencing
 
         removeOldMapGraphicFromLayer(map);
 
-        List<IResolve> mapgraphics = CatalogPlugin.getDefault().getLocalCatalog()
-                .find(MapGraphicService.SERVICE_URL, null);
+        List<IResolve> mapgraphics = CatalogPlugin.getDefault().getLocalCatalog().find(MapGraphicService.SERVICE_URL,
+                null);
         List<IResolve> members = new ArrayList<>();
         members = mapgraphics.get(0).members(null);
         assert members != null;
@@ -567,6 +569,7 @@ public class MainComposite extends Composite implements Observer, GeoReferencing
      * Removes the old mapGraphic layer from the layer list.
      *
      * @param map
+     *
      * @throws IOException
      */
     private void removeOldMapGraphicFromLayer(IMap map) throws IOException {
@@ -630,7 +633,8 @@ public class MainComposite extends Composite implements Observer, GeoReferencing
     /**
      * Adds a {@link MouseSelectionListener} to the {@link ImageComposite}.
      *
-     * @param listener The listener.
+     * @param listener
+     *            The listener.
      */
     public void addMouseSelectionListenerToImgComposite(MouseSelectionListener listener) {
 
@@ -640,7 +644,8 @@ public class MainComposite extends Composite implements Observer, GeoReferencing
     /**
      * Deletes a {@link MouseSelectionListener} on the {@link ImageComposite}.
      *
-     * @param listener The listener.
+     * @param listener
+     *            The listener.
      */
     public void deleteMouseSelectionListenerToImgComposite(MouseSelectionListener listener) {
 
@@ -650,7 +655,8 @@ public class MainComposite extends Composite implements Observer, GeoReferencing
     /**
      * Adds a {@link MouseSelectionListener} to the {@link CoordinateTableComposite}.
      *
-     * @param listener The listener.
+     * @param listener
+     *            The listener.
      */
     public void addMouseSelectionListenerToCoordinate(MouseSelectionListener listener) {
 
@@ -660,7 +666,8 @@ public class MainComposite extends Composite implements Observer, GeoReferencing
     /**
      * Deletes a {@link MouseSelectionListener} to the {@link CoordinateTableComposite}.
      *
-     * @param listener The listener.
+     * @param listener
+     *            The listener.
      */
     public void deleteMouseSelectionListenerToCoordinate(MouseSelectionListener listener) {
 

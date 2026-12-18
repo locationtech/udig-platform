@@ -18,8 +18,8 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-import java.util.Observable;
-import java.util.Observer;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
 import java.util.Set;
 
 import org.eclipse.jface.resource.ImageDescriptor;
@@ -79,18 +79,19 @@ import org.locationtech.udig.project.ui.tool.Tool;
 import org.opengis.referencing.crs.CoordinateReferenceSystem;
 
 /**
- * Composite responsible of managing the mark model coordinates edit operations with the aid of
- * tools that interact with the map and a table to directly edit them.
+ * Composite responsible of managing the mark model coordinates edit operations with the aid of tools that interact with
+ * the map and a table to directly edit them.
  *
- * It's also an observer of the {@link GeoReferencingCommand} and {@link MarkModel}.
+ * It's also a listener of the {@link GeoReferencingCommand} and {@link MarkModel}.
  *
  * @author Mauricio Pazos (www.axios.es)
  * @author Aritz Davila (www.axios.es)
+ *
  * @since 1.3.3
  *
  */
 public final class CoordinateTableComposite extends Composite
-        implements Observer, GeoReferencingComposite {
+        implements PropertyChangeListener, GeoReferencingComposite {
 
     private CLabel crsLabel = null;
 
@@ -138,9 +139,12 @@ public final class CoordinateTableComposite extends Composite
     /**
      * Constructor method.
      *
-     * @param cmd The GeoReferencingCommand.
-     * @param parent The parent composite.
-     * @param style The style.
+     * @param cmd
+     *            The GeoReferencingCommand.
+     * @param parent
+     *            The parent composite.
+     * @param style
+     *            The style.
      */
     public CoordinateTableComposite(GeoReferencingCommand cmd, Composite parent, int style) {
 
@@ -275,23 +279,19 @@ public final class CoordinateTableComposite extends Composite
 
         String opId = "Delete"; //$NON-NLS-1$
         String imgFile = "image/delete.gif"; //$NON-NLS-1$
-        imageRegistry.put(opId,
-                ImageDescriptor.createFromFile(CoordinateTableComposite.class, imgFile));
+        imageRegistry.put(opId, ImageDescriptor.createFromFile(CoordinateTableComposite.class, imgFile));
 
         opId = "Add"; //$NON-NLS-1$
         imgFile = "image/add.png"; //$NON-NLS-1$
-        imageRegistry.put(opId,
-                ImageDescriptor.createFromFile(CoordinateTableComposite.class, imgFile));
+        imageRegistry.put(opId, ImageDescriptor.createFromFile(CoordinateTableComposite.class, imgFile));
 
         opId = "Move"; //$NON-NLS-1$
         imgFile = "image/movemarker.png"; //$NON-NLS-1$
-        imageRegistry.put(opId,
-                ImageDescriptor.createFromFile(CoordinateTableComposite.class, imgFile));
+        imageRegistry.put(opId, ImageDescriptor.createFromFile(CoordinateTableComposite.class, imgFile));
 
         opId = "DeleteAll"; //$NON-NLS-1$
         imgFile = "image/deleteAll.gif"; //$NON-NLS-1$
-        imageRegistry.put(opId,
-                ImageDescriptor.createFromFile(CoordinateTableComposite.class, imgFile));
+        imageRegistry.put(opId, ImageDescriptor.createFromFile(CoordinateTableComposite.class, imgFile));
 
         return imageRegistry;
     }
@@ -335,7 +335,8 @@ public final class CoordinateTableComposite extends Composite
     /**
      * Creates the toolbar that contains the tools that interact with the map.
      *
-     * @param parent The parent composite.
+     * @param parent
+     *            The parent composite.
      */
     private void createToolbar(Composite parent) {
 
@@ -388,8 +389,8 @@ public final class CoordinateTableComposite extends Composite
         gridData.horizontalSpan = 2;
         gridData.verticalAlignment = GridData.FILL;
 
-        coordinatesTable = new Table(parent, SWT.BORDER | SWT.SINGLE | SWT.H_SCROLL | SWT.V_SCROLL
-                | SWT.FULL_SELECTION | SWT.HIDE_SELECTION);
+        coordinatesTable = new Table(parent,
+                SWT.BORDER | SWT.SINGLE | SWT.H_SCROLL | SWT.V_SCROLL | SWT.FULL_SELECTION | SWT.HIDE_SELECTION);
         coordinatesTable.setHeaderVisible(true);
         coordinatesTable.setLayoutData(gridData);
         coordinatesTable.setLinesVisible(true);
@@ -416,8 +417,7 @@ public final class CoordinateTableComposite extends Composite
                 Rectangle area = parent.getClientArea();
                 Point size = coordinatesTable.computeSize(SWT.DEFAULT, SWT.DEFAULT);
                 ScrollBar vBar = coordinatesTable.getVerticalBar();
-                int width = area.width - coordinatesTable.computeTrim(0, 0, 0, 0).width
-                        - vBar.getSize().x;
+                int width = area.width - coordinatesTable.computeTrim(0, 0, 0, 0).width - vBar.getSize().x;
                 if (size.y > area.height + coordinatesTable.getHeaderHeight()) {
                     // Subtract the scrollbar width from the total column width
                     // if a vertical scrollbar will be required
@@ -487,8 +487,10 @@ public final class CoordinateTableComposite extends Composite
     /**
      * Creates the column editor to edit the X coordinate values.
      *
-     * @param mark Associated mark model
-     * @param item Table item.
+     * @param mark
+     *            Associated mark model
+     * @param item
+     *            Table item.
      */
     private void createEditorColumnX(final MarkModel mark, final TableItem item) {
 
@@ -552,8 +554,10 @@ public final class CoordinateTableComposite extends Composite
     /**
      * Creates the column editor to edit the Y coordinate values.
      *
-     * @param mark Associated mark model
-     * @param item Table item.
+     * @param mark
+     *            Associated mark model
+     * @param item
+     *            Table item.
      */
     private void createEditorColumnY(final MarkModel mark, final TableItem item) {
 
@@ -626,7 +630,10 @@ public final class CoordinateTableComposite extends Composite
      * Listen to the changes occurred to the command and to the mark model.
      */
     @Override
-    public void update(Observable obs, Object arg) {
+    public void propertyChange(PropertyChangeEvent event) {
+
+        Object obs = event.getSource();
+        Object arg = event.getNewValue();
 
         if (obs instanceof GeoReferencingCommand) {
 
@@ -652,8 +659,8 @@ public final class CoordinateTableComposite extends Composite
         } else if (obs instanceof MarkModel) {
 
             MarkModel mark = (MarkModel) obs;
-            MarkModelChange event = (MarkModelChange) arg;
-            switch (event) {
+            MarkModelChange change = (MarkModelChange) arg;
+            switch (change) {
             case MODIFY:
                 modifyCoordinateOnTable(mark);
                 break;
@@ -668,7 +675,8 @@ public final class CoordinateTableComposite extends Composite
     /**
      * Find the row that contains a reference to this mark model and update the values of that row.
      *
-     * @param mark The mark model.
+     * @param mark
+     *            The mark model.
      */
     private void modifyCoordinateOnTable(MarkModel mark) {
 
@@ -699,9 +707,12 @@ public final class CoordinateTableComposite extends Composite
     /**
      * Creates the table editors and set the current value.
      *
-     * @param mark MarkModel model.
-     * @param item Table item.
-     * @param newCoord Coordinate with the values.
+     * @param mark
+     *            MarkModel model.
+     * @param item
+     *            Table item.
+     * @param newCoord
+     *            Coordinate with the values.
      */
     private void createEditorsAndSetText(MarkModel mark, TableItem item, Coordinate newCoord) {
 
@@ -727,7 +738,8 @@ public final class CoordinateTableComposite extends Composite
      * Creates a {@link MarkMapPresenterImp} and associates it with the {@link MapMarksGraphics}.
      * </p>
      *
-     * @param mark Mark model.
+     * @param mark
+     *            Mark model.
      */
     private void addMarkOnTable(MarkModel mark) {
 
@@ -757,7 +769,7 @@ public final class CoordinateTableComposite extends Composite
 
         setItemsEnabled(true);
 
-        mark.addObserver(this);
+        mark.addPropertyChangeListener(this);
     }
 
     /**
@@ -770,8 +782,10 @@ public final class CoordinateTableComposite extends Composite
      *
      * Update the selected row so it'll select the newly created row.
      *
-     * @param tableItem Table item.
-     * @param mark Mark model.
+     * @param tableItem
+     *            Table item.
+     * @param mark
+     *            Mark model.
      */
     private void updateRowSelection(TableItem addedItem, MarkModel mark) {
 
@@ -792,12 +806,13 @@ public final class CoordinateTableComposite extends Composite
     /**
      * Adds a coordinate to the table.
      *
-     * There must be 1 empty row. If there is a selected row and also is empty, then the coordinate
-     * will be added there. If there isn't any selected row, the coordinate will be added in the
-     * first empty row. If there isn't any empty rows, the coordinate won't be added.
+     * There must be 1 empty row. If there is a selected row and also is empty, then the coordinate will be added there.
+     * If there isn't any selected row, the coordinate will be added in the first empty row. If there isn't any empty
+     * rows, the coordinate won't be added.
      *
      *
-     * @param newCoord Coordinate to be added.
+     * @param newCoord
+     *            Coordinate to be added.
      */
     private void addCoordinateFromMapToTable(Coordinate newCoord) {
 
@@ -823,8 +838,7 @@ public final class CoordinateTableComposite extends Composite
             // an advertise message.
             MainComposite mainComposite = getMainComposite();
             if (mainComposite != null) {
-                mainComposite.setMessage(new InfoMessage(
-                        Messages.CoordinateTableComposite_cant_add_gcp, Type.WARNING));
+                mainComposite.setMessage(new InfoMessage(Messages.CoordinateTableComposite_cant_add_gcp, Type.WARNING));
             }
 
         }
@@ -854,13 +868,15 @@ public final class CoordinateTableComposite extends Composite
      * Validate if the given character is a valid integer.
      *
      * @param e
-     * @throws NumberFormatException When the given character isn't an Integer.
+     *
+     * @throws NumberFormatException
+     *             When the given character isn't an Integer.
      */
     private void validateCharacter(KeyEvent e) throws NumberFormatException {
 
-        if (e.character == '.' || e.keyCode == SWT.DEL || e.keyCode == SWT.BS
-                || e.keyCode == SWT.END || e.keyCode == SWT.HOME || e.keyCode == 16777219
-                || e.keyCode == 16777220 || e.character == '-' || e.character == '+') {
+        if (e.character == '.' || e.keyCode == SWT.DEL || e.keyCode == SWT.BS || e.keyCode == SWT.END
+                || e.keyCode == SWT.HOME || e.keyCode == 16777219 || e.keyCode == 16777220 || e.character == '-'
+                || e.character == '+') {
             return;
         }
 
@@ -868,10 +884,10 @@ public final class CoordinateTableComposite extends Composite
     }
 
     /**
-     * Delete this mark on the table and refresh the layer that contains the mapGraphic so the
-     * changed are shown.
+     * Delete this mark on the table and refresh the layer that contains the mapGraphic so the changed are shown.
      *
-     * @param mark Mark model to be deleted.
+     * @param mark
+     *            Mark model to be deleted.
      */
     private void deleteMarkOnTable(MarkModel mark) {
 
@@ -884,13 +900,15 @@ public final class CoordinateTableComposite extends Composite
             mainComposite.refreshMapGraphicLayer();
         }
 
-        mark.deleteObserver(this);
+        mark.removePropertyChangeListener(this);
     }
 
     /**
      * Find the index of this mark model searching all the table items.
      *
-     * @param mark The mark model.
+     * @param mark
+     *            The mark model.
+     *
      * @return The index.
      */
     private int getMarkIndexWithinTheTable(MarkModel mark) {
@@ -930,15 +948,16 @@ public final class CoordinateTableComposite extends Composite
     }
 
     /**
-     * Add a coordinate into table when mark associated to this table item doesn't have any
-     * coordinate value stored.
+     * Add a coordinate into table when mark associated to this table item doesn't have any coordinate value stored.
      *
-     * @param item Table item
-     * @param newCoord Coordinate to be added.
+     * @param item
+     *            Table item
+     * @param newCoord
+     *            Coordinate to be added.
+     *
      * @return True when the coordinate was added into the table.
      */
-    private boolean addCoordinateOnTable(TableItem item, Coordinate newCoord,
-            boolean existSelection) {
+    private boolean addCoordinateOnTable(TableItem item, Coordinate newCoord, boolean existSelection) {
 
         MarkModel mark = (MarkModel) item.getData();
 
@@ -961,9 +980,12 @@ public final class CoordinateTableComposite extends Composite
     /**
      * Set the data of the given coordinate in the mark model and in the table.
      *
-     * @param item Table item.
-     * @param mark MarkModel model.
-     * @param newCoord The coordinate containing the data.
+     * @param item
+     *            Table item.
+     * @param mark
+     *            MarkModel model.
+     * @param newCoord
+     *            The coordinate containing the data.
      */
     private void setRowData(TableItem item, MarkModel mark, Coordinate newCoord) {
 
@@ -1014,6 +1036,7 @@ public final class CoordinateTableComposite extends Composite
 
     /**
      * @param map
+     *
      * @return the current map's CRS or null if current map is null
      */
     private CoordinateReferenceSystem getCurrentMapCrs(IMap map) {
@@ -1026,7 +1049,8 @@ public final class CoordinateTableComposite extends Composite
     /**
      * Remove all the listeners of the tools and de-activates them.
      *
-     * @param mainComposite The main composite.
+     * @param mainComposite
+     *            The main composite.
      */
     public void close(MainComposite mainComposite) {
 
@@ -1057,8 +1081,7 @@ public final class CoordinateTableComposite extends Composite
         // CoordToolPropertyValue
         CoordToolPropertyValue.setVisible(false);
 
-        EditManagerImpl editManager = (EditManagerImpl) ApplicationGIS.getActiveMap()
-                .getEditManager();
+        EditManagerImpl editManager = (EditManagerImpl) ApplicationGIS.getActiveMap().getEditManager();
         Layer layer = editManager.getSelectedLayer();
         editManager.setSelectedLayerGen(layer);
     }
@@ -1082,15 +1105,17 @@ public final class CoordinateTableComposite extends Composite
 
     /**
      * <p>
-     * When a mouse_down event occur, gets all the map presenters and search if any of these
-     * presenters are affected by the event. If any of the presenter returns true, this mark
-     * coordinate data will be deleted from the table and from the mark model.
+     * When a mouse_down event occur, gets all the map presenters and search if any of these presenters are affected by
+     * the event. If any of the presenter returns true, this mark coordinate data will be deleted from the table and
+     * from the mark model.
      *
      * If the event is not a mouse_down, delegates the event to the {@link MapMarksGraphics}.
      * </p>
      *
-     * @param point Map point where it was clicked.
-     * @param event Input event.
+     * @param point
+     *            Map point where it was clicked.
+     * @param event
+     *            Input event.
      */
     private void deleteFromTable(java.awt.Point point, InputEvent event) {
 
@@ -1145,8 +1170,10 @@ public final class CoordinateTableComposite extends Composite
     /**
      * Delegate the move event to the {@link MapMarksGraphics}.
      *
-     * @param point Map point where it was clicked.
-     * @param event Input event.
+     * @param point
+     *            Map point where it was clicked.
+     * @param event
+     *            Input event.
      */
     private void moveFromTable(java.awt.Point point, InputEvent event) {
 
@@ -1160,7 +1187,8 @@ public final class CoordinateTableComposite extends Composite
     /**
      * Selects the row corresponding to the given mark.
      *
-     * @param mark MarkModel
+     * @param mark
+     *            MarkModel
      */
     private void selectRow(MarkModel mark) {
 
@@ -1177,7 +1205,8 @@ public final class CoordinateTableComposite extends Composite
     /**
      * If a row is selected and it owns the given mark model, it'll deselect it.
      *
-     * @param mark The mark model.
+     * @param mark
+     *            The mark model.
      */
     private void deselectRow(MarkModel mark) {
 
@@ -1193,7 +1222,8 @@ public final class CoordinateTableComposite extends Composite
     /**
      * Adds a {@link MouseSelectionListener}.
      *
-     * @param listener The listener.
+     * @param listener
+     *            The listener.
      */
     public void addMouseSelectionListener(MouseSelectionListener listener) {
 
@@ -1203,7 +1233,8 @@ public final class CoordinateTableComposite extends Composite
     /**
      * Deletes a {@link MouseSelectionListener}.
      *
-     * @param listener The listener.
+     * @param listener
+     *            The listener.
      */
     public void deleteMouseSelectionListener(MouseSelectionListener listener) {
 
@@ -1213,7 +1244,8 @@ public final class CoordinateTableComposite extends Composite
     /**
      * Broadcast to all its listeners that the given mark has been selected in the coordinate table.
      *
-     * @param mark The mark model
+     * @param mark
+     *            The mark model
      */
     private void broadcastSelectionInEvent(MarkModel mark) {
 

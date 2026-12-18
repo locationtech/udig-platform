@@ -3,7 +3,7 @@
  * (C) 2012, Refractions Research Inc.
  * (C) 2006, Axios Engineering S.L. (Axios)
  * (C) 2006, County Council of Gipuzkoa, Department of Environment and Planning
- * 
+ *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v1.0
  * (http://www.eclipse.org/legal/epl-v10.html), and the Axios BSD
@@ -11,7 +11,9 @@
  */
 package org.locationtech.udig.tools.parallel.internal;
 
-import java.util.Observable;
+import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeSupport;
+import java.util.Arrays;
 
 import javax.measure.Unit;
 
@@ -21,213 +23,259 @@ import org.locationtech.udig.tools.edit.support.EditBlackboard;
 
 /**
  * Abstract class for store the data of the precision tools.
- * 
+ * <p>
+ * Listeners registered with {@link #addPropertyChangeListener(PropertyChangeListener)} are informed about changes
+ * through the property {@link #UPDATE_PROPERTY}; the new value is one of {@link #UPDATE_LAYER}, {@link #UPDATE_VIEW} or
+ * {@link #UPDATE_ERROR}.
+ * </p>
+ *
  * @author Aritz Davila (www.axios.es)
  * @author Mauricio Pazos (www.axios.es)
  */
-public abstract class PrecisionToolsContext extends Observable {
+public abstract class PrecisionToolsContext {
 
-	public static final String	UPDATE_LAYER		= "UPDATE_LAYER";				//$NON-NLS-1$
-	public static final String	UPDATE_VIEW			= "UPDATE_VIEW";				//$NON-NLS-1$
-	public static final String	UPDATE_ERROR		= "UPDATE_ERROR";				//$NON-NLS-1$
+    /** Name of the property whose change events carry the update kind. */
+    public static final String UPDATE_PROPERTY = "update"; //$NON-NLS-1$
 
-	public PrecisionToolsMode	mode				= null;
-	public PrecisionToolsMode	previousMode		= PrecisionToolsMode.WAITING;
-	protected Coordinate		initialCoordinate	= null;
+    public static final String UPDATE_LAYER = "UPDATE_LAYER"; //$NON-NLS-1$
+    public static final String UPDATE_VIEW = "UPDATE_VIEW"; //$NON-NLS-1$
+    public static final String UPDATE_ERROR = "UPDATE_ERROR"; //$NON-NLS-1$
 
-	protected Unit<?>			units				= null;
-	protected Double			length				= null;
-	protected EditBlackboard	bb					= null;
-	protected double			distanceCoorX		= 0;
-	protected double			distanceCoorY		= 0;
-	protected Coordinate		referenceCoor		= null;
-	protected boolean			reverse				= false;
+    public PrecisionToolsMode mode = null;
+    public PrecisionToolsMode previousMode = PrecisionToolsMode.WAITING;
+    protected Coordinate initialCoordinate = null;
 
-	protected EditToolHandler	handler				= null;
+    protected Unit<?> units = null;
+    protected Double length = null;
+    protected EditBlackboard bb = null;
+    protected double distanceCoorX = 0;
+    protected double distanceCoorY = 0;
+    protected Coordinate referenceCoor = null;
+    protected boolean reverse = false;
 
-	/**
-	 * Set the edit tool handler used by the tool.
-	 * 
-	 * @param handler
-	 */
-	public void setHandler(EditToolHandler handler) {
+    protected EditToolHandler handler = null;
 
-		this.handler = handler;
-	}
+    private final PropertyChangeSupport changeSupport = new PropertyChangeSupport(this);
 
-	public abstract void initContext();
+    /**
+     * Adds a listener that is informed about changes of this context. A listener that is already registered is not
+     * added a second time.
+     *
+     * @param listener
+     */
+    public void addPropertyChangeListener(PropertyChangeListener listener) {
 
-	/**
-	 * When context is changed, call its observer for updating.
-	 * 
-	 * @param update
-	 */
-	public void update(String update) {
+        synchronized (changeSupport) {
+            if (!Arrays.asList(changeSupport.getPropertyChangeListeners()).contains(listener)) {
+                changeSupport.addPropertyChangeListener(listener);
+            }
+        }
+    }
 
-		setChanged();
-		notifyObservers(update);
-	}
+    /**
+     * Removes the given listener.
+     *
+     * @param listener
+     */
+    public void removePropertyChangeListener(PropertyChangeListener listener) {
 
-	/**
-	 * Set the mode and the previous mode of the tool.
-	 * 
-	 * @param mode
-	 */
-	public void setMode(PrecisionToolsMode mode) {
+        changeSupport.removePropertyChangeListener(listener);
+    }
 
-		assert mode != null;
+    /**
+     * Removes all listeners.
+     */
+    public void removeAllPropertyChangeListeners() {
 
-		this.previousMode = this.mode;
-		this.mode = mode;
-	}
+        synchronized (changeSupport) {
+            for (PropertyChangeListener listener : changeSupport.getPropertyChangeListeners()) {
+                changeSupport.removePropertyChangeListener(listener);
+            }
+        }
+    }
 
-	/**
-	 * Get the map units.
-	 * 
-	 * @return
-	 */
-	public synchronized Unit<?> getUnits() {
+    /**
+     * Set the edit tool handler used by the tool.
+     *
+     * @param handler
+     */
+    public void setHandler(EditToolHandler handler) {
 
-		return units;
-	}
+        this.handler = handler;
+    }
 
-	/**
-	 * Set the map units.
-	 * 
-	 * @param units
-	 */
-	public synchronized void setUnits(Unit<?> units) {
+    public abstract void initContext();
 
-		this.units = units;
-	}
+    /**
+     * When context is changed, inform its listeners for updating.
+     *
+     * @param update
+     *            one of {@link #UPDATE_LAYER}, {@link #UPDATE_VIEW} or {@link #UPDATE_ERROR}
+     */
+    public void update(String update) {
 
-	/**
-	 * Get the length of the new parallel line.
-	 * 
-	 * @return
-	 */
-	public synchronized Double getLength() {
+        changeSupport.firePropertyChange(UPDATE_PROPERTY, null, update);
+    }
 
-		return length;
-	}
+    /**
+     * Set the mode and the previous mode of the tool.
+     *
+     * @param mode
+     */
+    public void setMode(PrecisionToolsMode mode) {
 
-	/**
-	 * Set the length of the new parallel line.
-	 * 
-	 * @param length
-	 */
-	public synchronized void setLength(Double length) {
+        assert mode != null;
 
-		this.length = length;
-	}
+        this.previousMode = this.mode;
+        this.mode = mode;
+    }
 
-	/**
-	 * Set the initial coordinate.
-	 * 
-	 * @param coordinate
-	 */
-	public synchronized void setInitialCoordinate(Coordinate coordinate) {
+    /**
+     * Get the map units.
+     *
+     * @return
+     */
+    public synchronized Unit<?> getUnits() {
 
-		this.initialCoordinate = coordinate;
-		update(UPDATE_LAYER);
-	}
+        return units;
+    }
 
-	/**
-	 * Get the initial coordinate.
-	 */
-	public synchronized Coordinate getInitialCoordinate() {
+    /**
+     * Set the map units.
+     *
+     * @param units
+     */
+    public synchronized void setUnits(Unit<?> units) {
 
-		return this.initialCoordinate;
-	}
+        this.units = units;
+    }
 
-	/**
-	 * Set the edit blackboard. Is needed for transforming points to
-	 * coordinates.
-	 * 
-	 * @param editBlackboard
-	 */
-	public synchronized void setEditBlackBoard(EditBlackboard editBlackboard) {
+    /**
+     * Get the length of the new parallel line.
+     *
+     * @return
+     */
+    public synchronized Double getLength() {
 
-		this.bb = editBlackboard;
-	}
+        return length;
+    }
 
-	/**
-	 * Get the distance for the coordinate X
-	 * 
-	 * @return
-	 */
-	public synchronized double getDistanceCoorX() {
+    /**
+     * Set the length of the new parallel line.
+     *
+     * @param length
+     */
+    public synchronized void setLength(Double length) {
 
-		return distanceCoorX;
-	}
+        this.length = length;
+    }
 
-	/**
-	 * Set the distance for the coordinate X
-	 * 
-	 * @param dist
-	 */
-	public synchronized void setDistanceCoorX(double dist) {
+    /**
+     * Set the initial coordinate.
+     *
+     * @param coordinate
+     */
+    public synchronized void setInitialCoordinate(Coordinate coordinate) {
 
-		this.distanceCoorX = dist;
-	}
+        this.initialCoordinate = coordinate;
+        update(UPDATE_LAYER);
+    }
 
-	/**
-	 * Set the distance for the coordinate Y
-	 * 
-	 * @param dist
-	 */
-	public synchronized void setDistanceCoorY(double dist) {
+    /**
+     * Get the initial coordinate.
+     */
+    public synchronized Coordinate getInitialCoordinate() {
 
-		this.distanceCoorY = dist;
-	}
+        return this.initialCoordinate;
+    }
 
-	/**
-	 * Get the distance for the coordinate Y
-	 * 
-	 * @return
-	 */
-	public synchronized double getDistanceCoorY() {
+    /**
+     * Set the edit blackboard. Is needed for transforming points to coordinates.
+     *
+     * @param editBlackboard
+     */
+    public synchronized void setEditBlackBoard(EditBlackboard editBlackboard) {
 
-		return distanceCoorY;
-	}
+        this.bb = editBlackboard;
+    }
 
-	/**
-	 * Get the reference coordinate.
-	 * 
-	 * @return
-	 */
-	public Coordinate getReferenceCoordinate() {
+    /**
+     * Get the distance for the coordinate X
+     *
+     * @return
+     */
+    public synchronized double getDistanceCoorX() {
 
-		return this.referenceCoor;
-	}
+        return distanceCoorX;
+    }
 
-	/**
-	 * Get the actual mode.
-	 * 
-	 * @return
-	 */
-	public PrecisionToolsMode getMode() {
+    /**
+     * Set the distance for the coordinate X
+     *
+     * @param dist
+     */
+    public synchronized void setDistanceCoorX(double dist) {
 
-		return this.mode;
-	}
+        this.distanceCoorX = dist;
+    }
 
-	/**
-	 * Get the previous mode.
-	 * 
-	 * @return
-	 */
-	public PrecisionToolsMode getPreviousMode() {
+    /**
+     * Set the distance for the coordinate Y
+     *
+     * @param dist
+     */
+    public synchronized void setDistanceCoorY(double dist) {
 
-		return this.previousMode;
-	}
+        this.distanceCoorY = dist;
+    }
 
-	/**
-	 * Get the edit tool handler.
-	 * 
-	 * @return
-	 */
-	public EditToolHandler getHandler() {
+    /**
+     * Get the distance for the coordinate Y
+     *
+     * @return
+     */
+    public synchronized double getDistanceCoorY() {
 
-		return handler;
-	}
+        return distanceCoorY;
+    }
+
+    /**
+     * Get the reference coordinate.
+     *
+     * @return
+     */
+    public Coordinate getReferenceCoordinate() {
+
+        return this.referenceCoor;
+    }
+
+    /**
+     * Get the actual mode.
+     *
+     * @return
+     */
+    public PrecisionToolsMode getMode() {
+
+        return this.mode;
+    }
+
+    /**
+     * Get the previous mode.
+     *
+     * @return
+     */
+    public PrecisionToolsMode getPreviousMode() {
+
+        return this.previousMode;
+    }
+
+    /**
+     * Get the edit tool handler.
+     *
+     * @return
+     */
+    public EditToolHandler getHandler() {
+
+        return handler;
+    }
 }

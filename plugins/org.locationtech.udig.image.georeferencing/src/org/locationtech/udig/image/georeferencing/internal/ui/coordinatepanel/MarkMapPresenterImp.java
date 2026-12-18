@@ -17,7 +17,7 @@ import java.awt.Color;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.geom.Rectangle2D;
-import java.util.Observable;
+import java.beans.PropertyChangeEvent;
 
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.udig.image.georeferencing.internal.process.MarkModel;
@@ -32,6 +32,7 @@ import org.locationtech.udig.ui.graphics.ViewportGraphics;
  *
  * @author Mauricio Pazos (www.axios.es)
  * @author Aritz Davila (www.axios.es)
+ *
  * @since 1.3.3
  *
  */
@@ -46,19 +47,22 @@ final class MarkMapPresenterImp extends AbstractMarkPresenter implements MarkMap
     /**
      * Set the mark that will be representing this presenter.
      *
-     * @param markModel The mark model.
+     * @param markModel
+     *            The mark model.
      */
     public MarkMapPresenterImp(MarkModel markModel) {
 
         this.mark = markModel;
-        this.mark.addObserver(this);
+        this.mark.addPropertyChangeListener(this);
     }
 
     /**
      * Right now, it only makes an action when the {@link MarkModel} is deleted.
      */
     @Override
-    public void update(Observable arg0, Object arg) {
+    public void propertyChange(PropertyChangeEvent event) {
+
+        Object arg = event.getNewValue();
 
         MarkModelChange change = (MarkModelChange) arg;
         switch (change) {
@@ -94,8 +98,8 @@ final class MarkMapPresenterImp extends AbstractMarkPresenter implements MarkMap
         if (point != null) {
             final int halfsize = EXTENT_SIZE / 2;
 
-            this.extent = new Rectangle((int) (point.getX() - halfsize),
-                    (int) (point.getY() - halfsize), EXTENT_SIZE, EXTENT_SIZE);
+            this.extent = new Rectangle((int) (point.getX() - halfsize), (int) (point.getY() - halfsize), EXTENT_SIZE,
+                    EXTENT_SIZE);
 
             if (this.feedback) {
                 Color yellow = Color.YELLOW;
@@ -135,9 +139,12 @@ final class MarkMapPresenterImp extends AbstractMarkPresenter implements MarkMap
     /**
      * Manages the event seeing if the given x,y is contained by the presenter extent.
      *
-     * @param event Input event.
-     * @param x Map position.
-     * @param y Map position.
+     * @param event
+     *            Input event.
+     * @param x
+     *            Map position.
+     * @param y
+     *            Map position.
      */
     @Override
     public boolean eventHandler(InputEvent event, int x, int y) {
@@ -159,7 +166,8 @@ final class MarkMapPresenterImp extends AbstractMarkPresenter implements MarkMap
     /**
      * This presenter will show its feedback.
      *
-     * @param feedback True if the presenter needs to show its feedback.
+     * @param feedback
+     *            True if the presenter needs to show its feedback.
      */
     @Override
     public void showSelectedFeedback(boolean feedback) {
