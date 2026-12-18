@@ -2,6 +2,7 @@ Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: Geotiff Test Plug-in
 Bundle-SymbolicName: org.locationtech.udig.catalog.geotiff.tests;singleton:=true
+Automatic-Module-Name: org.locationtech.udig.catalog.geotiff.tests
 Bundle-Version: 3.0.0.qualifier
 Bundle-Activator: org.locationtech.udig.catalog.tests.internal.geotiff.GeoTiffPlugin
 Bundle-Vendor: udig.refractions.net
@@ -11,4 +12,3 @@ Require-Bundle: org.eclipse.ui,
  org.locationtech.udig.catalog.geotiff
 Bundle-ActivationPolicy: lazy
 Bundle-RequiredExecutionEnvironment: JavaSE-17
-

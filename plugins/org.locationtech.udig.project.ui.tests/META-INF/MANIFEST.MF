@@ -2,6 +2,7 @@ Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: Project UI Test Plug-in
 Bundle-SymbolicName: org.locationtech.udig.project.ui.tests;singleton:=true
+Automatic-Module-Name: org.locationtech.udig.project.ui.tests
 Bundle-Version: 3.0.0.qualifier
 Bundle-Vendor: udig.refractions.net
 Bundle-Activator: org.locationtech.udig.project.ui.TestsUIPlugin

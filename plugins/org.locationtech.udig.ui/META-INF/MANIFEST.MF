@@ -2,6 +2,7 @@ Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: %pluginName
 Bundle-SymbolicName: org.locationtech.udig.ui; singleton:=true
+Automatic-Module-Name: org.locationtech.udig.ui
 Bundle-Version: 3.0.0.qualifier
 Bundle-Activator: org.locationtech.udig.internal.ui.UiPlugin
 Bundle-Vendor: udig.refractions.net
@@ -32,4 +33,3 @@ Export-Package: org.locationtech.udig,
  org.locationtech.udig.ui.properties
 Import-Package: com.google.common.base;version="12.0.0",
  net.miginfocom.swt;version="[3.7.0,3.8.0)"
-

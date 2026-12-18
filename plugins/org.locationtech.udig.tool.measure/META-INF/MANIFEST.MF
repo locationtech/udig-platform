@@ -2,6 +2,7 @@ Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: %plugin.name
 Bundle-SymbolicName: org.locationtech.udig.tool.measure;singleton:=true
+Automatic-Module-Name: org.locationtech.udig.tool.measure
 Bundle-Version: 3.0.0.qualifier
 Bundle-Activator: org.locationtech.udig.tool.measure.internal.MeasurementToolPlugin
 Require-Bundle: org.eclipse.ui,
@@ -11,4 +12,3 @@ Bundle-RequiredExecutionEnvironment: JavaSE-17
 Bundle-ActivationPolicy: lazy
 Bundle-Localization: plugin
 Bundle-Vendor: udig.refractions.net
-

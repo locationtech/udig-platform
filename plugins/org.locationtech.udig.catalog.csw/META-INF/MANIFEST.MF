@@ -2,6 +2,7 @@ Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: Csw
 Bundle-SymbolicName: org.locationtech.udig.catalog.csw;singleton:=true
+Automatic-Module-Name: org.locationtech.udig.catalog.csw
 Bundle-Version: 3.0.0.qualifier
 Bundle-Vendor: udig.refractions.net
 Bundle-Activator: org.locationtech.udig.catalog.csw.Activator
