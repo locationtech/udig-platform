@@ -93,8 +93,6 @@
 <repository location="https://download.eclipse.org/tools/orbit/downloads/drops/R20180330011457/repository/"/>
 </location>
 <location includeAllPlatforms="false" includeConfigurePhase="false" includeMode="slicer" includeSource="true" type="InstallableUnit">
-<unit id="com.sun.jna" version="4.5.1.v20190425-1842"/>
-<unit id="com.sun.jna.platform" version="4.5.1.v20190425-1842"/>
 <unit id="com.google.guava" version="27.1.0.v20190517-1946"/>
 <unit id="org.apache.batik.anim" version="0.0.0"/>
 <unit id="org.apache.batik.awt.util" version="0.0.0"/>
@@ -127,6 +125,11 @@
 <unit id="org.apache.commons.io" version="2.6.0.v20190123-2029"/>
 <unit id="org.apache.xml.resolver" version="1.2.0.v201005080400"/>
 <repository location="https://download.eclipse.org/tools/orbit/downloads/drops/R20201130205003/repository/"/>
+</location>
+<location includeAllPlatforms="false" includeConfigurePhase="false" includeMode="slicer" includeSource="true" type="InstallableUnit">
+<unit id="com.sun.jna" version="5.12.1.v20221103-2317"/>
+<unit id="com.sun.jna.platform" version="5.12.1.v20221103-2317"/>
+<repository location="https://download.eclipse.org/tools/orbit/downloads/drops/R20230302014618/repository/"/>
 </location>
 <location includeSource="true" missingManifest="error" type="Maven">
 <dependencies>

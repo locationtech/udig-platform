@@ -18,5 +18,5 @@ Bundle-ActivationPolicy: lazy
 Export-Package: org.locationtech.udig.ui,org.locationtech.udig.ui.test
  s,org.locationtech.udig.ui.tests.support
 Bundle-ClassPath: .
-Bundle-RequiredExecutionEnvironment: JavaSE-11
+Bundle-RequiredExecutionEnvironment: JavaSE-17
 Eclipse-BundleShape: dir
