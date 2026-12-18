@@ -37,144 +37,163 @@ import org.eclipse.ui.XMLMemento;
 
 /**
  * <!-- begin-user-doc --> An implementation of the model <b>Factory</b>. <!-- end-user-doc -->
+ *
  * @generated
  */
 public class ModelFactoryImpl extends EFactoryImpl implements ModelFactory {
-	/**
-     * Creates the default factory implementation.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+    /**
+     * Creates the default factory implementation. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public static ModelFactory init() {
         try {
-            ModelFactory theModelFactory = (ModelFactory)EPackage.Registry.INSTANCE.getEFactory("http:///net/refractions/udig/printing/model.ecore"); 
+            ModelFactory theModelFactory = (ModelFactory) EPackage.Registry.INSTANCE
+                    .getEFactory(ModelPackage.eNS_URI);
             if (theModelFactory != null) {
                 return theModelFactory;
             }
-        }
-        catch (Exception exception) {
+        } catch (Exception exception) {
             EcorePlugin.INSTANCE.log(exception);
         }
         return new ModelFactoryImpl();
     }
 
     /**
-     * Creates an instance of the factory.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Creates an instance of the factory. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public ModelFactoryImpl() {
         super();
     }
 
-	/**
+    /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
     public EObject create(EClass eClass) {
         switch (eClass.getClassifierID()) {
-            case ModelPackage.BOX: return createBox();
-            case ModelPackage.CONNECTION: return createConnection();
-            case ModelPackage.ELEMENT: return createElement();
-            case ModelPackage.PAGE: return createPage();
-            default:
-                throw new IllegalArgumentException("The class '" + eClass.getName() + "' is not a valid classifier");
+        case ModelPackage.BOX:
+            return createBox();
+        case ModelPackage.CONNECTION:
+            return createConnection();
+        case ModelPackage.ELEMENT:
+            return createElement();
+        case ModelPackage.PAGE:
+            return createPage();
+        default:
+            throw new IllegalArgumentException(
+                    "The class '" + eClass.getName() + "' is not a valid classifier");
         }
     }
 
-	/**
+    /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
     public Object createFromString(EDataType eDataType, String initialValue) {
         switch (eDataType.getClassifierID()) {
-            case ModelPackage.GRAPHICS2_D:
-                return createGraphics2DFromString(eDataType, initialValue);
-            case ModelPackage.DIMENSION:
-                return createDimensionFromString(eDataType, initialValue);
-            case ModelPackage.POINT:
-                return createPointFromString(eDataType, initialValue);
-            case ModelPackage.IPROGRESS_MONITOR:
-                return createIProgressMonitorFromString(eDataType, initialValue);
-            case ModelPackage.BOX_PRINTER:
-                return createBoxPrinterFromString(eDataType, initialValue);
-            default:
-                throw new IllegalArgumentException("The datatype '" + eDataType.getName() + "' is not a valid classifier");
+        case ModelPackage.GRAPHICS2_D:
+            return createGraphics2DFromString(eDataType, initialValue);
+        case ModelPackage.DIMENSION:
+            return createDimensionFromString(eDataType, initialValue);
+        case ModelPackage.POINT:
+            return createPointFromString(eDataType, initialValue);
+        case ModelPackage.IPROGRESS_MONITOR:
+            return createIProgressMonitorFromString(eDataType, initialValue);
+        case ModelPackage.BOX_PRINTER:
+            return createBoxPrinterFromString(eDataType, initialValue);
+        default:
+            throw new IllegalArgumentException(
+                    "The datatype '" + eDataType.getName() + "' is not a valid classifier");
         }
     }
 
-	/**
+    /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
     public String convertToString(EDataType eDataType, Object instanceValue) {
         switch (eDataType.getClassifierID()) {
-            case ModelPackage.GRAPHICS2_D:
-                return convertGraphics2DToString(eDataType, instanceValue);
-            case ModelPackage.DIMENSION:
-                return convertDimensionToString(eDataType, instanceValue);
-            case ModelPackage.POINT:
-                return convertPointToString(eDataType, instanceValue);
-            case ModelPackage.IPROGRESS_MONITOR:
-                return convertIProgressMonitorToString(eDataType, instanceValue);
-            case ModelPackage.BOX_PRINTER:
-                return convertBoxPrinterToString(eDataType, instanceValue);
-            default:
-                throw new IllegalArgumentException("The datatype '" + eDataType.getName() + "' is not a valid classifier");
+        case ModelPackage.GRAPHICS2_D:
+            return convertGraphics2DToString(eDataType, instanceValue);
+        case ModelPackage.DIMENSION:
+            return convertDimensionToString(eDataType, instanceValue);
+        case ModelPackage.POINT:
+            return convertPointToString(eDataType, instanceValue);
+        case ModelPackage.IPROGRESS_MONITOR:
+            return convertIProgressMonitorToString(eDataType, instanceValue);
+        case ModelPackage.BOX_PRINTER:
+            return convertBoxPrinterToString(eDataType, instanceValue);
+        default:
+            throw new IllegalArgumentException(
+                    "The datatype '" + eDataType.getName() + "' is not a valid classifier");
         }
     }
 
-	/**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+    /**
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
+    @Override
     public Box createBox() {
         BoxImpl box = new BoxImpl();
         return box;
     }
 
-	/**
+    /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
+    @Override
     public Connection createConnection() {
         ConnectionImpl connection = new ConnectionImpl();
         return connection;
     }
 
-	/**
+    /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
+    @Override
     public Element createElement() {
         ElementImpl element = new ElementImpl();
         return element;
     }
 
-	/**
+    /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
+    @Override
     public Page createPage() {
         PageImpl page = new PageImpl();
         return page;
     }
 
-	/**
+    /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public Graphics2D createGraphics2DFromString(EDataType eDataType, String initialValue) {
-        return (Graphics2D)super.createFromString(eDataType, initialValue);
+        return (Graphics2D) super.createFromString(eDataType, initialValue);
     }
 
-	/**
+    /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertGraphics2DToString(EDataType eDataType, Object instanceValue) {
@@ -183,10 +202,10 @@ public class ModelFactoryImpl extends EFactoryImpl implements ModelFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
-     * 
+     *
      * @generated NOT
      */
-    public Dimension createDimensionFromString( EDataType eDataType, String initialValue ) {
+    public Dimension createDimensionFromString(EDataType eDataType, String initialValue) {
         String[] parts = initialValue.split(","); //$NON-NLS-1$
         Dimension dim;
         try {
@@ -200,20 +219,20 @@ public class ModelFactoryImpl extends EFactoryImpl implements ModelFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
-     * 
+     *
      * @generated NOT
      */
-    public String convertDimensionToString( EDataType eDataType, Object instanceValue ) {
+    public String convertDimensionToString(EDataType eDataType, Object instanceValue) {
         Dimension dim = (Dimension) instanceValue;
         return dim.width + "," + dim.height; //$NON-NLS-1$
     }
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
-     * 
+     *
      * @generated NOT
      */
-    public Point createPointFromString( EDataType eDataType, String initialValue ) {
+    public Point createPointFromString(EDataType eDataType, String initialValue) {
         String[] parts = initialValue.split(","); //$NON-NLS-1$
         Point point;
         try {
@@ -227,24 +246,27 @@ public class ModelFactoryImpl extends EFactoryImpl implements ModelFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
-     * 
+     *
      * @generated NOT
      */
-    public String convertPointToString( EDataType eDataType, Object instanceValue ) {
+    public String convertPointToString(EDataType eDataType, Object instanceValue) {
         Point point = (Point) instanceValue;
         return point.x + "," + point.y; //$NON-NLS-1$
     }
 
-	/**
+    /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
-    public IProgressMonitor createIProgressMonitorFromString(EDataType eDataType, String initialValue) {
-        return (IProgressMonitor)super.createFromString(eDataType, initialValue);
+    public IProgressMonitor createIProgressMonitorFromString(EDataType eDataType,
+            String initialValue) {
+        return (IProgressMonitor) super.createFromString(eDataType, initialValue);
     }
 
-	/**
+    /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertIProgressMonitorToString(EDataType eDataType, Object instanceValue) {
@@ -252,66 +274,70 @@ public class ModelFactoryImpl extends EFactoryImpl implements ModelFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated NOT
      */
     public BoxPrinter createBoxPrinterFromString(EDataType eDataType, String initialValue) {
-        String [] split=initialValue.split("_\\|\\|\\|_"); //$NON-NLS-1$
-        String extensionID=split[0].trim();
-        String className=split[1].trim();
-        String mementoString=split[2].trim();
-        
-        if( mementoString.length()==0 ){
+        String[] split = initialValue.split("_\\|\\|\\|_"); //$NON-NLS-1$
+        String extensionID = split[0].trim();
+        String className = split[1].trim();
+        String mementoString = split[2].trim();
+
+        if (mementoString.length() == 0) {
             return null;
         }
-        
-        try{
+
+        try {
             XMLMemento memento = XMLMemento.createReadRoot(new StringReader(mementoString));
-            IExtension extension = Platform.getExtensionRegistry().getExtension(PrintingModelPlugin.BOX_PRINTER_EXTENSION_ID, extensionID);
-            if( extension==null ){
-                PrintingModelPlugin.log("The method "+className+"#getExtensionID() returned: "+extensionID+ //$NON-NLS-1$ //$NON-NLS-2$
-                        " this is not the correct extension id.  Check the extension id.  \nHint: Read the " + //$NON-NLS-1$
-                        "javadocs for the method", null); //$NON-NLS-1$
+            IExtension extension = Platform.getExtensionRegistry()
+                    .getExtension(PrintingModelPlugin.BOX_PRINTER_EXTENSION_ID, extensionID);
+            if (extension == null) {
+                PrintingModelPlugin.log(
+                        "The method " + className + "#getExtensionID() returned: " + extensionID + //$NON-NLS-1$ //$NON-NLS-2$
+                                " this is not the correct extension id.  Check the extension id.  \nHint: Read the " //$NON-NLS-1$
+                                + "javadocs for the method",
+                        null);
                 return null;
             }
             IConfigurationElement[] elements = extension.getConfigurationElements();
-            IConfigurationElement current=null;
-            for( int i = 0; current==null && i < elements.length; i++ ) {
-                current=elements[i];
-                if( current.getName().equals("editActionGroup") ){ //$NON-NLS-1$
-                    current=null;
-                    continue;
-                }
-                String attribute = current.getAttribute("class"); //$NON-NLS-1$
-                if( attribute==null ){
-                    PrintingModelPlugin.log("The attribute of the extension: "+current.getNamespaceIdentifier()+"."+current.getName(), null );  //$NON-NLS-1$//$NON-NLS-2$
+            IConfigurationElement current = null;
+            for (int i = 0; current == null && i < elements.length; i++) {
+                current = elements[i];
+                if (current.getName().equals("editActionGroup")) { //$NON-NLS-1$
                     current = null;
                     continue;
                 }
-                if( !attribute.equals(className) )
-                    current=null;
+                String attribute = current.getAttribute("class"); //$NON-NLS-1$
+                if (attribute == null) {
+                    PrintingModelPlugin.log("The attribute of the extension: " //$NON-NLS-1$
+                            + current.getNamespaceIdentifier() + "." + current.getName(), null); //$NON-NLS-1$
+                    current = null;
+                    continue;
+                }
+                if (!attribute.equals(className))
+                    current = null;
             }
-            if( current==null )
+            if (current == null)
                 return null;
-            BoxPrinter printer=(BoxPrinter) current.createExecutableExtension("class"); //$NON-NLS-1$
+            BoxPrinter printer = (BoxPrinter) current.createExecutableExtension("class"); //$NON-NLS-1$
             printer.load(memento);
             return printer;
-        }catch (Exception e) {
-        	PrintingModelPlugin.log("Error while creating a box printer from string.", e); //$NON-NLS-1$
+        } catch (Exception e) {
+            PrintingModelPlugin.log("Error while creating a box printer from string.", e); //$NON-NLS-1$
             return null;
         }
     }
 
-    private final String SPLIT="_|||_"; //$NON-NLS-1$
-    
+    private final String SPLIT = "_|||_"; //$NON-NLS-1$
+
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated NOT
      */
     public String convertBoxPrinterToString(EDataType eDataType, Object instanceValue) {
-        BoxPrinter printer=(BoxPrinter) instanceValue;
+        BoxPrinter printer = (BoxPrinter) instanceValue;
         XMLMemento memento = XMLMemento.createWriteRoot("boxPrinter"); //$NON-NLS-1$
         printer.save(memento);
 
@@ -329,16 +355,19 @@ public class ModelFactoryImpl extends EFactoryImpl implements ModelFactory {
         return writer.getBuffer().toString();
     }
 
-	/**
+    /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
+    @Override
     public ModelPackage getModelPackage() {
-        return (ModelPackage)getEPackage();
+        return (ModelPackage) getEPackage();
     }
 
-	/**
+    /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @deprecated
      * @generated
      */

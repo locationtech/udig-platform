@@ -17,7 +17,7 @@ import org.locationtech.udig.project.render.displayAdapter.IMapDisplay;
 
 /**
  *
- *  Responsible for creating renderers and triggering refreshes.
+ * Responsible for creating renderers and triggering refreshes.
  *
  * <p>
  * </p>
@@ -36,8 +36,10 @@ public interface RenderManager extends EObject, IRenderManager {
     public Map getMapInternal();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.render.RenderManager#getMapInternal <em>Map Internal</em>}' reference.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Sets the value of the
+     * '{@link org.locationtech.udig.project.internal.render.RenderManager#getMapInternal <em>Map
+     * Internal</em>}' reference. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>Map Internal</em>' reference.
      * @see #getMapInternal()
      * @generated
@@ -45,11 +47,10 @@ public interface RenderManager extends EObject, IRenderManager {
     void setMapInternal(Map value);
 
     /**
-     * Returns the value of the '<em><b>Render Executor</b></em>' reference. <!--
-     * begin-user-doc -->
+     * Returns the value of the '<em><b>Render Executor</b></em>' reference. <!-- begin-user-doc -->
      * <p>
-     * If the meaning of the '<em>Render Executor</em>' reference isn't clear, there really
-     * should be more of a description here...
+     * If the meaning of the '<em>Render Executor</em>' reference isn't clear, there really should
+     * be more of a description here...
      * </p>
      * <!-- end-user-doc -->
      *
@@ -62,8 +63,10 @@ public interface RenderManager extends EObject, IRenderManager {
     RenderExecutor getRenderExecutor();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.render.RenderManager#getRenderExecutor <em>Render Executor</em>}' reference.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Sets the value of the
+     * '{@link org.locationtech.udig.project.internal.render.RenderManager#getRenderExecutor
+     * <em>Render Executor</em>}' reference. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>Render Executor</em>' reference.
      * @see #getRenderExecutor()
      * @generated
@@ -80,8 +83,10 @@ public interface RenderManager extends EObject, IRenderManager {
     public IMapDisplay getMapDisplay();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.render.RenderManager#getMapDisplay <em>Map Display</em>}' attribute.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Sets the value of the
+     * '{@link org.locationtech.udig.project.internal.render.RenderManager#getMapDisplay <em>Map
+     * Display</em>}' attribute. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>Map Display</em>' attribute.
      * @see #getMapDisplay()
      * @generated
@@ -98,8 +103,9 @@ public interface RenderManager extends EObject, IRenderManager {
     public void refresh(Envelope bounds);
 
     /**
-     * Re-composes the image from the associated contexts for the screen area and draws it on the screen.  It does not
-     * re-render any data.  If you want layer to be re-renderer see <code>refresh(Envelope)</code>.
+     * Re-composes the image from the associated contexts for the screen area and draws it on the
+     * screen. It does not re-render any data. If you want layer to be re-renderer see
+     * <code>refresh(Envelope)</code>.
      */
     public void refreshImage();
 
@@ -111,14 +117,16 @@ public interface RenderManager extends EObject, IRenderManager {
     public RendererCreator getRendererCreator();
 
     /**
-     * Returns the value of the '<em><b>Viewport Model Internal</b></em>' reference.
-     * It is bidirectional and its opposite is '{@link org.locationtech.udig.project.internal.render.ViewportModel#getRenderManagerInternal <em>Render Manager Internal</em>}'.
-     * <!-- begin-user-doc -->
+     * Returns the value of the '<em><b>Viewport Model Internal</b></em>' reference. It is
+     * bidirectional and its opposite is
+     * '{@link org.locationtech.udig.project.internal.render.ViewportModel#getRenderManagerInternal
+     * <em>Render Manager Internal</em>}'. <!-- begin-user-doc -->
      * <p>
-     * If the meaning of the '<em>Viewport Model</em>' reference isn't clear, there really
-     * should be more of a description here...
+     * If the meaning of the '<em>Viewport Model</em>' reference isn't clear, there really should be
+     * more of a description here...
      * </p>
      * <!-- end-user-doc -->
+     *
      * @return the value of the '<em>Viewport Model Internal</em>' reference.
      * @see #setViewportModelInternal(ViewportModel)
      * @see org.locationtech.udig.project.internal.render.RenderPackage#getRenderManager_ViewportModelInternal()
@@ -129,8 +137,10 @@ public interface RenderManager extends EObject, IRenderManager {
     ViewportModel getViewportModelInternal();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.render.RenderManager#getViewportModelInternal <em>Viewport Model Internal</em>}' reference.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Sets the value of the
+     * '{@link org.locationtech.udig.project.internal.render.RenderManager#getViewportModelInternal
+     * <em>Viewport Model Internal</em>}' reference. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>Viewport Model Internal</em>' reference.
      * @see #getViewportModelInternal()
      * @generated

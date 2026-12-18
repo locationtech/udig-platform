@@ -30,26 +30,25 @@ import org.locationtech.udig.project.internal.LegendItem;
 import org.locationtech.udig.project.internal.ProjectPackage;
 
 /**
- * <!-- begin-user-doc -->
- * An implementation of the model object '<em><b>Folder</b></em>'.
- * <!-- end-user-doc -->
+ * <!-- begin-user-doc --> An implementation of the model object '<em><b>Folder</b></em>'. <!--
+ * end-user-doc -->
  * <p>
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link org.locationtech.udig.project.internal.impl.FolderImpl#getName <em>Name</em>}</li>
- *   <li>{@link org.locationtech.udig.project.internal.impl.FolderImpl#isShown <em>Shown</em>}</li>
- *   <li>{@link org.locationtech.udig.project.internal.impl.FolderImpl#getIcon <em>Icon</em>}</li>
- *   <li>{@link org.locationtech.udig.project.internal.impl.FolderImpl#getItems <em>Items</em>}</li>
+ * <li>{@link org.locationtech.udig.project.internal.impl.FolderImpl#getName <em>Name</em>}</li>
+ * <li>{@link org.locationtech.udig.project.internal.impl.FolderImpl#isShown <em>Shown</em>}</li>
+ * <li>{@link org.locationtech.udig.project.internal.impl.FolderImpl#getIcon <em>Icon</em>}</li>
+ * <li>{@link org.locationtech.udig.project.internal.impl.FolderImpl#getItems <em>Items</em>}</li>
  * </ul>
  *
  * @generated
  */
 public class FolderImpl extends EObjectImpl implements Folder {
     /**
-     * The default value of the '{@link #getName() <em>Name</em>}' attribute.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * The default value of the '{@link #getName() <em>Name</em>}' attribute. <!-- begin-user-doc
+     * --> <!-- end-user-doc -->
+     *
      * @see #getName()
      * @generated
      * @ordered
@@ -57,9 +56,9 @@ public class FolderImpl extends EObjectImpl implements Folder {
     protected static final String NAME_EDEFAULT = null;
 
     /**
-     * The cached value of the '{@link #getName() <em>Name</em>}' attribute.
-     * <!-- begin-user-doc -->
+     * The cached value of the '{@link #getName() <em>Name</em>}' attribute. <!-- begin-user-doc -->
      * <!-- end-user-doc -->
+     *
      * @see #getName()
      * @generated
      * @ordered
@@ -67,9 +66,9 @@ public class FolderImpl extends EObjectImpl implements Folder {
     protected String name = NAME_EDEFAULT;
 
     /**
-     * The default value of the '{@link #isShown() <em>Shown</em>}' attribute.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * The default value of the '{@link #isShown() <em>Shown</em>}' attribute. <!-- begin-user-doc
+     * --> <!-- end-user-doc -->
+     *
      * @see #isShown()
      * @generated
      * @ordered
@@ -77,9 +76,9 @@ public class FolderImpl extends EObjectImpl implements Folder {
     protected static final boolean SHOWN_EDEFAULT = false;
 
     /**
-     * The cached value of the '{@link #isShown() <em>Shown</em>}' attribute.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * The cached value of the '{@link #isShown() <em>Shown</em>}' attribute. <!-- begin-user-doc
+     * --> <!-- end-user-doc -->
+     *
      * @see #isShown()
      * @generated
      * @ordered
@@ -87,9 +86,9 @@ public class FolderImpl extends EObjectImpl implements Folder {
     protected boolean shown = SHOWN_EDEFAULT;
 
     /**
-     * The default value of the '{@link #getIcon() <em>Icon</em>}' attribute.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * The default value of the '{@link #getIcon() <em>Icon</em>}' attribute. <!-- begin-user-doc
+     * --> <!-- end-user-doc -->
+     *
      * @see #getIcon()
      * @generated
      * @ordered
@@ -97,9 +96,9 @@ public class FolderImpl extends EObjectImpl implements Folder {
     protected static final ImageDescriptor ICON_EDEFAULT = null;
 
     /**
-     * The cached value of the '{@link #getIcon() <em>Icon</em>}' attribute.
-     * <!-- begin-user-doc -->
+     * The cached value of the '{@link #getIcon() <em>Icon</em>}' attribute. <!-- begin-user-doc -->
      * <!-- end-user-doc -->
+     *
      * @see #getIcon()
      * @generated
      * @ordered
@@ -107,9 +106,9 @@ public class FolderImpl extends EObjectImpl implements Folder {
     protected ImageDescriptor icon = ICON_EDEFAULT;
 
     /**
-     * The cached value of the '{@link #getItems() <em>Items</em>}' containment reference list.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * The cached value of the '{@link #getItems() <em>Items</em>}' containment reference list. <!--
+     * begin-user-doc --> <!-- end-user-doc -->
+     *
      * @see #getItems()
      * @generated
      * @ordered
@@ -117,8 +116,8 @@ public class FolderImpl extends EObjectImpl implements Folder {
     protected EList<ILegendItem> items;
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     protected FolderImpl() {
@@ -126,8 +125,8 @@ public class FolderImpl extends EObjectImpl implements Folder {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -136,8 +135,8 @@ public class FolderImpl extends EObjectImpl implements Folder {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -150,8 +149,8 @@ public class FolderImpl extends EObjectImpl implements Folder {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -173,8 +172,8 @@ public class FolderImpl extends EObjectImpl implements Folder {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -187,8 +186,8 @@ public class FolderImpl extends EObjectImpl implements Folder {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -197,8 +196,8 @@ public class FolderImpl extends EObjectImpl implements Folder {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -211,8 +210,8 @@ public class FolderImpl extends EObjectImpl implements Folder {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -221,8 +220,8 @@ public class FolderImpl extends EObjectImpl implements Folder {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -235,8 +234,8 @@ public class FolderImpl extends EObjectImpl implements Folder {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -250,8 +249,8 @@ public class FolderImpl extends EObjectImpl implements Folder {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -270,8 +269,8 @@ public class FolderImpl extends EObjectImpl implements Folder {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @SuppressWarnings("unchecked")
@@ -296,8 +295,8 @@ public class FolderImpl extends EObjectImpl implements Folder {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -320,8 +319,8 @@ public class FolderImpl extends EObjectImpl implements Folder {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -340,8 +339,8 @@ public class FolderImpl extends EObjectImpl implements Folder {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -368,8 +367,8 @@ public class FolderImpl extends EObjectImpl implements Folder {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -396,8 +395,8 @@ public class FolderImpl extends EObjectImpl implements Folder {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -416,4 +415,4 @@ public class FolderImpl extends EObjectImpl implements Folder {
         return result.toString();
     }
 
-} //FolderImpl
+} // FolderImpl

@@ -17,17 +17,17 @@ import org.locationtech.udig.project.internal.render.impl.TiledCompositeRenderer
  */
 public interface RenderFactory extends EFactory {
     /**
-     * The singleton instance of the factory.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * The singleton instance of the factory. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     RenderFactory eINSTANCE = org.locationtech.udig.project.internal.render.impl.RenderFactoryImpl
             .init();
 
     /**
-     * Returns a new object of class '<em>Manager</em>'.
-     * <!-- begin-user-doc --> <!--
-     * end-user-doc -->
+     * Returns a new object of class '<em>Manager</em>'. <!-- begin-user-doc --> <!-- end-user-doc
+     * -->
+     *
      * @return a new object of class '<em>Manager</em>'.
      * @generated
      */
@@ -42,18 +42,18 @@ public interface RenderFactory extends EFactory {
     public RenderManager createRenderManagerViewer();
 
     /**
-     * Returns a new object of class '<em>Viewport Model</em>'.
-     * <!-- begin-user-doc --> <!--
+     * Returns a new object of class '<em>Viewport Model</em>'. <!-- begin-user-doc --> <!--
      * end-user-doc -->
+     *
      * @return a new object of class '<em>Viewport Model</em>'.
      * @generated
      */
     ViewportModel createViewportModel();
 
     /**
-     * Returns a new object of class '<em>Executor</em>'.
-     * <!-- begin-user-doc --> <!--
-     * end-user-doc -->
+     * Returns a new object of class '<em>Executor</em>'. <!-- begin-user-doc --> <!-- end-user-doc
+     * -->
+     *
      * @return a new object of class '<em>Executor</em>'.
      * @generated
      */
@@ -68,8 +68,8 @@ public interface RenderFactory extends EFactory {
     public ViewportModel createViewportModelViewer();
 
     /**
-     * Returns a new object of class '<em>Executor</em>'. <!-- begin-user-doc --> <!--
-     * end-user-doc -->
+     * Returns a new object of class '<em>Executor</em>'. <!-- begin-user-doc --> <!-- end-user-doc
+     * -->
      *
      * @return a new object of class '<em>Executor</em>'.
      * @generated NOT
@@ -77,8 +77,8 @@ public interface RenderFactory extends EFactory {
     RenderExecutor createRenderExecutor(Renderer renderer);
 
     /**
-     * Returns the package supported by this factory.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Returns the package supported by this factory. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @return the package supported by this factory.
      * @generated
      */

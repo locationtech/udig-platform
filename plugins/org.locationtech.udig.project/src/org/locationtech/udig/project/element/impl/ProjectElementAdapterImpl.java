@@ -30,25 +30,27 @@ import org.locationtech.udig.project.internal.Project;
 import org.locationtech.udig.project.internal.ProjectPackage;
 
 /**
- * <!-- begin-user-doc -->
- * An implementation of the model object '<em><b>Project Element Adapter</b></em>'.
- * <!-- end-user-doc -->
+ * <!-- begin-user-doc --> An implementation of the model object '<em><b>Project Element
+ * Adapter</b></em>'. <!-- end-user-doc -->
  * <p>
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link org.locationtech.udig.project.element.impl.ProjectElementAdapterImpl#getName <em>Name</em>}</li>
- *   <li>{@link org.locationtech.udig.project.element.impl.ProjectElementAdapterImpl#getProjectInternal <em>Project Internal</em>}</li>
- *   <li>{@link org.locationtech.udig.project.element.impl.ProjectElementAdapterImpl#getBackingObject <em>Backing Object</em>}</li>
+ * <li>{@link org.locationtech.udig.project.element.impl.ProjectElementAdapterImpl#getName
+ * <em>Name</em>}</li>
+ * <li>{@link org.locationtech.udig.project.element.impl.ProjectElementAdapterImpl#getProjectInternal
+ * <em>Project Internal</em>}</li>
+ * <li>{@link org.locationtech.udig.project.element.impl.ProjectElementAdapterImpl#getBackingObject
+ * <em>Backing Object</em>}</li>
  * </ul>
  *
  * @generated
  */
 public class ProjectElementAdapterImpl extends EObjectImpl implements ProjectElementAdapter {
     /**
-     * The default value of the '{@link #getName() <em>Name</em>}' attribute.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * The default value of the '{@link #getName() <em>Name</em>}' attribute. <!-- begin-user-doc
+     * --> <!-- end-user-doc -->
+     *
      * @see #getName()
      * @generated
      * @ordered
@@ -56,9 +58,9 @@ public class ProjectElementAdapterImpl extends EObjectImpl implements ProjectEle
     protected static final String NAME_EDEFAULT = null;
 
     /**
-     * The cached value of the '{@link #getName() <em>Name</em>}' attribute.
-     * <!-- begin-user-doc -->
+     * The cached value of the '{@link #getName() <em>Name</em>}' attribute. <!-- begin-user-doc -->
      * <!-- end-user-doc -->
+     *
      * @see #getName()
      * @generated
      * @ordered
@@ -67,8 +69,8 @@ public class ProjectElementAdapterImpl extends EObjectImpl implements ProjectEle
 
     /**
      * The cached value of the '{@link #getProjectInternal() <em>Project Internal</em>}' reference.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @see #getProjectInternal()
      * @generated
      * @ordered
@@ -77,8 +79,8 @@ public class ProjectElementAdapterImpl extends EObjectImpl implements ProjectEle
 
     /**
      * The default value of the '{@link #getBackingObject() <em>Backing Object</em>}' attribute.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @see #getBackingObject()
      * @generated
      * @ordered
@@ -86,9 +88,9 @@ public class ProjectElementAdapterImpl extends EObjectImpl implements ProjectEle
     protected static final IGenericProjectElement BACKING_OBJECT_EDEFAULT = null;
 
     /**
-     * The cached value of the '{@link #getBackingObject() <em>Backing Object</em>}' attribute.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * The cached value of the '{@link #getBackingObject() <em>Backing Object</em>}' attribute. <!--
+     * begin-user-doc --> <!-- end-user-doc -->
+     *
      * @see #getBackingObject()
      * @generated
      * @ordered
@@ -96,8 +98,8 @@ public class ProjectElementAdapterImpl extends EObjectImpl implements ProjectEle
     protected IGenericProjectElement backingObject = BACKING_OBJECT_EDEFAULT;
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     protected ProjectElementAdapterImpl() {
@@ -105,8 +107,8 @@ public class ProjectElementAdapterImpl extends EObjectImpl implements ProjectEle
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -115,8 +117,8 @@ public class ProjectElementAdapterImpl extends EObjectImpl implements ProjectEle
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -125,8 +127,8 @@ public class ProjectElementAdapterImpl extends EObjectImpl implements ProjectEle
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -139,8 +141,8 @@ public class ProjectElementAdapterImpl extends EObjectImpl implements ProjectEle
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -159,8 +161,8 @@ public class ProjectElementAdapterImpl extends EObjectImpl implements ProjectEle
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public Project basicGetProjectInternal() {
@@ -168,8 +170,8 @@ public class ProjectElementAdapterImpl extends EObjectImpl implements ProjectEle
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public NotificationChain basicSetProjectInternal(Project newProjectInternal,
@@ -189,8 +191,8 @@ public class ProjectElementAdapterImpl extends EObjectImpl implements ProjectEle
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -213,8 +215,8 @@ public class ProjectElementAdapterImpl extends EObjectImpl implements ProjectEle
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -223,8 +225,8 @@ public class ProjectElementAdapterImpl extends EObjectImpl implements ProjectEle
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated NOT
      */
     @Override
@@ -239,8 +241,8 @@ public class ProjectElementAdapterImpl extends EObjectImpl implements ProjectEle
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -257,8 +259,8 @@ public class ProjectElementAdapterImpl extends EObjectImpl implements ProjectEle
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -272,8 +274,8 @@ public class ProjectElementAdapterImpl extends EObjectImpl implements ProjectEle
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -292,8 +294,8 @@ public class ProjectElementAdapterImpl extends EObjectImpl implements ProjectEle
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -313,8 +315,8 @@ public class ProjectElementAdapterImpl extends EObjectImpl implements ProjectEle
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -334,8 +336,8 @@ public class ProjectElementAdapterImpl extends EObjectImpl implements ProjectEle
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -353,8 +355,8 @@ public class ProjectElementAdapterImpl extends EObjectImpl implements ProjectEle
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -411,4 +413,4 @@ public class ProjectElementAdapterImpl extends EObjectImpl implements ProjectEle
         return getBackingObject().getElements();
     }
 
-} //ProjectElementAdapterImpl
+} // ProjectElementAdapterImpl

@@ -14,7 +14,8 @@ import org.locationtech.udig.project.render.IRenderContext;
 import org.locationtech.udig.project.render.IRenderer;
 
 /**
- * The EMF object extension to the IRenderer interface.  Non-udig developers should not have to reference this class.
+ * The EMF object extension to the IRenderer interface. Non-udig developers should not have to
+ * reference this class.
  *
  * @author Jesse
  * @since 1.0.0
@@ -29,10 +30,10 @@ public interface Renderer extends EObject, IRenderer {
      * </p>
      * Options are:
      * <ul>
-     * <li> {@linkplain #RENDERING} </li>
-     * <li> {@linkplain #DONE} </li>
-     * <li> {@linkplain #NEVER} </li>
-     * <li> {@linkplain #DISPOSED} </li>
+     * <li>{@linkplain #RENDERING}</li>
+     * <li>{@linkplain #DONE}</li>
+     * <li>{@linkplain #NEVER}</li>
+     * <li>{@linkplain #DISPOSED}</li>
      * </ul>
      *
      * @return the current state of rendering.
@@ -43,8 +44,9 @@ public interface Renderer extends EObject, IRenderer {
     public int getState();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.render.Renderer#getState <em>State</em>}' attribute.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Sets the value of the '{@link org.locationtech.udig.project.internal.render.Renderer#getState
+     * <em>State</em>}' attribute. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>State</em>' attribute.
      * @see #getState()
      * @generated
@@ -52,9 +54,9 @@ public interface Renderer extends EObject, IRenderer {
     void setState(int value);
 
     /**
-     * Returns the value of the '<em><b>Name</b></em>' attribute.
-     * <!-- begin-user-doc --> <!--
+     * Returns the value of the '<em><b>Name</b></em>' attribute. <!-- begin-user-doc --> <!--
      * end-user-doc -->
+     *
      * @return the value of the '<em>Name</em>' attribute.
      * @see #setName(String)
      * @see org.locationtech.udig.project.internal.render.RenderPackage#getRenderer_Name()
@@ -64,8 +66,9 @@ public interface Renderer extends EObject, IRenderer {
     String getName();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.render.Renderer#getName <em>Name</em>}' attribute.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Sets the value of the '{@link org.locationtech.udig.project.internal.render.Renderer#getName
+     * <em>Name</em>}' attribute. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>Name</em>' attribute.
      * @see #getName()
      * @generated
@@ -75,8 +78,8 @@ public interface Renderer extends EObject, IRenderer {
     /**
      * Returns the value of the '<em><b>Toolkit</b></em>' attribute. <!-- begin-user-doc -->
      * <p>
-     * If the meaning of the '<em>Toolkit</em>' attribute isn't clear, there really should be
-     * more of a description here...
+     * If the meaning of the '<em>Toolkit</em>' attribute isn't clear, there really should be more
+     * of a description here...
      * </p>
      * <!-- end-user-doc -->
      *
@@ -88,8 +91,10 @@ public interface Renderer extends EObject, IRenderer {
     IRenderContext getContext();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.render.Renderer#getContext <em>Context</em>}' reference.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Sets the value of the
+     * '{@link org.locationtech.udig.project.internal.render.Renderer#getContext <em>Context</em>}'
+     * reference. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>Context</em>' reference.
      * @see #getContext()
      * @generated
