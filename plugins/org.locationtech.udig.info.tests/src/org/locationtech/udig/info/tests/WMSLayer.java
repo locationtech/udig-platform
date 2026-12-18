@@ -29,276 +29,276 @@ import org.opengis.referencing.operation.MathTransform;
 
 import org.locationtech.jts.geom.Envelope;
 
-public class WMSLayer implements ILayer {;
-
-	private IMap map;
-	private Layer wmslayer;
-	private WebMapServer wms;
-
-	public WMSLayer() {
-
-	}
-
-	/**
-	 * @param map
-	 * @param wmslayer
-	 * @param wms
-	 */
-	public WMSLayer(IMap map, Layer wmslayer, WebMapServer wms) {
-		super();
-		this.map = map;
-		this.wmslayer = wmslayer;
-		this.wms = wms;
-	}
-
-	public void addListener(ILayerListener listener) {
-
-	}
-
-	// public ReferencedEnvelope getBounds(IProgressMonitor monitor, CoordinateReferenceSystem crs) throws IOException {
-	public ReferencedEnvelope getBounds(IProgressMonitor monitor, CoordinateReferenceSystem crs) {
-		return null;
-	}
-
-	public CoordinateReferenceSystem getCRS(IProgressMonitor monitor) {
-		return null;
-	}
-
-	public CoordinateReferenceSystem getCRS() {
-		return null;
-	}
-
-	public IGeoResource getGeoResource() {
-		return null;
-	}
-
-	public <T> IGeoResource getGeoResource(Class<T> clazz) {
-		return null;
-	}
-
-	public List<IGeoResource> getGeoResources() {
-		return null;
-	}
-
-	public ImageDescriptor getIcon() {
-		return null;
-	}
+public class WMSLayer implements ILayer {
+    ;
 
-	public URL getID() {
-		return null;
-	}
+    private IMap map;
 
-	public IMap getMap() {
-		return this.map;
-	}
+    private Layer wmslayer;
 
-	public String getName() {
-		return "TestMap";
-	}
+    private WebMapServer wms;
 
-	public IBlackboard getProperties() {
-		return null;
-	}
+    public WMSLayer() {
+
+    }
 
-	public Query getQuery(boolean selection) {
-		return null;
-	}
+    /**
+     * @param map
+     * @param wmslayer
+     * @param wms
+     */
+    public WMSLayer(IMap map, Layer wmslayer, WebMapServer wms) {
+        super();
+        this.map = map;
+        this.wmslayer = wmslayer;
+        this.wms = wms;
+    }
 
-	public <E> E getResource(Class<E> resourceType, IProgressMonitor monitor) throws IOException {
-		if (resourceType == Layer.class) {
-			return (E) this.wmslayer;
-		}
+    public void addListener(ILayerListener listener) {
 
-		if (resourceType == WebMapServer.class) {
-			return (E) this.wms;
-		}
-		return null;
-	}
+    }
 
-	public SimpleFeatureType getSchema() {
-		return null;
-	}
+    // public ReferencedEnvelope getBounds(IProgressMonitor monitor, CoordinateReferenceSystem crs)
+    // throws IOException {
+    public ReferencedEnvelope getBounds(IProgressMonitor monitor, CoordinateReferenceSystem crs) {
+        return null;
+    }
+
+    public CoordinateReferenceSystem getCRS() {
+        return null;
+    }
+
+    public IGeoResource getGeoResource() {
+        return null;
+    }
+
+    public <T> IGeoResource getGeoResource(Class<T> clazz) {
+        return null;
+    }
 
-	public int getStatus() {
-		return 0;
-	}
+    public List<IGeoResource> getGeoResources() {
+        return null;
+    }
 
-	public String getStatusMessage() {
-		return null;
-	}
+    public ImageDescriptor getIcon() {
+        return null;
+    }
 
-	public IStyleBlackboard getStyleBlackboard() {
-		return new IStyleBlackboard() {
+    public URL getID() {
+        return null;
+    }
 
-			@Override
-			public boolean addListener(IBlackboardListener listener) {
-				return false;
-			}
+    public IMap getMap() {
+        return this.map;
+    }
 
-			@Override
-			public boolean removeListener(IBlackboardListener listener) {
-				return false;
-			}
+    public String getName() {
+        return "TestMap";
+    }
 
-			@Override
-			public boolean contains(String key) {
-				return false;
-			}
+    public IBlackboard getProperties() {
+        return null;
+    }
 
-			@Override
-			public Object get(String key) {
-				return null;
-			}
+    public Query getQuery(boolean selection) {
+        return null;
+    }
 
-			@Override
-			public void put(String key, Object value) {
+    public <E> E getResource(Class<E> resourceType, IProgressMonitor monitor) throws IOException {
+        if (resourceType == Layer.class) {
+            return (E) this.wmslayer;
+        }
 
-			}
+        if (resourceType == WebMapServer.class) {
+            return (E) this.wms;
+        }
+        return null;
+    }
 
-			@Override
-			public Float getFloat(String key) {
-				return null;
-			}
+    public SimpleFeatureType getSchema() {
+        return null;
+    }
 
-			@Override
-			public Integer getInteger(String key) {
-				return null;
-			}
+    public int getStatus() {
+        return 0;
+    }
 
-			@Override
-			public String getString(String key) {
-				return null;
-			}
+    public String getStatusMessage() {
+        return null;
+    }
 
-			@Override
-			public void putFloat(String key, float value) {
+    public IStyleBlackboard getStyleBlackboard() {
+        return new IStyleBlackboard() {
 
-			}
+            @Override
+            public boolean addListener(IBlackboardListener listener) {
+                return false;
+            }
 
-			@Override
-			public void putInteger(String key, int value) {
+            @Override
+            public boolean removeListener(IBlackboardListener listener) {
+                return false;
+            }
 
-			}
+            @Override
+            public boolean contains(String key) {
+                return false;
+            }
 
-			@Override
-			public void putString(String key, String value) {
+            @Override
+            public Object get(String key) {
+                return null;
+            }
 
-			}
+            @Override
+            public void put(String key, Object value) {
 
-			@Override
-			public Object remove(String key) {
-				return null;
-			}
+            }
 
-			@Override
-			public void clear() {
+            @Override
+            public Float getFloat(String key) {
+                return null;
+            }
 
-			}
+            @Override
+            public Integer getInteger(String key) {
+                return null;
+            }
 
-			@Override
-			public void flush() {
+            @Override
+            public String getString(String key) {
+                return null;
+            }
 
-			}
+            @Override
+            public void putFloat(String key, float value) {
 
-			@Override
-			public void addAll(IBlackboard blackboard) {
+            }
 
-			}
+            @Override
+            public void putInteger(String key, int value) {
 
-			@Override
-			public Set<String> keySet() {
-				return null;
-			}
+            }
 
-			@Override
-			public boolean isSelected(String styleId) {
-				return false;
-			}
+            @Override
+            public void putString(String key, String value) {
 
-		};
-	}
+            }
 
-	public int getZorder() {
-		return 0;
-	}
+            @Override
+            public Object remove(String key) {
+                return null;
+            }
 
-	public boolean isApplicable(String toolCategoryId) {
-		return false;
-	}
+            @Override
+            public void clear() {
 
-	public <T> boolean isType(Class<T> resourceType) {
-		if (resourceType == Layer.class) {
-			return true;
-		}
+            }
 
-		return false;
-	}
+            @Override
+            public void flush() {
 
-	public boolean isVisible() {
-		return true;
-	}
+            }
 
-	public MathTransform layerToMapTransform() throws IOException {
-		return null;
-	}
+            @Override
+            public void addAll(IBlackboard blackboard) {
 
-	public MathTransform mapToLayerTransform() throws IOException {
-		return null;
-	}
+            }
 
-	public void refresh(Envelope bounds) {
+            @Override
+            public Set<String> keySet() {
+                return null;
+            }
 
-	}
+            @Override
+            public boolean isSelected(String styleId) {
+                return false;
+            }
 
-	public void removeListener(ILayerListener listener) {
+        };
+    }
 
-	}
+    public int getZorder() {
+        return 0;
+    }
 
-	public void setStatus(int status) {
+    public boolean isApplicable(String toolCategoryId) {
+        return false;
+    }
 
-	}
+    public <T> boolean isType(Class<T> resourceType) {
+        if (resourceType == Layer.class) {
+            return true;
+        }
 
-	public void setStatusMessage(String string) {
+        return false;
+    }
 
-	}
+    public boolean isVisible() {
+        return true;
+    }
 
-	public int compareTo(ILayer arg0) {
-		return 0;
-	}
+    public MathTransform layerToMapTransform() throws IOException {
+        return null;
+    }
 
-	@Override
-	public <T> IGeoResource findGeoResource(Class<T> clazz) {
-		return null;
-	}
+    public MathTransform mapToLayerTransform() throws IOException {
+        return null;
+    }
 
-	@Override
-	public <T> boolean hasResource(Class<T> resourceType) {
-		return false;
-	}
+    public void refresh(Envelope bounds) {
 
-	@Override
-	public IBlackboard getBlackboard() {
-		return null;
-	}
+    }
 
-	@Override
-	public boolean getInteraction(Interaction interaction) {
-		return false;
-	}
+    public void removeListener(ILayerListener listener) {
 
-	@Override
-	public boolean isShown() {
-		return false;
-	}
+    }
 
-	@Override
-	public Filter getFilter() {
-		return null;
-	}
+    public void setStatus(int status) {
 
-	@Override
-	public Filter createBBoxFilter(Envelope boundingBox, IProgressMonitor monitor) {
-		return null;
-	}
+    }
+
+    public void setStatusMessage(String string) {
+
+    }
+
+    public int compareTo(ILayer arg0) {
+        return 0;
+    }
+
+    @Override
+    public <T> IGeoResource findGeoResource(Class<T> clazz) {
+        return null;
+    }
+
+    @Override
+    public <T> boolean hasResource(Class<T> resourceType) {
+        return false;
+    }
+
+    @Override
+    public IBlackboard getBlackboard() {
+        return null;
+    }
+
+    @Override
+    public boolean getInteraction(Interaction interaction) {
+        return false;
+    }
+
+    @Override
+    public boolean isShown() {
+        return false;
+    }
+
+    @Override
+    public Filter getFilter() {
+        return null;
+    }
+
+    @Override
+    public Filter createBBoxFilter(Envelope boundingBox, IProgressMonitor monitor) {
+        return null;
+    }
 
 }

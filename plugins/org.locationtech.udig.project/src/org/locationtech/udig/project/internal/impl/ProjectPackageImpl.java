@@ -2207,10 +2207,6 @@ public class ProjectPackageImpl extends EPackageImpl implements ProjectPackage {
         op = addEOperation(layerEClass, this.getQuery(), "getQuery", 0, 1, IS_UNIQUE, IS_ORDERED); //$NON-NLS-1$
         addEParameter(op, ecorePackage.getEBoolean(), "selection", 0, 1, IS_UNIQUE, IS_ORDERED); //$NON-NLS-1$
 
-        op = addEOperation(layerEClass, this.getCoordinateReferenceSystem(), "getCRS", 0, 1, //$NON-NLS-1$
-                IS_UNIQUE, IS_ORDERED);
-        addEParameter(op, this.getIProgressMonitor(), "monitor", 0, 1, IS_UNIQUE, IS_ORDERED); //$NON-NLS-1$
-
         initEClass(mapEClass, Map.class, "Map", !IS_ABSTRACT, !IS_INTERFACE, //$NON-NLS-1$
                 IS_GENERATED_INSTANCE_CLASS);
         initEReference(getMap_ContextModel(), this.getContextModel(), this.getContextModel_Map(),

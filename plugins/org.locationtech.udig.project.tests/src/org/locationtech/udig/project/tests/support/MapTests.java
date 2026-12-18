@@ -72,7 +72,7 @@ public class MapTests {
     }
 
     /**
-     * Will create a rendermanager
+     * Will create a RenderManager
      *
      * @param resource
      * @param displaySize
@@ -117,7 +117,6 @@ public class MapTests {
                 @Override
                 public void refresh(Envelope bounds) {
                     // do nothing
-
                 }
 
                 @Override

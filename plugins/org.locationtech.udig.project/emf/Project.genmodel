@@ -106,9 +106,6 @@
       <genOperations ecoreOperation="internal.ecore#//Layer/getQuery">
         <genParameters ecoreParameter="internal.ecore#//Layer/getQuery/selection"/>
       </genOperations>
-      <genOperations ecoreOperation="internal.ecore#//Layer/getCRS">
-        <genParameters ecoreParameter="internal.ecore#//Layer/getCRS/monitor"/>
-      </genOperations>
     </genClasses>
     <genClasses ecoreClass="internal.ecore#//Map">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference internal.ecore#//Map/contextModel"/>
