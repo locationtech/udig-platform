@@ -10,7 +10,6 @@
  */
 package org.locationtech.udig.ui.filter;
 
-import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
@@ -20,7 +19,6 @@ import org.eclipse.jface.fieldassist.IContentProposal;
 import org.eclipse.jface.fieldassist.IContentProposalProvider;
 import org.geotools.filter.FunctionFinder;
 import org.geotools.filter.text.generated.parsers.CQLParser;
-import org.geotools.filter.text.generated.parsers.ECQLParser;
 import org.opengis.filter.capability.FunctionName;
 import org.opengis.parameter.Parameter;
 

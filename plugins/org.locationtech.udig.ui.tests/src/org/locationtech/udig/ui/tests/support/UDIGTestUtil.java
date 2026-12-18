@@ -3,13 +3,7 @@
  */
 package org.locationtech.udig.ui.tests.support;
 
-import java.io.IOException;
-import java.net.URL;
-import java.net.URLConnection;
-import java.util.List;
 
-import org.junit.Assert;
-import org.junit.Assume;
 import org.locationtech.udig.ui.WaitCondition;
 import org.eclipse.swt.widgets.Display;
 import org.geotools.feature.SchemaException;

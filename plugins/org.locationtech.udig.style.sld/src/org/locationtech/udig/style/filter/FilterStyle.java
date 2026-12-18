@@ -10,14 +10,12 @@
 
 package org.locationtech.udig.style.filter;
 
-import java.io.IOException;
 
 import org.locationtech.udig.aoi.IAOIService;
 import org.locationtech.udig.ui.PlatformGIS;
 
 import org.geotools.data.Query;
 import org.geotools.factory.CommonFactoryFinder;
-import org.geotools.filter.Filters;
 import org.geotools.geometry.jts.JTS;
 import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.geotools.referencing.CRS;

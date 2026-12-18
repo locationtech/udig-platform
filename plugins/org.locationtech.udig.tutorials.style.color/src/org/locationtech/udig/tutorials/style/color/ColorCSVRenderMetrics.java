@@ -12,8 +12,6 @@ package org.locationtech.udig.tutorials.style.color;
 
 import java.awt.Color;
 import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
 
 import org.locationtech.udig.project.ILayer;
 import org.locationtech.udig.project.internal.render.Renderer;
@@ -21,7 +19,6 @@ import org.locationtech.udig.project.render.AbstractRenderMetrics;
 import org.locationtech.udig.project.render.IRenderContext;
 import org.locationtech.udig.project.render.IRenderMetricsFactory;
 
-import org.geotools.util.Range;
 
 public class ColorCSVRenderMetrics extends AbstractRenderMetrics {
     public ColorCSVRenderMetrics( IRenderContext context, IRenderMetricsFactory factory ) {

@@ -26,7 +26,6 @@ import org.locationtech.udig.tools.edit.EventType;
 import org.locationtech.udig.tools.edit.support.Point;
 import org.locationtech.udig.tools.edit.support.PrimitiveShape;
 import org.locationtech.udig.tools.arc.internal.beahaviour.EditToolFeedbackManager;
-import org.locationtech.udig.tools.arc.internal.ArcBuilder;
 
 /**
  * Feedback manager for the arc creation tool that draws the arc while the mouse moves and clears

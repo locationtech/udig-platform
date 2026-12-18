@@ -15,8 +15,6 @@ import org.locationtech.udig.project.command.CompositeCommand;
 import org.locationtech.udig.project.internal.commands.edit.SetEditFeatureCommand;
 import org.locationtech.udig.project.internal.commands.edit.WriteEditFeatureCommand;
 import org.locationtech.udig.project.ui.tool.IToolContext;
-import org.locationtech.udig.tutorials.celleditor.FormComboBoxCellEditor;
-import org.locationtech.udig.tutorials.celleditor.FormTextCellEditor;
 
 import org.eclipse.jface.action.Action;
 import org.eclipse.jface.viewers.ComboViewer;

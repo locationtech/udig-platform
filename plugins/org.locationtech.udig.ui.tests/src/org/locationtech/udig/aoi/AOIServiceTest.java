@@ -13,7 +13,6 @@ package org.locationtech.udig.aoi;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
-import org.locationtech.udig.aoi.IAOIService;
 import org.locationtech.udig.internal.aoi.AOIServiceFactory;
 
 import org.junit.Before;

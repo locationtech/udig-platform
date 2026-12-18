@@ -16,8 +16,6 @@ import java.net.MalformedURLException;
 import java.net.URL;
 
 import org.locationtech.udig.catalog.IGeoResource;
-import org.locationtech.udig.catalog.IGeoResourceInfo;
-import org.locationtech.udig.catalog.IService;
 
 import org.eclipse.core.runtime.IProgressMonitor;
 
