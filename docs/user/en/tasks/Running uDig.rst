@@ -202,14 +202,12 @@ operations will benefit from the addition of more memory.
 
 ::
 
-    udig -vmargs -Xmx756m
+    udig -vmargs -Xmx4096m
 
 +------------------+--------------------------+
 | Minimum Tested   | udig -vmargs -Xmx64m     |
 +------------------+--------------------------+
-| Default          | udig -vmargs -Xmx512m    |
-+------------------+--------------------------+
-| Maximum Tested   | udig -vmargs -Xmx1536m   |
+| Default          | udig -vmargs -Xmx2048m   |
 +------------------+--------------------------+
 
 Proxy Settings
@@ -222,8 +220,7 @@ udig.exe -vmargs -DproxySet=true -DproxyPort=8080 -DproxyHost=192.168.20.1
 The same thing could be accomplished by modifying your udig.ini file as shown:
 
 -vmargs
- -Xmx386M
- -Dosgi.parentClassloader=ext
+ -Xmx2048M
  -DproxySet=true
  -DproxyHost=192.168.20.1
  -DproxyPort=8080
