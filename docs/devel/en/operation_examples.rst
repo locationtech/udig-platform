@@ -228,7 +228,7 @@ Layer Summary Class
                buffer.append("Name: "+layer.getName()+"\n");
                buffer.append("ID: "+layer.getID()+"\n");
                buffer.append("z-order: "+layer.getZorder()+"\n");
-               buffer.append("Data CRS: "+layer.getCRS(monitor).getName()+"\n");
+               buffer.append("Data CRS: "+layer.getCRS().getName()+"\n");
                buffer.append("Bounds: ("+bounds.getMinX()+","+bounds.getMinY()+")\n");
                buffer.append("            ("+bounds.getMaxX()+","+bounds.getMaxY()+"\n");
                buffer.append("Selection Filter: "+layer.getFilter()+"\n");
