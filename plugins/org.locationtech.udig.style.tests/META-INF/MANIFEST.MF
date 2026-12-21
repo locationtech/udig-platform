@@ -10,4 +10,4 @@ Require-Bundle: org.eclipse.core.runtime,
  org.locationtech.udig.style.sld,
  org.locationtech.udig.style.ui,
  org.locationtech.udig.libs
-Bundle-RequiredExecutionEnvironment: JavaSE-11
+Bundle-RequiredExecutionEnvironment: JavaSE-17

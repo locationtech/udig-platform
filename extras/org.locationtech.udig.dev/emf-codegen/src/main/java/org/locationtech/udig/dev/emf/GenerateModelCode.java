@@ -75,7 +75,7 @@ import org.w3c.dom.NodeList;
  */
 public class GenerateModelCode {
 
-    private static final String JAVA_LEVEL = "11";
+    private static final String JAVA_LEVEL = "17";
 
     private static final Pattern TRAILING_WHITESPACE = Pattern.compile("[ \\t]+(?=\\r?$)",
             Pattern.MULTILINE);

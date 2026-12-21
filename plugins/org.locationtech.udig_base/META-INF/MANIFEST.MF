@@ -6,4 +6,4 @@ Automatic-Module-Name: org.locationtech.udig_base
 Bundle-Version: 3.0.0.qualifier
 Bundle-Vendor: udig.refractions.net
 Bundle-Localization: plugin
-Bundle-RequiredExecutionEnvironment: JavaSE-11
+Bundle-RequiredExecutionEnvironment: JavaSE-17

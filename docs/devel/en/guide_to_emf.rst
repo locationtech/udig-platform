@@ -88,7 +88,7 @@ To change a model:
 
 #. Edit the ``.ecore`` file, e.g. with the Ecore editor of the Eclipse Modeling Tools. The
    ``.aird`` files are Sirius diagrams of the models: remove deleted elements there as well.
-#. Generate the code from the root of ``udig-platform`` (Maven and JDK 11, no Eclipse needed)::
+#. Generate the code from the root of ``udig-platform`` (Maven and JDK 17, no Eclipse needed)::
 
      mvn -f extras/org.locationtech.udig.dev/emf-codegen/pom.xml
 
