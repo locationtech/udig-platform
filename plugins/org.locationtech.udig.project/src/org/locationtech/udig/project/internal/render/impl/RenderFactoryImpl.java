@@ -48,15 +48,14 @@ import org.opengis.referencing.crs.CoordinateReferenceSystem;
 import org.osgi.framework.Bundle;
 
 /**
- * <!-- begin-user-doc --> An implementation of the model <b>Factory </b>! <!--
- * end-user-doc -->
+ * <!-- begin-user-doc --> An implementation of the model <b>Factory </b>! <!-- end-user-doc -->
+ *
  * @generated
  */
 public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
     /**
-     * Creates the default factory implementation.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * Creates the default factory implementation. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public static RenderFactory init() {
@@ -73,9 +72,8 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
     }
 
     /**
-     * Creates an instance of the factory.
-     * <!-- begin-user-doc --> <!--
-     * end-user-doc -->
+     * Creates an instance of the factory. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public RenderFactoryImpl() {
@@ -84,6 +82,7 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -111,6 +110,7 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -158,6 +158,7 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -205,6 +206,7 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -225,6 +227,7 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -244,8 +247,8 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
     }
 
     /**
-     * <!-- begin-user-doc --> Processes the RenderExecutor Extension Point and
-     * creates the appropriate Executor <!-- end-user-doc -->
+     * <!-- begin-user-doc --> Processes the RenderExecutor Extension Point and creates the
+     * appropriate Executor <!-- end-user-doc -->
      *
      * @generated NOT
      */
@@ -261,9 +264,8 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
     }
 
     /**
-     * searches through the RenderExecutor Extension point and locates the
-     * RenderExecutor whose associated renderer is closest in hierarchical terms
-     * to the renderer parameter.
+     * searches through the RenderExecutor Extension point and locates the RenderExecutor whose
+     * associated renderer is closest in hierarchical terms to the renderer parameter.
      *
      * @return The closest renderexecutor for the renderer.
      */
@@ -344,9 +346,8 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
     }
 
     /**
-     * searches through the RenderExecutor Extension point and locates the
-     * RenderExecutor whose associated renderer and exact match to the renderer
-     * class passed in as a parameter
+     * searches through the RenderExecutor Extension point and locates the RenderExecutor whose
+     * associated renderer and exact match to the renderer class passed in as a parameter
      *
      * @return a renderExecutor for the renderer
      */
@@ -378,14 +379,11 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
     }
 
     /**
-     * Creates a new RenderContext object for a renderer that renders
-     * selections.
+     * Creates a new RenderContext object for a renderer that renders selections.
      *
-     * @param selection
-     *            Indicates whether the getQuery method will return a query for
-     *            selected features.
-     * @return a new RenderContext object for a renderer that renders
-     *         selections.
+     * @param selection Indicates whether the getQuery method will return a query for selected
+     *        features.
+     * @return a new RenderContext object for a renderer that renders selections.
      */
     public RenderContextImpl createRenderContext(boolean selection) {
         RenderContextImpl renderContext = new RenderContextImpl(selection);
@@ -394,6 +392,7 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public Rectangle createRectangleFromString(EDataType eDataType, String initialValue) {
@@ -402,6 +401,7 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertRectangleToString(EDataType eDataType, Object instanceValue) {
@@ -410,6 +410,7 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public AffineTransform createAffineTransformFromString(EDataType eDataType,
@@ -419,6 +420,7 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertAffineTransformToString(EDataType eDataType, Object instanceValue) {
@@ -427,6 +429,7 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public Point createPointFromString(EDataType eDataType, String initialValue) {
@@ -435,6 +438,7 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertPointToString(EDataType eDataType, Object instanceValue) {
@@ -443,6 +447,7 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public IMapDisplay createMapDisplayFromString(EDataType eDataType, String initialValue) {
@@ -451,6 +456,7 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertMapDisplayToString(EDataType eDataType, Object instanceValue) {
@@ -459,6 +465,7 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public IProgressMonitor createIProgressMonitorFromString(EDataType eDataType,
@@ -468,6 +475,7 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertIProgressMonitorToString(EDataType eDataType, Object instanceValue) {
@@ -477,14 +485,13 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
-     * @generated public InfoList createInfoListFromString(EDataType eDataType,
-     *            String initialValue) { return
-     *            (InfoList)super.createFromString(eDataType, initialValue); }
+     * @generated public InfoList createInfoListFromString(EDataType eDataType, String initialValue)
+     *            { return (InfoList)super.createFromString(eDataType, initialValue); }
      */
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public RenderException createRenderExceptionFromString(EDataType eDataType,
@@ -493,8 +500,8 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertRenderExceptionToString(EDataType eDataType, Object instanceValue) {
@@ -502,8 +509,8 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public SortedSet<?> createSortedSetFromString(EDataType eDataType, String initialValue) {
@@ -511,8 +518,8 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertSortedSetToString(EDataType eDataType, Object instanceValue) {
@@ -521,6 +528,7 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public Graphics2D createGraphics2DFromString(EDataType eDataType, String initialValue) {
@@ -529,6 +537,7 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertGraphics2DToString(EDataType eDataType, Object instanceValue) {
@@ -537,6 +546,7 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public Coordinate createCoordinateFromString(EDataType eDataType, String initialValue) {
@@ -545,6 +555,7 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertCoordinateToString(EDataType eDataType, Object instanceValue) {
@@ -596,6 +607,7 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated NOT
      */
     public ReferencedEnvelope createReferencedEnvelopeFromString(EDataType eDataType,
@@ -606,6 +618,7 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated NOT
      */
     public String convertReferencedEnvelopeToString(EDataType eDataType, Object instanceValue) {
@@ -614,8 +627,8 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public IllegalArgumentException createIllegalArgumentExceptionFromString(EDataType eDataType,
@@ -624,8 +637,8 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertIllegalArgumentExceptionToString(EDataType eDataType,
@@ -635,6 +648,7 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public BufferedImage createBufferedImageFromString(EDataType eDataType, String initialValue) {
@@ -643,6 +657,7 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertBufferedImageToString(EDataType eDataType, Object instanceValue) {
@@ -651,6 +666,7 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public Query createQueryFromString(EDataType eDataType, String initialValue) {
@@ -659,6 +675,7 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertQueryToString(EDataType eDataType, Object instanceValue) {
@@ -667,6 +684,7 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public List createListFromString(EDataType eDataType, String initialValue) {
@@ -675,6 +693,7 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertListToString(EDataType eDataType, Object instanceValue) {
@@ -683,6 +702,7 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public IGeoResource createIGeoResourceFromString(EDataType eDataType, String initialValue) {
@@ -691,6 +711,7 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertIGeoResourceToString(EDataType eDataType, Object instanceValue) {
@@ -704,6 +725,7 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -713,6 +735,7 @@ public class RenderFactoryImpl extends EFactoryImpl implements RenderFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @deprecated
      * @generated
      */

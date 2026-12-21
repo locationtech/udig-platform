@@ -20,23 +20,23 @@ import org.locationtech.udig.project.internal.LayerLegendItem;
 import org.locationtech.udig.project.internal.ProjectPackage;
 
 /**
- * <!-- begin-user-doc -->
- * An implementation of the model object '<em><b>Layer Legend Item</b></em>'.
- * <!-- end-user-doc -->
+ * <!-- begin-user-doc --> An implementation of the model object '<em><b>Layer Legend
+ * Item</b></em>'. <!-- end-user-doc -->
  * <p>
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link org.locationtech.udig.project.internal.impl.LayerLegendItemImpl#getLayer <em>Layer</em>}</li>
+ * <li>{@link org.locationtech.udig.project.internal.impl.LayerLegendItemImpl#getLayer
+ * <em>Layer</em>}</li>
  * </ul>
  *
  * @generated
  */
 public class LayerLegendItemImpl extends LegendItemImpl implements LayerLegendItem {
     /**
-     * The cached value of the '{@link #getLayer() <em>Layer</em>}' reference.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * The cached value of the '{@link #getLayer() <em>Layer</em>}' reference. <!-- begin-user-doc
+     * --> <!-- end-user-doc -->
+     *
      * @see #getLayer()
      * @generated
      * @ordered
@@ -44,8 +44,8 @@ public class LayerLegendItemImpl extends LegendItemImpl implements LayerLegendIt
     protected Layer layer;
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     protected LayerLegendItemImpl() {
@@ -53,8 +53,8 @@ public class LayerLegendItemImpl extends LegendItemImpl implements LayerLegendIt
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -63,8 +63,8 @@ public class LayerLegendItemImpl extends LegendItemImpl implements LayerLegendIt
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -82,8 +82,8 @@ public class LayerLegendItemImpl extends LegendItemImpl implements LayerLegendIt
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public Layer basicGetLayer() {
@@ -91,8 +91,8 @@ public class LayerLegendItemImpl extends LegendItemImpl implements LayerLegendIt
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -105,8 +105,8 @@ public class LayerLegendItemImpl extends LegendItemImpl implements LayerLegendIt
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -121,8 +121,8 @@ public class LayerLegendItemImpl extends LegendItemImpl implements LayerLegendIt
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -136,8 +136,8 @@ public class LayerLegendItemImpl extends LegendItemImpl implements LayerLegendIt
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -151,8 +151,8 @@ public class LayerLegendItemImpl extends LegendItemImpl implements LayerLegendIt
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -164,4 +164,4 @@ public class LayerLegendItemImpl extends LegendItemImpl implements LayerLegendIt
         return super.eIsSet(featureID);
     }
 
-} //LayerLegendItemImpl
+} // LayerLegendItemImpl

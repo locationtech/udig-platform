@@ -9,14 +9,15 @@ import org.locationtech.udig.project.internal.render.RenderPackage;
 import org.locationtech.udig.project.render.RenderException;
 
 /**
- * <!-- begin-user-doc --> An implementation of the model object '
- * <em><b>Multi Layer Renderer</b></em>'. <!-- end-user-doc -->
+ * <!-- begin-user-doc --> An implementation of the model object ' <em><b>Multi Layer
+ * Renderer</b></em>'. <!-- end-user-doc -->
  *
  * @generated
  */
 public abstract class MultiLayerRendererImpl extends RendererImpl implements MultiLayerRenderer {
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     protected MultiLayerRendererImpl() {
@@ -25,6 +26,7 @@ public abstract class MultiLayerRendererImpl extends RendererImpl implements Mul
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -34,6 +36,7 @@ public abstract class MultiLayerRendererImpl extends RendererImpl implements Mul
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override

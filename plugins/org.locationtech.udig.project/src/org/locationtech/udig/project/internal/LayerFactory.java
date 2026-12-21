@@ -64,8 +64,9 @@ public interface LayerFactory extends EObject {
     public Map getMap();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.LayerFactory#getMap <em>Map</em>}' container reference.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Sets the value of the '{@link org.locationtech.udig.project.internal.LayerFactory#getMap
+     * <em>Map</em>}' container reference. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>Map</em>' container reference.
      * @see #getMap()
      * @generated

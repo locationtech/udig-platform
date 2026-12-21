@@ -32,8 +32,9 @@ public interface BlackboardEntry extends EObject {
     String getKey();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.BlackboardEntry#getKey <em>Key</em>}' attribute.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Sets the value of the '{@link org.locationtech.udig.project.internal.BlackboardEntry#getKey
+     * <em>Key</em>}' attribute. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>Key</em>' attribute.
      * @see #getKey()
      * @generated
@@ -49,8 +50,10 @@ public interface BlackboardEntry extends EObject {
     String getMemento();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.BlackboardEntry#getMemento <em>Memento</em>}' attribute.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Sets the value of the
+     * '{@link org.locationtech.udig.project.internal.BlackboardEntry#getMemento <em>Memento</em>}'
+     * attribute. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>Memento</em>' attribute.
      * @see #getMemento()
      * @generated
@@ -66,8 +69,10 @@ public interface BlackboardEntry extends EObject {
     Class getObjectClass();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.BlackboardEntry#getObjectClass <em>Object Class</em>}' attribute.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Sets the value of the
+     * '{@link org.locationtech.udig.project.internal.BlackboardEntry#getObjectClass <em>Object
+     * Class</em>}' attribute. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>Object Class</em>' attribute.
      * @see #getObjectClass()
      * @generated
@@ -87,8 +92,10 @@ public interface BlackboardEntry extends EObject {
     Object getObject();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.BlackboardEntry#getObject <em>Object</em>}' attribute.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Sets the value of the
+     * '{@link org.locationtech.udig.project.internal.BlackboardEntry#getObject <em>Object</em>}'
+     * attribute. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>Object</em>' attribute.
      * @see #getObject()
      * @generated
