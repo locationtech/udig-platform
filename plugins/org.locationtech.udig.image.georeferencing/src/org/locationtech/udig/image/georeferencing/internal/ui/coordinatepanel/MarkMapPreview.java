@@ -16,7 +16,7 @@ package org.locationtech.udig.image.georeferencing.internal.ui.coordinatepanel;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.geom.Rectangle2D;
-import java.util.Observable;
+import java.beans.PropertyChangeEvent;
 
 import org.locationtech.udig.image.georeferencing.internal.process.MarkModel;
 import org.locationtech.udig.image.georeferencing.internal.ui.AbstractMarkPresenter;
@@ -25,11 +25,11 @@ import org.locationtech.udig.mapgraphic.MapGraphicContext;
 import org.locationtech.udig.ui.graphics.ViewportGraphics;
 
 /**
- * Preview created to show the {@link MarkMapPresenterImp} moving or D&D through the map in real
- * time.
+ * Preview created to show the {@link MarkMapPresenterImp} moving or D&D through the map in real time.
  *
  * @author Aritz Davila (www.axios.es)
  * @author Mauricio Pazos (www.axios.es)
+ *
  * @since 1.3.3
  *
  */
@@ -44,10 +44,11 @@ class MarkMapPreview extends AbstractMarkPresenter implements MarkMapPresenter {
     private static final int EXTENT_SIZE = 10;
 
     /**
-     * Constructor. Like all the previews, they have a parent presenter. With this constructor, it
-     * knows which one is his father.
+     * Constructor. Like all the previews, they have a parent presenter. With this constructor, it knows which one is
+     * his father.
      *
-     * @param parent The parent presenter.
+     * @param parent
+     *            The parent presenter.
      */
     public MarkMapPreview(MarkMapPresenter parent) {
 
@@ -55,7 +56,7 @@ class MarkMapPreview extends AbstractMarkPresenter implements MarkMapPresenter {
     }
 
     @Override
-    public void update(Observable o, Object arg) {
+    public void propertyChange(PropertyChangeEvent event) {
 
     }
 
@@ -88,12 +89,11 @@ class MarkMapPreview extends AbstractMarkPresenter implements MarkMapPresenter {
         if (point != null) {
             final int halfsize = EXTENT_SIZE / 2;
 
-            this.extent = new Rectangle((int) (point.getX() - halfsize),
-                    (int) (point.getY() - halfsize), EXTENT_SIZE, EXTENT_SIZE);
+            this.extent = new Rectangle((int) (point.getX() - halfsize), (int) (point.getY() - halfsize), EXTENT_SIZE,
+                    EXTENT_SIZE);
 
             graphics.fillOval(extent.x, extent.y, extent.width, extent.height);
-            Rectangle2D stringBounds = graphics
-                    .getStringBounds(String.valueOf(getMarkModel().getID()));
+            Rectangle2D stringBounds = graphics.getStringBounds(String.valueOf(getMarkModel().getID()));
             graphics.drawString(String.valueOf(getMarkModel().getID()), (int) point.getX(),
                     (int) (point.getY() + stringBounds.getHeight()), ViewportGraphics.ALIGN_MIDDLE,
                     ViewportGraphics.ALIGN_BOTTOM);
