@@ -134,7 +134,9 @@ public final class ProjectPlugin extends EMFPlugin {
          */
         public Implementation() {
             super();
+
             // Remember the static instance.
+            //
             plugin = this;
         }
 

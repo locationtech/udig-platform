@@ -29,9 +29,10 @@ public interface StyleEntry extends EObject {
     String getID();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.StyleEntry#getID <em>ID</em>}' attribute.
-     * <!-- begin-user-doc --> The ID is a unique identifier required by the Renderer and
-     * StyleConfigurator. <!-- end-user-doc -->
+     * Sets the value of the '{@link org.locationtech.udig.project.internal.StyleEntry#getID
+     * <em>ID</em>}' attribute. <!-- begin-user-doc --> The ID is a unique identifier required by
+     * the Renderer and StyleConfigurator. <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>ID</em>' attribute.
      * @see #getID()
      * @generated
@@ -47,9 +48,10 @@ public interface StyleEntry extends EObject {
     String getMemento();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.StyleEntry#getMemento <em>Memento</em>}' attribute.
-     * <!-- begin-user-doc --> Contents to persist, genrated StyleContent.save( Memento
-     * mem, value ). <!-- end-user-doc -->
+     * Sets the value of the '{@link org.locationtech.udig.project.internal.StyleEntry#getMemento
+     * <em>Memento</em>}' attribute. <!-- begin-user-doc --> Contents to persist, genrated
+     * StyleContent.save( Memento mem, value ). <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>Memento</em>' attribute.
      * @see #getMemento()
      * @generated
@@ -69,8 +71,9 @@ public interface StyleEntry extends EObject {
     public Object getStyle();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.StyleEntry#getStyle <em>Style</em>}' attribute.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Sets the value of the '{@link org.locationtech.udig.project.internal.StyleEntry#getStyle
+     * <em>Style</em>}' attribute. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>Style</em>' attribute.
      * @see #getStyle()
      * @generated
@@ -87,8 +90,9 @@ public interface StyleEntry extends EObject {
     public Class getStyleClass();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.StyleEntry#getStyleClass <em>Style Class</em>}' attribute.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Sets the value of the '{@link org.locationtech.udig.project.internal.StyleEntry#getStyleClass
+     * <em>Style Class</em>}' attribute. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>Style Class</em>' attribute.
      * @see #getStyleClass()
      * @generated

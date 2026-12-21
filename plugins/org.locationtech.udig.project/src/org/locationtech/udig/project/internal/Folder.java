@@ -17,32 +17,33 @@ import org.locationtech.udig.project.IFolder;
 import org.locationtech.udig.project.ILegendItem;
 
 /**
- * <!-- begin-user-doc -->
- * A representation of the model object '<em><b>Folder</b></em>'.
- * <!-- end-user-doc -->
+ * <!-- begin-user-doc --> A representation of the model object '<em><b>Folder</b></em>'. <!--
+ * end-user-doc -->
  *
  * <p>
  * The following features are supported:
  * </p>
  * <ul>
- *   <li>{@link org.locationtech.udig.project.internal.Folder#getItems <em>Items</em>}</li>
+ * <li>{@link org.locationtech.udig.project.internal.Folder#getItems <em>Items</em>}</li>
  * </ul>
  *
  * @see org.locationtech.udig.project.internal.ProjectPackage#getFolder()
- * @model superTypes="org.locationtech.udig.project.internal.IFolder org.locationtech.udig.project.internal.LegendItem"
+ * @model superTypes="org.locationtech.udig.project.internal.IFolder
+ *        org.locationtech.udig.project.internal.LegendItem"
  * @generated
  */
 public interface Folder extends IFolder, LegendItem {
 
     /**
-     * Returns the value of the '<em><b>Items</b></em>' containment reference list.
-     * The list contents are of type {@link org.locationtech.udig.project.ILegendItem}.
-     * <!-- begin-user-doc -->
+     * Returns the value of the '<em><b>Items</b></em>' containment reference list. The list
+     * contents are of type {@link org.locationtech.udig.project.ILegendItem}. <!-- begin-user-doc
+     * -->
      * <p>
-     * If the meaning of the '<em>Items</em>' containment reference list isn't clear,
-     * there really should be more of a description here...
+     * If the meaning of the '<em>Items</em>' containment reference list isn't clear, there really
+     * should be more of a description here...
      * </p>
      * <!-- end-user-doc -->
+     *
      * @return the value of the '<em>Items</em>' containment reference list.
      * @see org.locationtech.udig.project.internal.ProjectPackage#getFolder_Items()
      * @model type="org.locationtech.udig.project.internal.ILegendItem" containment="true"

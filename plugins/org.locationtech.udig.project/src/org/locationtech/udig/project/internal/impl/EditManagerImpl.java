@@ -66,8 +66,9 @@ import org.opengis.filter.identity.Identifier;
 public class EditManagerImpl extends EObjectImpl implements EditManager {
 
     /**
-     * The default value of the '{@link #getEditFeature() <em>Edit Feature</em>}' attribute.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * The default value of the '{@link #getEditFeature() <em>Edit Feature</em>}' attribute. <!--
+     * begin-user-doc --> <!-- end-user-doc -->
+     *
      * @see #getEditFeature()
      * @generated
      * @ordered
@@ -75,8 +76,9 @@ public class EditManagerImpl extends EObjectImpl implements EditManager {
     protected static final SimpleFeature EDIT_FEATURE_EDEFAULT = null;
 
     /**
-     * The cached value of the '{@link #getEditFeature() <em>Edit Feature</em>}' attribute.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * The cached value of the '{@link #getEditFeature() <em>Edit Feature</em>}' attribute. <!--
+     * begin-user-doc --> <!-- end-user-doc -->
+     *
      * @see #getEditFeature()
      * @generated
      * @ordered
@@ -84,8 +86,9 @@ public class EditManagerImpl extends EObjectImpl implements EditManager {
     protected SimpleFeature editFeature = EDIT_FEATURE_EDEFAULT;
 
     /**
-     * The cached value of the '{@link #getEditLayerInternal() <em>Edit Layer Internal</em>}' reference.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * The cached value of the '{@link #getEditLayerInternal() <em>Edit Layer Internal</em>}'
+     * reference. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @see #getEditLayerInternal()
      * @generated
      * @ordered
@@ -95,6 +98,7 @@ public class EditManagerImpl extends EObjectImpl implements EditManager {
     /**
      * The default value of the '{@link #isEditLayerLocked() <em>Edit Layer Locked</em>}' attribute.
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @see #isEditLayerLocked()
      * @generated
      * @ordered
@@ -119,6 +123,7 @@ public class EditManagerImpl extends EObjectImpl implements EditManager {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -128,6 +133,7 @@ public class EditManagerImpl extends EObjectImpl implements EditManager {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -138,8 +144,8 @@ public class EditManagerImpl extends EObjectImpl implements EditManager {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public NotificationChain basicSetMapInternal(Map newMapInternal, NotificationChain msgs) {
@@ -150,6 +156,7 @@ public class EditManagerImpl extends EObjectImpl implements EditManager {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -176,6 +183,7 @@ public class EditManagerImpl extends EObjectImpl implements EditManager {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -185,6 +193,7 @@ public class EditManagerImpl extends EObjectImpl implements EditManager {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -194,6 +203,7 @@ public class EditManagerImpl extends EObjectImpl implements EditManager {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -250,6 +260,7 @@ public class EditManagerImpl extends EObjectImpl implements EditManager {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -475,8 +486,8 @@ public class EditManagerImpl extends EObjectImpl implements EditManager {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -492,8 +503,8 @@ public class EditManagerImpl extends EObjectImpl implements EditManager {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -507,8 +518,8 @@ public class EditManagerImpl extends EObjectImpl implements EditManager {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -522,8 +533,8 @@ public class EditManagerImpl extends EObjectImpl implements EditManager {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -548,8 +559,8 @@ public class EditManagerImpl extends EObjectImpl implements EditManager {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -569,8 +580,8 @@ public class EditManagerImpl extends EObjectImpl implements EditManager {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -590,8 +601,8 @@ public class EditManagerImpl extends EObjectImpl implements EditManager {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -626,6 +637,7 @@ public class EditManagerImpl extends EObjectImpl implements EditManager {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -750,6 +762,7 @@ public class EditManagerImpl extends EObjectImpl implements EditManager {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public Layer basicGetSelectedLayer() {
@@ -873,6 +886,7 @@ public class EditManagerImpl extends EObjectImpl implements EditManager {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override

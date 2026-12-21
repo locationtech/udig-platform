@@ -7,7 +7,7 @@
     modelPluginClass="org.locationtech.udig.project.internal.ProjectPlugin" editPluginClass="org.locationtech.udig.project.internal.provider.ProjectEditPlugin"
     editorPluginClass="" nonNLSMarkers="true" suppressEMFTypes="true" codeFormatting="true"
     testsDirectory="" testSuiteClass="" importerID="org.eclipse.emf.importer.java"
-    complianceLevel="8.0" copyrightFields="false" runtimeVersion="2.8" usedGenPackages="platform:/plugin/org.eclipse.emf.ecore/model/Ecore.genmodel#//ecore"
+    complianceLevel="11.0" copyrightFields="false" runtimeVersion="2.29" usedGenPackages="platform:/plugin/org.eclipse.emf.ecore/model/Ecore.genmodel#//ecore"
     importOrganizing="true" cleanup="true" eclipsePlatformVersion="2019-03">
   <foreignModel>@model</foreignModel>
   <genPackages prefix="Element" basePackage="org.locationtech.udig.project" disposableProviderFactory="true"

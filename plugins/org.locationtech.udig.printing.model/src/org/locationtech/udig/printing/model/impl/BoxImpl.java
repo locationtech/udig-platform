@@ -33,6 +33,7 @@ import org.locationtech.udig.printing.model.ModelPackage;
  * end-user-doc -->
  * <p>
  * The following features are implemented:
+ * </p>
  * <ul>
  * <li>{@link org.locationtech.udig.printing.model.impl.BoxImpl#getSourceConnections <em>Source
  * Connections</em>}</li>
@@ -42,7 +43,6 @@ import org.locationtech.udig.printing.model.ModelPackage;
  * Printer</em>}</li>
  * <li>{@link org.locationtech.udig.printing.model.impl.BoxImpl#getID <em>ID</em>}</li>
  * </ul>
- * </p>
  *
  * @generated
  */
@@ -309,7 +309,7 @@ public class BoxImpl extends ElementImpl implements Box {
         if (eIsProxy())
             return super.toString();
 
-        StringBuffer result = new StringBuffer(super.toString());
+        StringBuilder result = new StringBuilder(super.toString());
         result.append(" (boxPrinter: ");
         result.append(boxPrinter);
         result.append(", iD: ");

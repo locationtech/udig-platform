@@ -16,35 +16,32 @@ import org.eclipse.emf.ecore.EFactory;
 import org.locationtech.udig.project.IProject;
 
 /**
- * <!-- begin-user-doc -->
- * The <b>Factory</b> for the model.
- * It provides a create method for each non-abstract class of the model.
- * <!-- end-user-doc -->
+ * <!-- begin-user-doc --> The <b>Factory</b> for the model. It provides a create method for each
+ * non-abstract class of the model. <!-- end-user-doc -->
+ *
  * @see org.locationtech.udig.project.element.ElementPackage
  * @generated
  */
 public interface ElementFactory extends EFactory {
     /**
-     * The singleton instance of the factory.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * The singleton instance of the factory. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     ElementFactory eINSTANCE = org.locationtech.udig.project.element.impl.ElementFactoryImpl.init();
 
     /**
-     * Returns a new object of class '<em>Project Element Adapter</em>'.
-     * <!-- begin-user-doc -->
+     * Returns a new object of class '<em>Project Element Adapter</em>'. <!-- begin-user-doc -->
      * <!-- end-user-doc -->
+     *
      * @return a new object of class '<em>Project Element Adapter</em>'.
      * @generated
      */
     ProjectElementAdapter createProjectElementAdapter();
 
     /**
-     * Returns the package supported by this factory.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * Returns the package supported by this factory. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @return the package supported by this factory.
      * @generated
      */
@@ -55,7 +52,8 @@ public interface ElementFactory extends EFactory {
      * ProjectElement framework.
      *
      * @param project the project to add the new ProjectElementAdapter ot
-     * @param typeToCreate the type of {@link IGenericProjectElement} that is created by the extension
+     * @param typeToCreate the type of {@link IGenericProjectElement} that is created by the
+     *        extension
      * @param extensionId The id of the extension to use to create the IGenericProjectElement
      *
      * @return the new {@link ProjectElementAdapter} (it has been added to the project already)
@@ -68,8 +66,10 @@ public interface ElementFactory extends EFactory {
      * ProjectElement framework.
      *
      * @param project the project to add the new ProjectElementAdapter to
-     * @param elemName the name of the ProjectElementAdapter.  It will also be the name of the eResource created.
-     * @param typeToCreate the type of {@link IGenericProjectElement} that is created by the extension
+     * @param elemName the name of the ProjectElementAdapter. It will also be the name of the
+     *        eResource created.
+     * @param typeToCreate the type of {@link IGenericProjectElement} that is created by the
+     *        extension
      * @param extensionId The id of the extension to use to create the IGenericProjectElement
      *
      * @return the new {@link ProjectElementAdapter} (it has been added to the project already)
