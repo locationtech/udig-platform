@@ -36,8 +36,10 @@ public interface EditManager extends EObject, IEditManager {
     public Map getMapInternal();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.EditManager#getMapInternal <em>Map Internal</em>}' container reference.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Sets the value of the
+     * '{@link org.locationtech.udig.project.internal.EditManager#getMapInternal <em>Map
+     * Internal</em>}' container reference. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>Map Internal</em>' container reference.
      * @see #getMapInternal()
      * @generated
@@ -54,10 +56,11 @@ public interface EditManager extends EObject, IEditManager {
     public SimpleFeature getEditFeature();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.EditManager#getEditFeature <em>Edit SimpleFeature</em>}'
-     * attribute. The Layer indicates which Layer the feature is part of. If the layer is
-     * isEditLayerLocked() returns true then an exception will be thrown if the value of layer is
-     * not null or equal to the current editlayer.
+     * Sets the value of the
+     * '{@link org.locationtech.udig.project.internal.EditManager#getEditFeature <em>Edit
+     * SimpleFeature</em>}' attribute. The Layer indicates which Layer the feature is part of. If
+     * the layer is isEditLayerLocked() returns true then an exception will be thrown if the value
+     * of layer is not null or equal to the current editlayer.
      *
      * @param value the new value of the '<em>Edit SimpleFeature</em>' attribute.
      * @param layer A layer that the feature is part of.
@@ -68,6 +71,7 @@ public interface EditManager extends EObject, IEditManager {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @model
      * @generated
      */
@@ -98,11 +102,11 @@ public interface EditManager extends EObject, IEditManager {
     public Layer getEditLayerInternal();
 
     /**
-     * Returns the value of the '<em><b>Transaction Type</b></em>' attribute. <!--
-     * begin-user-doc -->
+     * Returns the value of the '<em><b>Transaction Type</b></em>' attribute. <!-- begin-user-doc
+     * -->
      * <p>
-     * If the meaning of the '<em>Transaction Type</em>' attribute isn't clear, there really
-     * should be more of a description here...
+     * If the meaning of the '<em>Transaction Type</em>' attribute isn't clear, there really should
+     * be more of a description here...
      * </p>
      * <!-- end-user-doc -->
      *
@@ -140,9 +144,10 @@ public interface EditManager extends EObject, IEditManager {
     public Layer getSelectedLayer();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.EditManager#getSelectedLayer <em>Selected Layer</em>}' reference.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * Sets the value of the
+     * '{@link org.locationtech.udig.project.internal.EditManager#getSelectedLayer <em>Selected
+     * Layer</em>}' reference. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>Selected Layer</em>' reference.
      * @see #getSelectedLayer()
      * @generated
@@ -159,8 +164,10 @@ public interface EditManager extends EObject, IEditManager {
     public boolean isEditLayerLocked();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.EditManager#isEditLayerLocked <em>Edit Layer Locked</em>}' attribute.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Sets the value of the
+     * '{@link org.locationtech.udig.project.internal.EditManager#isEditLayerLocked <em>Edit Layer
+     * Locked</em>}' attribute. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>Edit Layer Locked</em>' attribute.
      * @see #isEditLayerLocked()
      * @generated

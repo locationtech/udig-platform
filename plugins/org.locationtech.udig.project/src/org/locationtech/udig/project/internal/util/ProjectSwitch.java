@@ -46,21 +46,22 @@ import org.locationtech.udig.project.render.IViewportModel;
  * each class of the model, starting with the actual class of the object and proceeding up the
  * inheritance hierarchy until a non-null result is returned, which is the result of the switch.
  * <!-- end-user-doc -->
+ *
  * @see org.locationtech.udig.project.internal.ProjectPackage
  * @generated
  */
 public class ProjectSwitch<T> extends Switch<T> {
 
     /**
-     * The cached model package
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * The cached model package <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated NOT
      */
     static ProjectPackage modelPackage;
 
     /**
-     * Creates an instance of the switch.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Creates an instance of the switch. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public ProjectSwitch() {
@@ -70,9 +71,9 @@ public class ProjectSwitch<T> extends Switch<T> {
     }
 
     /**
-     * Checks whether this is a switch for the given package.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * Checks whether this is a switch for the given package. <!-- begin-user-doc --> <!--
+     * end-user-doc -->
+     *
      * @param ePackage the package in question.
      * @return whether this is a switch for the given package.
      * @generated
@@ -83,8 +84,9 @@ public class ProjectSwitch<T> extends Switch<T> {
     }
 
     /**
-     * Calls <code>caseXXX</code> for each class of the model until one returns a non null result; it yields that result.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Calls <code>caseXXX</code> for each class of the model until one returns a non null result;
+     * it yields that result. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @return the first non-null result returned by a <code>caseXXX</code> call.
      * @generated
      */
@@ -383,6 +385,7 @@ public class ProjectSwitch<T> extends Switch<T> {
      * Returns the result of interpreting the object as an instance of '<em>Context Model</em>'.
      * <!-- begin-user-doc --> This implementation returns null; returning a non-null result will
      * terminate the switch. <!-- end-user-doc -->
+     *
      * @param object the target of the switch.
      * @return the result of interpreting the object as an instance of '<em>Context Model</em>'.
      * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
@@ -449,9 +452,10 @@ public class ProjectSwitch<T> extends Switch<T> {
     }
 
     /**
-     * Returns the result of interpreting the object as an instance of '<em>Registry</em>'.
-     * <!-- begin-user-doc --> This implementation returns null; returning a non-null result will
+     * Returns the result of interpreting the object as an instance of '<em>Registry</em>'. <!--
+     * begin-user-doc --> This implementation returns null; returning a non-null result will
      * terminate the switch. <!-- end-user-doc -->
+     *
      * @param object the target of the switch.
      * @return the result of interpreting the object as an instance of '<em>Registry</em>'.
      * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
@@ -462,9 +466,10 @@ public class ProjectSwitch<T> extends Switch<T> {
     }
 
     /**
-     * Returns the result of interpreting the object as an instance of '<em>Cloneable</em>'.
-     * <!-- begin-user-doc --> This implementation returns null; returning a non-null result will
+     * Returns the result of interpreting the object as an instance of '<em>Cloneable</em>'. <!--
+     * begin-user-doc --> This implementation returns null; returning a non-null result will
      * terminate the switch. <!-- end-user-doc -->
+     *
      * @param object the target of the switch.
      * @return the result of interpreting the object as an instance of '<em>Cloneable</em>'.
      * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
@@ -478,6 +483,7 @@ public class ProjectSwitch<T> extends Switch<T> {
      * Returns the result of interpreting the object as an instance of '<em>Layer Factory</em>'.
      * <!-- begin-user-doc --> This implementation returns null; returning a non-null result will
      * terminate the switch. <!-- end-user-doc -->
+     *
      * @param object the target of the switch.
      * @return the result of interpreting the object as an instance of '<em>Layer Factory</em>'.
      * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
@@ -488,9 +494,10 @@ public class ProjectSwitch<T> extends Switch<T> {
     }
 
     /**
-     * Returns the result of interpreting the object as an instance of '<em>IAdaptable</em>'.
-     * <!-- begin-user-doc --> This implementation returns null; returning a non-null result will
+     * Returns the result of interpreting the object as an instance of '<em>IAdaptable</em>'. <!--
+     * begin-user-doc --> This implementation returns null; returning a non-null result will
      * terminate the switch. <!-- end-user-doc -->
+     *
      * @param object the target of the switch.
      * @return the result of interpreting the object as an instance of '<em>IAdaptable</em>'.
      * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
@@ -501,11 +508,13 @@ public class ProjectSwitch<T> extends Switch<T> {
     }
 
     /**
-     * Returns the result of interpreting the object as an instance of '<em>IBlocking Adaptable</em>'.
-     * <!-- begin-user-doc --> This implementation returns null; returning a non-null result will
-     * terminate the switch. <!-- end-user-doc -->
+     * Returns the result of interpreting the object as an instance of '<em>IBlocking
+     * Adaptable</em>'. <!-- begin-user-doc --> This implementation returns null; returning a
+     * non-null result will terminate the switch. <!-- end-user-doc -->
+     *
      * @param object the target of the switch.
-     * @return the result of interpreting the object as an instance of '<em>IBlocking Adaptable</em>'.
+     * @return the result of interpreting the object as an instance of '<em>IBlocking
+     *         Adaptable</em>'.
      * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
      * @generated
      */
@@ -514,9 +523,10 @@ public class ProjectSwitch<T> extends Switch<T> {
     }
 
     /**
-     * Returns the result of interpreting the object as an instance of '<em>Blackboard</em>'.
-     * <!-- begin-user-doc --> This implementation returns null; returning a non-null result will
+     * Returns the result of interpreting the object as an instance of '<em>Blackboard</em>'. <!--
+     * begin-user-doc --> This implementation returns null; returning a non-null result will
      * terminate the switch. <!-- end-user-doc -->
+     *
      * @param object the target of the switch.
      * @return the result of interpreting the object as an instance of '<em>Blackboard</em>'.
      * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
@@ -530,6 +540,7 @@ public class ProjectSwitch<T> extends Switch<T> {
      * Returns the result of interpreting the object as an instance of '<em>Blackboard Entry</em>'.
      * <!-- begin-user-doc --> This implementation returns null; returning a non-null result will
      * terminate the switch. <!-- end-user-doc -->
+     *
      * @param object the target of the switch.
      * @return the result of interpreting the object as an instance of '<em>Blackboard Entry</em>'.
      * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
@@ -540,11 +551,13 @@ public class ProjectSwitch<T> extends Switch<T> {
     }
 
     /**
-     * Returns the result of interpreting the object as an instance of '<em>IResolve Change Listener</em>'.
-     * <!-- begin-user-doc --> This implementation returns null; returning a non-null result will
-     * terminate the switch. <!-- end-user-doc -->
+     * Returns the result of interpreting the object as an instance of '<em>IResolve Change
+     * Listener</em>'. <!-- begin-user-doc --> This implementation returns null; returning a
+     * non-null result will terminate the switch. <!-- end-user-doc -->
+     *
      * @param object the target of the switch.
-     * @return the result of interpreting the object as an instance of '<em>IResolve Change Listener</em>'.
+     * @return the result of interpreting the object as an instance of '<em>IResolve Change
+     *         Listener</em>'.
      * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
      * @generated
      */
@@ -554,10 +567,9 @@ public class ProjectSwitch<T> extends Switch<T> {
 
     /**
      * Returns the result of interpreting the object as an instance of '<em>IStyle Blackboard</em>'.
-     * <!-- begin-user-doc -->
-     * This implementation returns null;
-     * returning a non-null result will terminate the switch.
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> This implementation returns null; returning a non-null result will
+     * terminate the switch. <!-- end-user-doc -->
+     *
      * @param object the target of the switch.
      * @return the result of interpreting the object as an instance of '<em>IStyle Blackboard</em>'.
      * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
@@ -568,13 +580,13 @@ public class ProjectSwitch<T> extends Switch<T> {
     }
 
     /**
-     * Returns the result of interpreting the object as an instance of '<em>Interaction To EBoolean Object Map Entry</em>'.
-     * <!-- begin-user-doc -->
-     * This implementation returns null;
-     * returning a non-null result will terminate the switch.
-     * <!-- end-user-doc -->
+     * Returns the result of interpreting the object as an instance of '<em>Interaction To EBoolean
+     * Object Map Entry</em>'. <!-- begin-user-doc --> This implementation returns null; returning a
+     * non-null result will terminate the switch. <!-- end-user-doc -->
+     *
      * @param object the target of the switch.
-     * @return the result of interpreting the object as an instance of '<em>Interaction To EBoolean Object Map Entry</em>'.
+     * @return the result of interpreting the object as an instance of '<em>Interaction To EBoolean
+     *         Object Map Entry</em>'.
      * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
      * @generated
      */
@@ -584,11 +596,10 @@ public class ProjectSwitch<T> extends Switch<T> {
     }
 
     /**
-     * Returns the result of interpreting the object as an instance of '<em>IFolder</em>'.
-     * <!-- begin-user-doc -->
-     * This implementation returns null;
-     * returning a non-null result will terminate the switch.
-     * <!-- end-user-doc -->
+     * Returns the result of interpreting the object as an instance of '<em>IFolder</em>'. <!--
+     * begin-user-doc --> This implementation returns null; returning a non-null result will
+     * terminate the switch. <!-- end-user-doc -->
+     *
      * @param object the target of the switch.
      * @return the result of interpreting the object as an instance of '<em>IFolder</em>'.
      * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
@@ -599,11 +610,10 @@ public class ProjectSwitch<T> extends Switch<T> {
     }
 
     /**
-     * Returns the result of interpreting the object as an instance of '<em>Folder</em>'.
-     * <!-- begin-user-doc -->
-     * This implementation returns null;
-     * returning a non-null result will terminate the switch.
-     * <!-- end-user-doc -->
+     * Returns the result of interpreting the object as an instance of '<em>Folder</em>'. <!--
+     * begin-user-doc --> This implementation returns null; returning a non-null result will
+     * terminate the switch. <!-- end-user-doc -->
+     *
      * @param object the target of the switch.
      * @return the result of interpreting the object as an instance of '<em>Folder</em>'.
      * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
@@ -614,13 +624,13 @@ public class ProjectSwitch<T> extends Switch<T> {
     }
 
     /**
-     * Returns the result of interpreting the object as an instance of '<em>ILayer Legend Item</em>'.
-     * <!-- begin-user-doc -->
-     * This implementation returns null;
-     * returning a non-null result will terminate the switch.
-     * <!-- end-user-doc -->
+     * Returns the result of interpreting the object as an instance of '<em>ILayer Legend
+     * Item</em>'. <!-- begin-user-doc --> This implementation returns null; returning a non-null
+     * result will terminate the switch. <!-- end-user-doc -->
+     *
      * @param object the target of the switch.
-     * @return the result of interpreting the object as an instance of '<em>ILayer Legend Item</em>'.
+     * @return the result of interpreting the object as an instance of '<em>ILayer Legend
+     *         Item</em>'.
      * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
      * @generated
      */
@@ -629,11 +639,10 @@ public class ProjectSwitch<T> extends Switch<T> {
     }
 
     /**
-     * Returns the result of interpreting the object as an instance of '<em>Legend Item</em>'.
-     * <!-- begin-user-doc -->
-     * This implementation returns null;
-     * returning a non-null result will terminate the switch.
-     * <!-- end-user-doc -->
+     * Returns the result of interpreting the object as an instance of '<em>Legend Item</em>'. <!--
+     * begin-user-doc --> This implementation returns null; returning a non-null result will
+     * terminate the switch. <!-- end-user-doc -->
+     *
      * @param object the target of the switch.
      * @return the result of interpreting the object as an instance of '<em>Legend Item</em>'.
      * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
@@ -644,11 +653,10 @@ public class ProjectSwitch<T> extends Switch<T> {
     }
 
     /**
-     * Returns the result of interpreting the object as an instance of '<em>ILegend Item</em>'.
-     * <!-- begin-user-doc -->
-     * This implementation returns null;
-     * returning a non-null result will terminate the switch.
-     * <!-- end-user-doc -->
+     * Returns the result of interpreting the object as an instance of '<em>ILegend Item</em>'. <!--
+     * begin-user-doc --> This implementation returns null; returning a non-null result will
+     * terminate the switch. <!-- end-user-doc -->
+     *
      * @param object the target of the switch.
      * @return the result of interpreting the object as an instance of '<em>ILegend Item</em>'.
      * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
@@ -660,10 +668,9 @@ public class ProjectSwitch<T> extends Switch<T> {
 
     /**
      * Returns the result of interpreting the object as an instance of '<em>Layer Legend Item</em>'.
-     * <!-- begin-user-doc -->
-     * This implementation returns null;
-     * returning a non-null result will terminate the switch.
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> This implementation returns null; returning a non-null result will
+     * terminate the switch. <!-- end-user-doc -->
+     *
      * @param object the target of the switch.
      * @return the result of interpreting the object as an instance of '<em>Layer Legend Item</em>'.
      * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
@@ -677,6 +684,7 @@ public class ProjectSwitch<T> extends Switch<T> {
      * Returns the result of interpreting the object as an instance of '<em>Style Blackboard</em>'.
      * <!-- begin-user-doc --> This implementation returns null; returning a non-null result will
      * terminate the switch. <!-- end-user-doc -->
+     *
      * @param object the target of the switch.
      * @return the result of interpreting the object as an instance of '<em>Style Blackboard</em>'.
      * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
@@ -687,9 +695,10 @@ public class ProjectSwitch<T> extends Switch<T> {
     }
 
     /**
-     * Returns the result of interpreting the object as an instance of '<em>Style Entry</em>'.
-     * <!-- begin-user-doc --> This implementation returns null; returning a non-null result will
+     * Returns the result of interpreting the object as an instance of '<em>Style Entry</em>'. <!--
+     * begin-user-doc --> This implementation returns null; returning a non-null result will
      * terminate the switch. <!-- end-user-doc -->
+     *
      * @param object the target of the switch.
      * @return the result of interpreting the object as an instance of '<em>Style Entry</em>'.
      * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
@@ -700,9 +709,10 @@ public class ProjectSwitch<T> extends Switch<T> {
     }
 
     /**
-     * Returns the result of interpreting the object as an instance of '<em>Comparable</em>'.
-     * <!-- begin-user-doc --> This implementation returns null; returning a non-null result will
+     * Returns the result of interpreting the object as an instance of '<em>Comparable</em>'. <!--
+     * begin-user-doc --> This implementation returns null; returning a non-null result will
      * terminate the switch. <!-- end-user-doc -->
+     *
      * @param object the target of the switch.
      * @return the result of interpreting the object as an instance of '<em>Comparable</em>'.
      * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
@@ -744,6 +754,7 @@ public class ProjectSwitch<T> extends Switch<T> {
      * Returns the result of interpreting the object as an instance of '<em>IEdit Manager</em>'.
      * <!-- begin-user-doc --> This implementation returns null; returning a non-null result will
      * terminate the switch. <!-- end-user-doc -->
+     *
      * @param object the target of the switch.
      * @return the result of interpreting the object as an instance of '<em>IEdit Manager</em>'.
      * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
@@ -754,9 +765,10 @@ public class ProjectSwitch<T> extends Switch<T> {
     }
 
     /**
-     * Returns the result of interpreting the object as an instance of '<em>IProject</em>'.
-     * <!-- begin-user-doc --> This implementation returns null; returning a non-null result will
+     * Returns the result of interpreting the object as an instance of '<em>IProject</em>'. <!--
+     * begin-user-doc --> This implementation returns null; returning a non-null result will
      * terminate the switch. <!-- end-user-doc -->
+     *
      * @param object the target of the switch.
      * @return the result of interpreting the object as an instance of '<em>IProject</em>'.
      * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
@@ -770,6 +782,7 @@ public class ProjectSwitch<T> extends Switch<T> {
      * Returns the result of interpreting the object as an instance of '<em>IAbstract Context</em>'.
      * <!-- begin-user-doc --> This implementation returns null; returning a non-null result will
      * terminate the switch. <!-- end-user-doc -->
+     *
      * @param object the target of the switch.
      * @return the result of interpreting the object as an instance of '<em>IAbstract Context</em>'.
      * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
@@ -780,9 +793,10 @@ public class ProjectSwitch<T> extends Switch<T> {
     }
 
     /**
-     * Returns the result of interpreting the object as an instance of '<em>IBlackboard</em>'.
-     * <!-- begin-user-doc --> This implementation returns null; returning a non-null result will
+     * Returns the result of interpreting the object as an instance of '<em>IBlackboard</em>'. <!--
+     * begin-user-doc --> This implementation returns null; returning a non-null result will
      * terminate the switch. <!-- end-user-doc -->
+     *
      * @param object the target of the switch.
      * @return the result of interpreting the object as an instance of '<em>IBlackboard</em>'.
      * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
@@ -796,6 +810,7 @@ public class ProjectSwitch<T> extends Switch<T> {
      * Returns the result of interpreting the object as an instance of '<em>IProject Element</em>'.
      * <!-- begin-user-doc --> This implementation returns null; returning a non-null result will
      * terminate the switch. <!-- end-user-doc -->
+     *
      * @param object the target of the switch.
      * @return the result of interpreting the object as an instance of '<em>IProject Element</em>'.
      * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
@@ -809,6 +824,7 @@ public class ProjectSwitch<T> extends Switch<T> {
      * Returns the result of interpreting the object as an instance of '<em>IRender Manager</em>'.
      * <!-- begin-user-doc --> This implementation returns null; returning a non-null result will
      * terminate the switch. <!-- end-user-doc -->
+     *
      * @param object the target of the switch.
      * @return the result of interpreting the object as an instance of '<em>IRender Manager</em>'.
      * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
@@ -822,6 +838,7 @@ public class ProjectSwitch<T> extends Switch<T> {
      * Returns the result of interpreting the object as an instance of '<em>IViewport Model</em>'.
      * <!-- begin-user-doc --> This implementation returns null; returning a non-null result will
      * terminate the switch. <!-- end-user-doc -->
+     *
      * @param object the target of the switch.
      * @return the result of interpreting the object as an instance of '<em>IViewport Model</em>'.
      * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
@@ -832,9 +849,10 @@ public class ProjectSwitch<T> extends Switch<T> {
     }
 
     /**
-     * Returns the result of interpreting the object as an instance of '<em>Edit Manager</em>'.
-     * <!-- begin-user-doc --> This implementation returns null; returning a non-null result will
+     * Returns the result of interpreting the object as an instance of '<em>Edit Manager</em>'. <!--
+     * begin-user-doc --> This implementation returns null; returning a non-null result will
      * terminate the switch. <!-- end-user-doc -->
+     *
      * @param object the target of the switch.
      * @return the result of interpreting the object as an instance of '<em>Edit Manager</em>'.
      * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
