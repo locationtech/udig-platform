@@ -17,7 +17,7 @@
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <maven.compiler.release>11</maven.compiler.release>
+    <maven.compiler.release>17</maven.compiler.release>
     <!-- EMF of the target platform (Eclipse 2022-03) -->
     <emf.codegen.version>2.29.0</emf.codegen.version>
     <!-- same JDT as the formatter-maven-plugin 2.23.0, so the formatting is the same -->

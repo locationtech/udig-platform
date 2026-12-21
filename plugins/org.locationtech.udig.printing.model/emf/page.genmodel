@@ -6,7 +6,7 @@
     editorDirectory="" modelPluginID="org.locationtech.udig.printing.model" runtimeJar="true"
     modelName="page" editPluginClass="org.locationtech.udig.printing.model.provider.PageEditPlugin"
     editorPluginClass="" rootImplementsInterface="" suppressEMFTypes="true" importerID="org.eclipse.emf.importer.java"
-    complianceLevel="11.0" copyrightFields="false" usedGenPackages="../../org.locationtech.udig.project/emf/Project.genmodel#//internal ../../org.locationtech.udig.project/emf/Project.genmodel#//render platform:/plugin/org.eclipse.emf.ecore/model/Ecore.genmodel#//ecore">
+    complianceLevel="17.0" copyrightFields="false" usedGenPackages="../../org.locationtech.udig.project/emf/Project.genmodel#//internal ../../org.locationtech.udig.project/emf/Project.genmodel#//render platform:/plugin/org.eclipse.emf.ecore/model/Ecore.genmodel#//ecore">
   <foreignModel>@model</foreignModel>
   <genPackages prefix="Model" basePackage="org.locationtech.udig.printing" disposableProviderFactory="true"
       ecorePackage="model.ecore#/">
