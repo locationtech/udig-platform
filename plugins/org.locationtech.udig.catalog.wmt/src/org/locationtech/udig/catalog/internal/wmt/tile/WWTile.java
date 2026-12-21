@@ -11,6 +11,7 @@ package org.locationtech.udig.catalog.internal.wmt.tile;
 
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.Objects;
 
 import org.locationtech.udig.catalog.internal.wmt.Trace;
 import org.locationtech.udig.catalog.internal.wmt.WMTPlugin;
@@ -216,6 +217,11 @@ public class WWTile extends WMTTile {
             WWTileName other = (WWTileName) obj;
             
             return (getX() == other.getX()) && (getY() == other.getY()) && zoomLevel.equals(other.zoomLevel);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(getX(), getY(), zoomLevel);
         }
 
         /**

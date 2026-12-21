@@ -16,6 +16,7 @@ import java.io.File;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLConnection;
+import java.util.Objects;
 import java.util.Random;
 
 import javax.imageio.ImageIO;
@@ -260,18 +261,21 @@ public abstract class WMTTile implements Tile{
     }
 
     @Override
-    public boolean equals(Object arg0) {
-        if (arg0 instanceof Tile) {
-            Tile tile = (Tile) arg0;
-            // id contains scale and bounds so compare with that
-            if (getId().equals(tile.getId())) {
-                return true;
-            }
-            else {
-                return false;
-            }
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return super.equals(arg0);
+        if (!(obj instanceof Tile)) {
+            return false;
+        }
+        // id contains source, zoom-level and tile position so compare with that
+        return Objects.equals(getId(), ((Tile) obj).getId());
+    }
+
+    @Override
+    public int hashCode() {
+        // must be consistent with equals: based on the id only
+        return Objects.hashCode(getId());
     }
 
     /**
@@ -389,6 +393,11 @@ public abstract class WMTTile implements Tile{
             WMTZoomLevel other = (WMTZoomLevel) obj;
 
             return zoomLevel == other.zoomLevel;
+        }
+
+        @Override
+        public int hashCode() {
+            return Integer.hashCode(zoomLevel);
         }
     }
 }

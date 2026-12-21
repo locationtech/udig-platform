@@ -19,6 +19,7 @@ import java.io.InputStream;
 import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URL;
+import java.util.Objects;
 import java.util.Random;
 
 import javax.imageio.ImageIO;
@@ -167,17 +168,22 @@ public class WMSTile implements Tile {
         return getId().compareTo(other.getId());
     }
 
-    public boolean equals( Object arg0 ) {
-        if (arg0 instanceof Tile) {
-            Tile tile = (Tile) arg0;
-            // id contains scale and bounds so compare with that
-            if (getId().equals(tile.getId())) {
-                return true;
-            } else {
-                return false;
-            }
+    @Override
+    public boolean equals( Object obj ) {
+        if (this == obj) {
+            return true;
         }
-        return super.equals(arg0);
+        if (!(obj instanceof Tile)) {
+            return false;
+        }
+        // id contains scale and bounds so compare with that
+        return Objects.equals(getId(), ((Tile) obj).getId());
+    }
+
+    @Override
+    public int hashCode() {
+        // must be consistent with equals: based on the id only
+        return Objects.hashCode(getId());
     }
 
     /*

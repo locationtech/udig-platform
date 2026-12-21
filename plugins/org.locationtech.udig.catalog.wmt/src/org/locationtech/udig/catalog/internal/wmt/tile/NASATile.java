@@ -12,6 +12,7 @@ package org.locationtech.udig.catalog.internal.wmt.tile;
 import java.awt.Dimension;
 import java.net.URL;
 import java.text.DecimalFormat;
+import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -204,6 +205,11 @@ public class NASATile extends WMTTile {
             NASATileName other = (NASATileName) obj;
             
             return (getX() == other.getX()) && (getY() == other.getY()) && zoomLevel.equals(other.zoomLevel);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(getX(), getY(), zoomLevel);
         }
 
         /**

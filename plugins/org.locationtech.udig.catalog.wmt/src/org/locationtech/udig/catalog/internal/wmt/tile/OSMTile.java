@@ -11,6 +11,7 @@ package org.locationtech.udig.catalog.internal.wmt.tile;
 
 import java.net.MalformedURLException;
 import java.net.URL;
+import java.util.Objects;
 
 import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.geotools.referencing.crs.DefaultGeographicCRS;
@@ -55,15 +56,6 @@ public class OSMTile extends WMTTile {
                 );
     }
     
-    
-    @Override
-    public boolean equals( Object obj ) {
-        if (!(obj instanceof OSMTile)) return false;
-        
-        OSMTile other = (OSMTile) obj;
-        
-        return tileName.equals(other.tileName);
-    }
     
     //region Get extent from tile-name        
     /**
@@ -215,6 +207,11 @@ public class OSMTile extends WMTTile {
             OSMTileName other = (OSMTileName) obj;
             
             return (getX() == other.getX()) && (getY() == other.getY()) && zoomLevel.equals(other.zoomLevel);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(getX(), getY(), zoomLevel);
         }
 
         /**
