@@ -28,7 +28,7 @@ import org.geotools.data.ResourceInfo;
 import org.geotools.data.ServiceInfo;
 import org.geotools.data.ows.AbstractGetCapabilitiesRequest;
 import org.geotools.data.ows.AbstractOpenWebService;
-import org.geotools.data.ows.HTTPResponse;
+import org.geotools.http.HTTPResponse;
 import org.geotools.data.ows.Response;
 import org.geotools.data.ows.Specification;
 import org.geotools.ows.wms.WMS1_1_1;
@@ -36,10 +36,11 @@ import org.geotools.ows.wms.WebMapServer;
 import org.geotools.ows.ServiceException;
 
 /**
- * TiledWebMapServer is a class representing a WMSC. It is used to access the Capabilities document
- * and perform requests. See http://wiki.osgeo.org/wiki/WMS_Tiling_Client_Recommendation
- * 
+ * TiledWebMapServer is a class representing a WMSC. It is used to access the Capabilities document and perform
+ * requests. See http://wiki.osgeo.org/wiki/WMS_Tiling_Client_Recommendation
+ *
  * @author Emily Gouge, Graham Davis (Refractions Research, Inc)
+ *
  * @since 1.1.0
  */
 public class TiledWebMapServer extends AbstractOpenWebService<WMSCCapabilities, TileSet> {
@@ -57,27 +58,29 @@ public class TiledWebMapServer extends AbstractOpenWebService<WMSCCapabilities, 
 
     /**
      * Creates a new service with the given url
-     * 
+     *
      * @param serverURL
+     *
      * @throws IOException
      * @throws ServiceException
      */
-    public TiledWebMapServer( URL serverURL ) throws ServiceException, IOException {
+    public TiledWebMapServer(URL serverURL) throws ServiceException, IOException {
         super(serverURL);
     }
 
     /**
-     * Creates a new service with the given capabilities xml. If checkForUpdate is true, then it
-     * also tries to request a new capabilities document to see if there is any update it needs (if
-     * it can't connect it just continues with the given caps).
-     * 
+     * Creates a new service with the given capabilities xml. If checkForUpdate is true, then it also tries to request a
+     * new capabilities document to see if there is any update it needs (if it can't connect it just continues with the
+     * given caps).
+     *
      * @param serverURL
      * @param caps_xml
      * @param checkForUpdate
+     *
      * @throws IOException
      * @throws ServiceException
      */
-    public TiledWebMapServer( URL serverURL, String caps_xml, boolean checkForUpdate )
+    public TiledWebMapServer(URL serverURL, String caps_xml, boolean checkForUpdate)
             throws ServiceException, IOException {
         this(serverURL);
         this.getCaps_xml = caps_xml;
@@ -88,7 +91,7 @@ public class TiledWebMapServer extends AbstractOpenWebService<WMSCCapabilities, 
             final InputStream is = new ByteArrayInputStream(caps_xml.getBytes());
             WMSCCapabilitiesResponse response;
 
-            HTTPResponse mock = new HTTPResponse(){
+            HTTPResponse mock = new HTTPResponse() {
 
                 @Override
                 public InputStream getResponseStream() throws IOException {
@@ -96,7 +99,7 @@ public class TiledWebMapServer extends AbstractOpenWebService<WMSCCapabilities, 
                 }
 
                 @Override
-                public String getResponseHeader( String header ) {
+                public String getResponseHeader(String header) {
                     return null;
                 }
 
@@ -116,7 +119,7 @@ public class TiledWebMapServer extends AbstractOpenWebService<WMSCCapabilities, 
 
                 @Override
                 public String getResponseCharset() {
-                    
+
                     return "UTF-8";
                 }
             };
@@ -139,10 +142,10 @@ public class TiledWebMapServer extends AbstractOpenWebService<WMSCCapabilities, 
                     this.getCaps_xml = caps_xml;
                 } else {
                     // compare update sequence values
-                    Double newUpdateSeq = newCaps.getUpdateSequence() == null ? null : Double
-                            .parseDouble(newCaps.getUpdateSequence());
-                    Double capUpdateSeq = capabilities.getUpdateSequence() == null ? null : Double
-                            .parseDouble(capabilities.getUpdateSequence());
+                    Double newUpdateSeq = newCaps.getUpdateSequence() == null ? null
+                            : Double.parseDouble(newCaps.getUpdateSequence());
+                    Double capUpdateSeq = capabilities.getUpdateSequence() == null ? null
+                            : Double.parseDouble(capabilities.getUpdateSequence());
                     if (newUpdateSeq != null && capUpdateSeq != null) {
                         if (newUpdateSeq > capUpdateSeq) {
                             capabilities = newCaps;
@@ -166,11 +169,13 @@ public class TiledWebMapServer extends AbstractOpenWebService<WMSCCapabilities, 
     }
 
     /**
-     * Get the getCapabilities document. If there was an error parsing it during creation, it will
-     * return null (and it should have thrown an exception during creation).
-     * 
+     * Get the getCapabilities document. If there was an error parsing it during creation, it will return null (and it
+     * should have thrown an exception during creation).
+     *
      * @return a WMSCCapabilities object, representing the Capabilities of the server
-     * @throws IOException if we could not connect
+     *
+     * @throws IOException
+     *             if we could not connect
      */
     @Override
     public WMSCCapabilities getCapabilities() {
@@ -186,7 +191,8 @@ public class TiledWebMapServer extends AbstractOpenWebService<WMSCCapabilities, 
         }
         return capabilities;
     }
-    private static void log( String msg, Throwable t ) {
+
+    private static void log(String msg, Throwable t) {
         if (WmsPlugin.getDefault() == null) {
             System.out.print(msg);
             if (t != null) {
@@ -200,10 +206,11 @@ public class TiledWebMapServer extends AbstractOpenWebService<WMSCCapabilities, 
     }
 
     /**
-     * Makes a getCapabilities request and parses the response into a WMSCCapabilities object. Also
-     * stores the resulting getcaps xml.
-     * 
+     * Makes a getCapabilities request and parses the response into a WMSCCapabilities object. Also stores the resulting
+     * getcaps xml.
+     *
      * @return a WMSCCapabilities object
+     *
      * @throws ServiceException
      * @throws IOException
      */
@@ -225,9 +232,9 @@ public class TiledWebMapServer extends AbstractOpenWebService<WMSCCapabilities, 
     }
 
     /**
-     * Get the getCapabilities xml string. If there was an error parsing it during creation, it will
-     * return null (and it should have thrown an exception during creation).
-     * 
+     * Get the getCapabilities xml string. If there was an error parsing it during creation, it will return null (and it
+     * should have thrown an exception during creation).
+     *
      * @return a String of xml, representing the Capabilities of the server
      */
     public String getCapabilitiesXml() throws IOException {
@@ -239,20 +246,21 @@ public class TiledWebMapServer extends AbstractOpenWebService<WMSCCapabilities, 
 
     /**
      * A capabilities request for a WMSC getCapabilities Request
-     * 
+     *
      * @author Emily Gouge (Refractions Research, Inc)
+     *
      * @since 1.1.0
      */
     static class CapabilitiesRequest extends AbstractGetCapabilitiesRequest {
 
-        public CapabilitiesRequest( URL serverURL ) {
+        public CapabilitiesRequest(URL serverURL) {
             super(serverURL);
         }
 
         @Override
         protected void initService() {
             setProperty(REQUEST, "GetCapabilities"); //$NON-NLS-1$
-            setProperty(SERVICE, "WMS"); //$NON-NLS-1$;
+            setProperty(SERVICE, "WMS"); //$NON-NLS-1$ ;
             setProperty("TILED", "true"); //$NON-NLS-1$ //$NON-NLS-2$
         }
 
@@ -261,8 +269,7 @@ public class TiledWebMapServer extends AbstractOpenWebService<WMSCCapabilities, 
             // not used?
         }
 
-        public Response createResponse( HTTPResponse response ) throws ServiceException,
-                IOException {
+        public Response createResponse(HTTPResponse response) throws ServiceException, IOException {
             return new WMSCCapabilitiesResponse(response);
         }
     }
@@ -277,7 +284,7 @@ public class TiledWebMapServer extends AbstractOpenWebService<WMSCCapabilities, 
     }
 
     @Override
-    protected ResourceInfo createInfo( TileSet arg0 ) {
+    protected ResourceInfo createInfo(TileSet arg0) {
         return null;
     }
 
@@ -338,8 +345,8 @@ public class TiledWebMapServer extends AbstractOpenWebService<WMSCCapabilities, 
 
         public URI getPublisher() {
             try {
-                return capabilities.getService().getContactInformation().getContactInfo()
-                        .getOnLineResource().getLinkage();
+                return capabilities.getService().getContactInformation().getContactInfo().getOnLineResource()
+                        .getLinkage();
             } catch (NullPointerException publisherNotAvailable) {
             }
             try {
@@ -351,7 +358,7 @@ public class TiledWebMapServer extends AbstractOpenWebService<WMSCCapabilities, 
 
         /**
          * We are a Web Map Service:
-         * 
+         *
          * @return WMSSchema.NAMESPACE;
          */
         public URI getSchema() {
@@ -361,9 +368,9 @@ public class TiledWebMapServer extends AbstractOpenWebService<WMSCCapabilities, 
         /**
          * The source of this WMS is the capabilities document.
          * <p>
-         * We make an effort here to look in the capabilities document provided for the unambiguous
-         * capabilities URI. This covers the case where the capabilities document has been cached on
-         * disk and we are restoring a WebMapServer instance.
+         * We make an effort here to look in the capabilities document provided for the unambiguous capabilities URI.
+         * This covers the case where the capabilities document has been cached on disk and we are restoring a
+         * WebMapServer instance.
          */
         public URI getSource() {
             try {

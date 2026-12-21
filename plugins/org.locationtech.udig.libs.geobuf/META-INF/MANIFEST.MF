@@ -8,5 +8,5 @@ Fragment-Host: org.locationtech.udig.libs
 Automatic-Module-Name: org.locationtech.udig.libs.geobuf
 Bundle-RequiredExecutionEnvironment: JavaSE-11
 Export-Package: org.geotools.data.geobuf
-Bundle-ClassPath: lib/gt-geobuf-22.1.jar,
- lib/protobuf-java-3.4.0.jar
+Bundle-ClassPath: lib/gt-geobuf-29.6.jar,
+ lib/protobuf-java-3.16.3.jar

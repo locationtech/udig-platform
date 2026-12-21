@@ -21,15 +21,15 @@ import org.locationtech.udig.catalog.service.database.DatabaseConnectionRunnable
 
 import org.eclipse.core.runtime.IProgressMonitor;
 
-import com.mysql.jdbc.jdbc2.optional.MysqlDataSource;
+import com.mysql.cj.jdbc.MysqlDataSource;
 
 /**
- * A runnable that attempts to connect to a mysql database. If it does it will get a list of all
- * the databases and store them for later access. If it does not then it will store an error
- * message.
- * 
+ * A runnable that attempts to connect to a mysql database. If it does it will get a list of all the databases and store
+ * them for later access. If it does not then it will store an error message.
+ *
  * @author jesse
  * @author Harry Bullen, Intelligent Automation
+ *
  * @since 1.1.0
  */
 public class MySqlDatabaseConnectionRunnable implements DatabaseConnectionRunnable {
@@ -42,36 +42,34 @@ public class MySqlDatabaseConnectionRunnable implements DatabaseConnectionRunnab
     private final String username;
     private final String password;
 
-    public MySqlDatabaseConnectionRunnable( String host2, int port2, String username2,
-            String password2 ) {
+    public MySqlDatabaseConnectionRunnable(String host2, int port2, String username2, String password2) {
         this.host = host2;
         this.port = port2;
         this.username = username2;
         this.password = password2;
     }
 
-    public void run( IProgressMonitor monitor ) throws InvocationTargetException,
-            InterruptedException {
-    	
+    public void run(IProgressMonitor monitor) throws InvocationTargetException, InterruptedException {
+
         MysqlDataSource ds = new MysqlDataSource();
         ds.setServerName(host);
         ds.setPort(port);
         ds.setDatabaseName("mysql"); //$NON-NLS-1$
         ds.setUser(username);
         ds.setPassword(password);
-        
+
         DriverManager.setLoginTimeout(3);
 
         try {
             Connection connection = ds.getConnection();
             try {
-                
+
                 // TODO check that geometryColumns is accessible
-            	ResultSet rs = connection.getMetaData().getCatalogs();
-            	while(rs.next()){
-            		databaseNames.add(rs.getString(1));              
+                ResultSet rs = connection.getMetaData().getCatalogs();
+                while (rs.next()) {
+                    databaseNames.add(rs.getString(1));
                 }
-               
+
             } finally {
                 connection.close();
             }
@@ -83,27 +81,28 @@ public class MySqlDatabaseConnectionRunnable implements DatabaseConnectionRunnab
     }
 
     /**
-     * Returns null if the run method was able to connect to the database otherwise will return a
-     * message indicating what went wrong.
-     * 
-     * @return null if the run method was able to connect to the database otherwise will return a
-     *         message indicating what went wrong.
-     * @throws IllegalStateException if called before run.
+     * Returns null if the run method was able to connect to the database otherwise will return a message indicating
+     * what went wrong.
+     *
+     * @return null if the run method was able to connect to the database otherwise will return a message indicating
+     *         what went wrong.
+     *
+     * @throws IllegalStateException
+     *             if called before run.
      */
     public String canConnect() throws IllegalStateException {
         if (!ran) {
-            throw new IllegalStateException(
-                    "run must complete running before this method is called."); //$NON-NLS-1$
+            throw new IllegalStateException("run must complete running before this method is called."); //$NON-NLS-1$
         }
         return result;
     }
 
     /**
-     * Returns the names of the databases in the database that this object connected to when the run
-     * method was executed.
-     * 
-     * @return the names of the databases in the database that this object connected to when the run
-     *         method was executed.
+     * Returns the names of the databases in the database that this object connected to when the run method was
+     * executed.
+     *
+     * @return the names of the databases in the database that this object connected to when the run method was
+     *         executed.
      */
     public String[] getDatabaseNames() {
         return databaseNames.toArray(new String[0]);

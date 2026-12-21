@@ -13,23 +13,22 @@ package org.locationtech.udig.catalog.util.http;
 import java.io.IOException;
 import java.io.InputStream;
 
-import org.geotools.data.ows.HTTPResponse;
+import org.geotools.http.HTTPResponse;
 
 /**
- * Used to mock WMS tests by providing a "ready to use" response with both content to return; and
- * mime type information.
+ * Used to mock WMS tests by providing a "ready to use" response with both content to return; and mime type information.
  */
-public class MockHttpResponse implements HTTPResponse{
+public class MockHttpResponse implements HTTPResponse {
 
     private final InputStream in;
     private final String contentType;
     private final String charset;
 
-    public MockHttpResponse(final InputStream in, final String contentType){
-        this(in, contentType, "UTF-8");  //$NON-NLS-1$
+    public MockHttpResponse(final InputStream in, final String contentType) {
+        this(in, contentType, "UTF-8"); //$NON-NLS-1$
     }
-    
-    public MockHttpResponse(final InputStream in, final String contentType, final String charset){
+
+    public MockHttpResponse(final InputStream in, final String contentType, final String charset) {
         this.in = in;
         this.contentType = contentType;
         this.charset = charset;
@@ -37,10 +36,10 @@ public class MockHttpResponse implements HTTPResponse{
 
     @Override
     public void dispose() {
-        try{
+        try {
             in.close();
-        }catch(Exception e){
-            //ignore, dispose() could be called multiple times
+        } catch (Exception e) {
+            // ignore, dispose() could be called multiple times
         }
     }
 
@@ -50,7 +49,7 @@ public class MockHttpResponse implements HTTPResponse{
     }
 
     @Override
-    public String getResponseHeader( String arg0 ) {
+    public String getResponseHeader(String arg0) {
         return null;
     }
 
@@ -59,13 +58,15 @@ public class MockHttpResponse implements HTTPResponse{
         return in;
     }
 
-    /* (non-Javadoc)
-     * @see org.geotools.data.ows.HTTPResponse#getResponseCharset()
+    /*
+     * (non-Javadoc)
+     *
+     * @see org.geotools.http.HTTPResponse#getResponseCharset()
      */
     @Override
     public String getResponseCharset() {
-        
+
         return charset;
     }
-    
+
 }

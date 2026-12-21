@@ -131,6 +131,24 @@
 <location includeSource="true" missingManifest="error" type="Maven">
 <dependencies>
 <dependency>
+<groupId>com.google.guava</groupId>
+<artifactId>guava</artifactId>
+<version>32.0.0-jre</version>
+<type>jar</type>
+</dependency>
+<dependency>
+<groupId>com.google.guava</groupId>
+<artifactId>failureaccess</artifactId>
+<version>1.0.1</version>
+<type>jar</type>
+</dependency>
+<dependency>
+<groupId>commons-io</groupId>
+<artifactId>commons-io</artifactId>
+<version>2.10.0</version>
+<type>jar</type>
+</dependency>
+<dependency>
 <groupId>org.mockito</groupId>
 <artifactId>mockito-core</artifactId>
 <version>5.25.0</version>

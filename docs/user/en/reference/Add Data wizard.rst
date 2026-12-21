@@ -13,7 +13,6 @@ You can choose between the following options:
 .. toctree::
    :maxdepth: 1
 
-   ArcSDE page
    DataStore page
    DB2 page
    Files page

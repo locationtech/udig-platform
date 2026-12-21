@@ -45,8 +45,8 @@
 
   <properties>
     <!-- see geotools root pom for details -->
-    <jaiext.version>1.0.26</jaiext.version>
-    <jt.version>1.4.0</jt.version>
+    <jaiext.version>1.1.24</jaiext.version>
+    <jt.version>1.6.0</jt.version>
     <!--<jts.version>1.14.0</jts.version>-->
     <solrj.version>7.2.1</solrj.version>
     <lib.dir>${basedir}/lib</lib.dir>
@@ -125,11 +125,6 @@
     </dependency>
     <dependency>
       <groupId>org.geotools</groupId>
-      <artifactId>gt-validation</artifactId>
-      <version>${geotools.version}</version>
-    </dependency>
-    <dependency>
-      <groupId>org.geotools</groupId>
       <artifactId>gt-wms</artifactId>
       <version>${geotools.version}</version>
     </dependency>
@@ -143,16 +138,6 @@
     <dependency>
       <groupId>org.geotools</groupId>
       <artifactId>gt-arcgrid</artifactId>
-      <version>${geotools.version}</version>
-    </dependency>
-    <dependency>
-      <groupId>org.geotools</groupId>
-      <artifactId>gt-arcsde-common</artifactId>
-      <version>${geotools.version}</version>
-    </dependency>
-    <dependency>
-      <groupId>org.geotools</groupId>
-      <artifactId>gt-arcsde</artifactId>
       <version>${geotools.version}</version>
     </dependency>
     <dependency>
@@ -194,6 +179,13 @@
       <groupId>org.geotools.jdbc</groupId>
       <artifactId>gt-jdbc-db2</artifactId>
       <version>${geotools.version}</version>
+      <exclusions>
+        <!-- the DB2 JDBC driver is not redistributable, see org.locationtech.udig.libs.db2 -->
+        <exclusion>
+          <artifactId>jcc</artifactId>
+          <groupId>com.ibm.db2</groupId>
+        </exclusion>
+      </exclusions>
     </dependency>
     <dependency>
       <groupId>org.geotools.jdbc</groupId>
@@ -204,6 +196,13 @@
       <groupId>org.geotools.jdbc</groupId>
       <artifactId>gt-jdbc-oracle</artifactId>
       <version>${geotools.version}</version>
+      <exclusions>
+        <!-- the Oracle JDBC driver is not redistributable, see org.locationtech.udig.libs.oracle -->
+        <exclusion>
+          <artifactId>ojdbc8</artifactId>
+          <groupId>com.oracle.database.jdbc</groupId>
+        </exclusion>
+      </exclusions>
     </dependency>
     <dependency>
       <groupId>org.geotools.jdbc</groupId>
@@ -268,12 +267,6 @@
     <dependency>
       <groupId>org.geotools</groupId>
       <artifactId>gt-swing</artifactId>
-      <version>${geotools.version}</version>
-    </dependency>
-
-    <dependency>
-      <groupId>org.geotools</groupId>
-      <artifactId>gt-geometry</artifactId>
       <version>${geotools.version}</version>
     </dependency>
 
@@ -374,18 +367,12 @@
 
     <dependency>
       <groupId>org.geotools</groupId>
-      <artifactId>gt-geojson</artifactId>
+      <artifactId>gt-geojson-core</artifactId>
       <version>${geotools.version}</version>
     </dependency>
     <dependency>
       <groupId>org.geotools</groupId>
-      <artifactId>gt-geojsondatastore</artifactId>
-      <version>${geotools.version}</version>
-    </dependency>
-
-    <dependency>
-      <groupId>org.geotools</groupId>
-      <artifactId>gt-gtopo30</artifactId>
+      <artifactId>gt-geojson-store</artifactId>
       <version>${geotools.version}</version>
     </dependency>
     <dependency>

@@ -347,10 +347,6 @@
 
                 </topic>
 
-        <topic label="Adding features from ArcSDE" href="EN/tasks/Adding features from ArcSDE.html">
-
-                </topic>
-
         <topic label="Adding Features from DB2" href="EN/tasks/Adding Features from DB2.html">
 
                 </topic>
@@ -668,11 +664,6 @@
                 </topic>
 
         <topic label="Using Layer Operations" href="EN/tasks/Using Layer Operations.html">
-
-
-        <topic label="Validation" href="EN/tasks/Validation.html">
-
-                </topic>
         </topic>
 
         <topic label="Using Resource Summary" href="EN/tasks/Using Resource Summary.html">
@@ -1014,11 +1005,6 @@
 
 
         <topic label="Add Data wizard" href="EN/reference/Add Data wizard.html">
-
-
-            <topic label="ArcSDE page" href="EN/reference/ArcSDE page.html">
-
-                    </topic>
 
             <topic label="DataStore page" href="EN/reference/DataStore page.html">
 

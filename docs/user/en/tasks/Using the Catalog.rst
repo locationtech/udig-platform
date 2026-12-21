@@ -25,7 +25,6 @@ Contents:
    :maxdepth: 1
 
    Adding features from a Shapefile
-   Adding features from ArcSDE
    Adding Features from DB2
    Adding features from Oracle
    Adding features from PostGIS
