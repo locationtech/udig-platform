@@ -32,9 +32,10 @@ import org.opengis.filter.Filter;
 /**
  * ContextModel responsible for holding on to layers for an IMap.
  * <p>
- * This class has several deprecated methods for working with the layers list
- * but they have all been moved to Map.
+ * This class has several deprecated methods for working with the layers list but they have all been
+ * moved to Map.
  * </p>
+ *
  * @author Jesse
  * @since 1.0.0
  * @generated
@@ -161,6 +162,7 @@ public class ContextModelImpl extends EObjectImpl implements ContextModel {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -170,6 +172,7 @@ public class ContextModelImpl extends EObjectImpl implements ContextModel {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated not
      */
     @Override
@@ -192,6 +195,7 @@ public class ContextModelImpl extends EObjectImpl implements ContextModel {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -202,8 +206,8 @@ public class ContextModelImpl extends EObjectImpl implements ContextModel {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public NotificationChain basicSetMap(Map newMap, NotificationChain msgs) {
@@ -214,6 +218,7 @@ public class ContextModelImpl extends EObjectImpl implements ContextModel {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -238,8 +243,8 @@ public class ContextModelImpl extends EObjectImpl implements ContextModel {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @SuppressWarnings("unchecked")
@@ -259,8 +264,8 @@ public class ContextModelImpl extends EObjectImpl implements ContextModel {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -276,8 +281,8 @@ public class ContextModelImpl extends EObjectImpl implements ContextModel {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -291,8 +296,8 @@ public class ContextModelImpl extends EObjectImpl implements ContextModel {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -307,8 +312,8 @@ public class ContextModelImpl extends EObjectImpl implements ContextModel {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @SuppressWarnings("unchecked")
@@ -327,8 +332,8 @@ public class ContextModelImpl extends EObjectImpl implements ContextModel {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -345,8 +350,8 @@ public class ContextModelImpl extends EObjectImpl implements ContextModel {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -392,6 +397,7 @@ public class ContextModelImpl extends EObjectImpl implements ContextModel {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated NOT
      */
     @Override

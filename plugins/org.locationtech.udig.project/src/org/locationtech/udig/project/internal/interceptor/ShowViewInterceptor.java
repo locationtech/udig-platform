@@ -20,6 +20,8 @@ import java.net.URL;
 import java.net.URLDecoder;
 import java.net.URLEncoder;
 
+import javax.xml.parsers.SAXParser;
+import javax.xml.parsers.SAXParserFactory;
 import javax.xml.transform.TransformerException;
 
 import org.eclipse.core.runtime.IProgressMonitor;
@@ -47,23 +49,26 @@ import org.opengis.feature.simple.SimpleFeature;
 import org.opengis.feature.simple.SimpleFeatureType;
 import org.opengis.filter.Filter;
 import org.opengis.referencing.crs.CoordinateReferenceSystem;
+import org.xml.sax.Attributes;
 import org.xml.sax.InputSource;
+import org.xml.sax.SAXException;
 import org.xml.sax.XMLReader;
-import org.xml.sax.helpers.XMLReaderFactory;
+import org.xml.sax.helpers.AttributesImpl;
+import org.xml.sax.helpers.XMLFilterImpl;
 
 /**
- * If a filter or a query is in the layer style blackboard under the key: the {@link #KEY} then this
- * interceptor will return the "view" see {@link DataStore#getView(Query)}.
+ * If a filter or a query is in the layer style blackboard under the key: the {@link #KEY} then this interceptor will
+ * return the "view" see {@link DataStore#getView(Query)}.
  *
  * <p>
  * The style content class ensures that the view will be returned each time the map is reloaded.
  * </p>
  *
  * @author Jesse
+ *
  * @since 1.1.0
  */
-public class ShowViewInterceptor
-        implements IResourceInterceptor<FeatureSource<SimpleFeatureType, SimpleFeature>> {
+public class ShowViewInterceptor implements IResourceInterceptor<FeatureSource<SimpleFeatureType, SimpleFeature>> {
 
     /**
      * The key that is checked to see if a filter is on the Map Blackboard or the Layer Properties.
@@ -101,8 +106,7 @@ public class ShowViewInterceptor
             if (query == Query.ALL) {
                 return false;
             }
-            if (query.getFilter() == Filter.INCLUDE
-                    && query.getPropertyNames() == Query.ALL_NAMES) {
+            if (query.getFilter() == Filter.INCLUDE && query.getPropertyNames() == Query.ALL_NAMES) {
                 return false;
             }
             if (Query.ALL.equals(query)) {
@@ -133,8 +137,7 @@ public class ShowViewInterceptor
                 IService service = geoResource.service(ProgressManager.instance().get());
 
                 if (service != null) {
-                    DataStore ds = service.resolve(DataStore.class,
-                            ProgressManager.instance().get());
+                    DataStore ds = service.resolve(DataStore.class, ProgressManager.instance().get());
                     if (ds == null) {
                         return resource; // not a datastore give up!
                     }
@@ -152,13 +155,11 @@ public class ShowViewInterceptor
 
                     if (!typeName.equals(query.getTypeName())) {
                         query = createQuery(query.getFilter(), query.getCoordinateSystem(),
-                                query.getCoordinateSystemReproject(), query.getHandle(),
-                                query.getMaxFeatures(), query.getNamespace(),
-                                query.getPropertyNames(), typeName);
+                                query.getCoordinateSystemReproject(), query.getHandle(), query.getMaxFeatures(),
+                                query.getNamespace(), query.getPropertyNames(), typeName);
                     }
                     // provide our own default view wrapper (will be required in GeoTools 2.7)
-                    SimpleFeatureSource view = new DefaultView((SimpleFeatureSource) resource,
-                            query);
+                    SimpleFeatureSource view = new DefaultView((SimpleFeatureSource) resource, query);
 
                     // check that view is of the requested type
                     if (requestedType.isInstance(view)) {
@@ -178,9 +179,8 @@ public class ShowViewInterceptor
         return resource;
     }
 
-    private static Query createQuery(Filter filter, CoordinateReferenceSystem crs,
-            CoordinateReferenceSystem reproject, String handle, Integer maxFeature, URI namespace,
-            String[] propertyNames, String typeName) {
+    private static Query createQuery(Filter filter, CoordinateReferenceSystem crs, CoordinateReferenceSystem reproject,
+            String handle, Integer maxFeature, URI namespace, String[] propertyNames, String typeName) {
         Query query = new Query();
         if (namespace != null) {
             query = new Query(typeName, namespace, filter, maxFeature, propertyNames, handle);
@@ -230,13 +230,24 @@ public class ShowViewInterceptor
 
         private static final String PROPERTY_NAMES = "PROPERTY_NAMES"; //$NON-NLS-1$
 
+        private static final String OGC_NAMESPACE = "http://www.opengis.net/ogc"; //$NON-NLS-1$
+
+        private static final String FILTER_ELEMENT = "Filter"; //$NON-NLS-1$
+
+        private static final String FILTER_QNAME = "ogc:" + FILTER_ELEMENT; //$NON-NLS-1$
+
+        private static final String FILTER_START = "<" + FILTER_QNAME + " xmlns:ogc=\"" + OGC_NAMESPACE //$NON-NLS-1$ //$NON-NLS-2$
+                + "\" xmlns:gml=\"http://www.opengis.net/gml\">"; //$NON-NLS-1$
+
+        private static final String FILTER_END = "</" + FILTER_QNAME + ">"; //$NON-NLS-1$ //$NON-NLS-2$
+
         public ViewStyleContent() {
             super(KEY);
         }
 
         @Override
-        public Object createDefaultStyle(IGeoResource resource, Color colour,
-                IProgressMonitor monitor) throws IOException {
+        public Object createDefaultStyle(IGeoResource resource, Color colour, IProgressMonitor monitor)
+                throws IOException {
             return null;
         }
 
@@ -278,8 +289,7 @@ public class ShowViewInterceptor
             }
             String typeName = decode(memento.getString(TYPENAME));
 
-            Query query = createQuery(filter, crs, reproject, handle, maxFeature, namespace,
-                    propertyNames, typeName);
+            Query query = createQuery(filter, crs, reproject, handle, maxFeature, namespace, propertyNames, typeName);
             return query;
         }
 
@@ -302,8 +312,12 @@ public class ShowViewInterceptor
             GMLFilterDocument filterDocument = new GMLFilterDocument(filterGeometry);
 
             try {
-                // parse xml
-                XMLReader reader = XMLReaderFactory.createXMLReader();
+                // parse XML
+                SAXParserFactory factory = SAXParserFactory.newInstance();
+                factory.setNamespaceAware(true);
+
+                SAXParser parser = factory.newSAXParser();
+                XMLReader reader = new FilterElementReader(parser.getXMLReader());
                 reader.setContentHandler(filterDocument);
                 reader.parse(input);
             } catch (Exception e) {
@@ -356,16 +370,18 @@ public class ShowViewInterceptor
 
             if (filter != null) {
                 FilterTransformer transformer = new FilterTransformer();
+                transformer.setOmitXMLDeclaration(true);
 
                 try {
                     if (filter == Filter.EXCLUDE) {
                         memento.putTextData("all"); //$NON-NLS-1$
                     } else {
-                        memento.putTextData(encode(transformer.transform(filter)));
+                        // FilterFilter (see readFilter) only reads a filter inside of the element
+                        // ogc:Filter, FilterTransformer does not write it
+                        memento.putTextData(encode(FILTER_START + transformer.transform(filter) + FILTER_END));
                     }
                 } catch (TransformerException e) {
-                    throw new RuntimeException(
-                            "Unable to convert filter to string I couldn't save the view query"); //$NON-NLS-1$
+                    throw new RuntimeException("Unable to convert filter to string I couldn't save the view query"); //$NON-NLS-1$
                 }
             }
             if (crs != null) {
@@ -390,6 +406,42 @@ public class ShowViewInterceptor
                 memento.putString(PROPERTY_NAMES, encode(propertyNamesString.toString()));
             }
 
+        }
+
+        /**
+         * Reads a filter without the element ogc:Filter as if it was inside of it.
+         * <p>
+         * Older versions saved the filter without ogc:Filter, but FilterFilter only reads a filter inside of this
+         * element. Without it, the filter of the query was lost when it was loaded.
+         */
+        private static class FilterElementReader extends XMLFilterImpl {
+
+            private int depth;
+
+            private boolean addedFilterElement;
+
+            FilterElementReader(XMLReader parent) {
+                super(parent);
+            }
+
+            @Override
+            public void startElement(String uri, String localName, String qName, Attributes atts) throws SAXException {
+                if (depth == 0 && !FILTER_ELEMENT.equals(localName)) {
+                    super.startElement(OGC_NAMESPACE, FILTER_ELEMENT, FILTER_QNAME, new AttributesImpl());
+                    addedFilterElement = true;
+                }
+                depth++;
+                super.startElement(uri, localName, qName, atts);
+            }
+
+            @Override
+            public void endElement(String uri, String localName, String qName) throws SAXException {
+                super.endElement(uri, localName, qName);
+                depth--;
+                if (depth == 0 && addedFilterElement) {
+                    super.endElement(OGC_NAMESPACE, FILTER_ELEMENT, FILTER_QNAME);
+                }
+            }
         }
 
         private String encode(String toEncode) {

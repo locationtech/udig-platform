@@ -133,15 +133,19 @@ public class FeatureTableControlTest {
                 .deleteSelection();
         assertEquals("Expected two deleted features", 2, deleteSelection.size());
 
-        UDIGTestUtil.inDisplayThreadWait(1000, new WaitCondition() {
+        // the table is virtual: wait until the remaining rows have been repainted
+        UDIGTestUtil.inDisplayThreadWait(5000, new WaitCondition() {
 
             @Override
             public boolean isTrue() {
-                return table.getViewer().getTable().getItemCount() == 2;
+                Table swtTable = table.getViewer().getTable();
+                return swtTable.getItemCount() == 2 && swtTable.getItem(0).getData() == feature2
+                        && swtTable.getItem(1).getData() == feature4;
             }
 
         }, false);
 
+        assertEquals(2, table.getViewer().getTable().getItemCount());
         assertEquals(0, table.getSelectionCount());
         assertTrue(table.getSelection().isEmpty());
 

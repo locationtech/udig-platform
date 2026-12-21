@@ -28,14 +28,15 @@ import org.opengis.referencing.crs.CoordinateReferenceSystem;
 
 /**
  * Abstract class for Renderers to extend.
+ *
  * @author Jesse
  * @since 1.0.0
  * @generated
  */
 public abstract class RendererImpl extends EObjectImpl implements Renderer {
     /**
-     * The default value of the '{@link #getState() <em>State</em>}' attribute. <!--
-     * begin-user-doc --> <!-- end-user-doc -->
+     * The default value of the '{@link #getState() <em>State</em>}' attribute. <!-- begin-user-doc
+     * --> <!-- end-user-doc -->
      *
      * @see #getState()
      * @generated NOT
@@ -44,9 +45,9 @@ public abstract class RendererImpl extends EObjectImpl implements Renderer {
     protected static final int STATE_EDEFAULT = NEVER;
 
     /**
-     * The cached value of the '{@link #getState() <em>State</em>}' attribute.
-     * <!-- begin-user-doc
+     * The cached value of the '{@link #getState() <em>State</em>}' attribute. <!-- begin-user-doc
      * --> <!-- end-user-doc -->
+     *
      * @see #getState()
      * @generated
      * @ordered
@@ -54,9 +55,9 @@ public abstract class RendererImpl extends EObjectImpl implements Renderer {
     protected int state = STATE_EDEFAULT;
 
     /**
-     * The default value of the '{@link #getName() <em>Name</em>}' attribute.
-     * <!-- begin-user-doc
+     * The default value of the '{@link #getName() <em>Name</em>}' attribute. <!-- begin-user-doc
      * --> <!-- end-user-doc -->
+     *
      * @see #getName()
      * @generated
      * @ordered
@@ -64,9 +65,9 @@ public abstract class RendererImpl extends EObjectImpl implements Renderer {
     protected static final String NAME_EDEFAULT = null;
 
     /**
-     * The cached value of the '{@link #getName() <em>Name</em>}' attribute.
-     * <!-- begin-user-doc
-     * --> <!-- end-user-doc -->
+     * The cached value of the '{@link #getName() <em>Name</em>}' attribute. <!-- begin-user-doc -->
+     * <!-- end-user-doc -->
+     *
      * @see #getName()
      * @generated
      * @ordered
@@ -90,6 +91,7 @@ public abstract class RendererImpl extends EObjectImpl implements Renderer {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     protected RendererImpl() {
@@ -98,6 +100,7 @@ public abstract class RendererImpl extends EObjectImpl implements Renderer {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -126,6 +129,7 @@ public abstract class RendererImpl extends EObjectImpl implements Renderer {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -139,6 +143,7 @@ public abstract class RendererImpl extends EObjectImpl implements Renderer {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -148,6 +153,7 @@ public abstract class RendererImpl extends EObjectImpl implements Renderer {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -173,8 +179,7 @@ public abstract class RendererImpl extends EObjectImpl implements Renderer {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @throws RenderException
      * @generated NOT
@@ -206,8 +211,8 @@ public abstract class RendererImpl extends EObjectImpl implements Renderer {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -224,8 +229,8 @@ public abstract class RendererImpl extends EObjectImpl implements Renderer {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -245,8 +250,8 @@ public abstract class RendererImpl extends EObjectImpl implements Renderer {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -266,8 +271,8 @@ public abstract class RendererImpl extends EObjectImpl implements Renderer {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -285,6 +290,7 @@ public abstract class RendererImpl extends EObjectImpl implements Renderer {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -312,7 +318,8 @@ public abstract class RendererImpl extends EObjectImpl implements Renderer {
     /**
      * Set the bounds you wish to have drawn.
      * <p>
-     * If a ReferencedEnvelope is provided it would be best; if not the context CoordinateReferenceSystem (ie world crs) will be assumed.
+     * If a ReferencedEnvelope is provided it would be best; if not the context
+     * CoordinateReferenceSystem (ie world crs) will be assumed.
      * </p>
      */
     @Override
@@ -340,7 +347,8 @@ public abstract class RendererImpl extends EObjectImpl implements Renderer {
     }
 
     /**
-     * Set the bounds to the indicated screenArea (by using the pixelToWorld method to produced a ReferencedEnvelope.
+     * Set the bounds to the indicated screenArea (by using the pixelToWorld method to produced a
+     * ReferencedEnvelope.
      */
     @Override
     public synchronized void setRenderBounds(Rectangle screenArea) {
@@ -355,8 +363,9 @@ public abstract class RendererImpl extends EObjectImpl implements Renderer {
     /**
      * The area of the world that we wish to draw.
      * <p>
-     * This is a RefernecedEnvelope and may (or may not) exactly match the data CRS you are working with. To be sure you
-     * should always transform this bounds into your data crs.
+     * This is a RefernecedEnvelope and may (or may not) exactly match the data CRS you are working
+     * with. To be sure you should always transform this bounds into your data crs.
+     *
      * @return area of the world to draw
      */
     @Override

@@ -50,204 +50,230 @@ import org.opengis.referencing.crs.CoordinateReferenceSystem;
 
 /**
  * <!-- begin-user-doc --> An implementation of the model <b>Package </b>. <!-- end-user-doc -->
+ *
  * @generated
  */
 public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private EClass iRenderManagerEClass = null;
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private EClass iViewportModelEClass = null;
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private EClass iMultiLayerRendererEClass = null;
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private EClass iRendererEClass = null;
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private EClass iLayerEClass = null;
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private EClass multiLayerRendererEClass = null;
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private EClass renderExecutorEClass = null;
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private EClass renderManagerEClass = null;
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private EClass rendererEClass = null;
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private EClass iMapDisplayListenerEClass = null;
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private EClass iRenderContextEClass = null;
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private EClass viewportModelEClass = null;
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private EClass comparableEClass = null;
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private EDataType coordinateReferenceSystemEDataType = null;
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private EDataType envelopeEDataType = null;
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private EDataType iGeoResourceEDataType = null;
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private EDataType bufferedImageEDataType = null;
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private EDataType rectangleEDataType = null;
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private EDataType queryEDataType = null;
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private EDataType graphics2DEDataType = null;
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private EDataType listEDataType = null;
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private EDataType coordinateEDataType = null;
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private EDataType pointEDataType = null;
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private EDataType affineTransformEDataType = null;
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private EDataType mapDisplayEDataType = null;
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private EDataType iProgressMonitorEDataType = null;
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private EDataType renderExceptionEDataType = null;
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private EDataType sortedSetEDataType = null;
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private EDataType referencedEnvelopeEDataType = null;
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private EDataType illegalArgumentExceptionEDataType = null;
 
     /**
      * Creates an instance of the model <b>Package</b>, registered with
-     * {@link org.eclipse.emf.ecore.EPackage.Registry EPackage.Registry} by the package
-     * package URI value.
-     * <p>Note: the correct way to create the package is via the static
-     * factory method {@link #init init()}, which also performs
-     * initialization of the package, or returns the registered package,
-     * if one already exists.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * {@link org.eclipse.emf.ecore.EPackage.Registry EPackage.Registry} by the package package URI
+     * value.
+     * <p>
+     * Note: the correct way to create the package is via the static factory method {@link #init
+     * init()}, which also performs initialization of the package, or returns the registered
+     * package, if one already exists. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @see org.eclipse.emf.ecore.EPackage.Registry
      * @see org.locationtech.udig.project.internal.render.RenderPackage#eNS_URI
      * @see #init()
@@ -259,16 +285,20 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private static boolean isInited = false;
 
     /**
-     * Creates, registers, and initializes the <b>Package</b> for this model, and for any others upon which it depends.
+     * Creates, registers, and initializes the <b>Package</b> for this model, and for any others
+     * upon which it depends.
      *
-     * <p>This method is used to initialize {@link RenderPackage#eINSTANCE} when that field is accessed.
-     * Clients should not invoke it directly. Instead, they should simply access that field to obtain the package.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * <p>
+     * This method is used to initialize {@link RenderPackage#eINSTANCE} when that field is
+     * accessed. Clients should not invoke it directly. Instead, they should simply access that
+     * field to obtain the package. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @see #eNS_URI
      * @see #createPackageContents()
      * @see #initializePackageContents()
@@ -319,6 +349,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -328,6 +359,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -337,6 +369,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -346,6 +379,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -355,6 +389,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -364,6 +399,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -373,6 +409,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -382,6 +419,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -391,6 +429,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -400,6 +439,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -409,6 +449,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -418,6 +459,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -427,6 +469,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -436,6 +479,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -445,6 +489,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -454,6 +499,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -463,6 +509,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -472,6 +519,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -480,8 +528,8 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -491,6 +539,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -500,6 +549,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -509,6 +559,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -518,6 +569,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -527,6 +579,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -536,6 +589,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -545,6 +599,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -554,6 +609,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -563,6 +619,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -572,6 +629,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -580,8 +638,8 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -591,6 +649,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -600,6 +659,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -609,6 +669,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -618,6 +679,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -627,6 +689,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -636,6 +699,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -645,6 +709,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -654,6 +719,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -663,6 +729,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -672,6 +739,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -681,6 +749,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -690,6 +759,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -699,6 +769,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -708,6 +779,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -716,8 +788,8 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -726,8 +798,8 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -736,8 +808,8 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -746,8 +818,8 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -763,6 +835,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -772,14 +845,15 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private boolean isCreated = false;
 
     /**
-     * Creates the meta-model objects for the package.  This method is
-     * guarded to have no affect on any invocation but its first.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Creates the meta-model objects for the package. This method is guarded to have no affect on
+     * any invocation but its first. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public void createPackageContents() {
@@ -854,14 +928,15 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     private boolean isInitialized = false;
 
     /**
-     * Complete the initialization of the package and its meta-model.  This
-     * method is guarded to have no affect on any invocation but its first.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Complete the initialization of the package and its meta-model. This method is guarded to have
+     * no affect on any invocation but its first. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @SuppressWarnings("unchecked")
@@ -950,7 +1025,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
         initEAttribute(getViewportModel_CRS(), this.getCoordinateReferenceSystem(), "cRS", null, 0, //$NON-NLS-1$
                 1, ViewportModel.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_UNSETTABLE,
                 !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-        initEAttribute(getViewportModel_Bounds(), this.getReferencedEnvelope(), "bounds", "", 0, 1, //$NON-NLS-1$//$NON-NLS-2$
+        initEAttribute(getViewportModel_Bounds(), this.getReferencedEnvelope(), "bounds", "", 0, 1, //$NON-NLS-1$ //$NON-NLS-2$
                 ViewportModel.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE,
                 !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
         initEAttribute(getViewportModel_Center(), this.getCoordinate(), "center", null, 0, 1, //$NON-NLS-1$
@@ -1032,7 +1107,7 @@ public class RenderPackageImpl extends EPackageImpl implements RenderPackage {
 
         initEClass(rendererEClass, Renderer.class, "Renderer", IS_ABSTRACT, !IS_INTERFACE, //$NON-NLS-1$
                 IS_GENERATED_INSTANCE_CLASS);
-        initEAttribute(getRenderer_State(), ecorePackage.getEInt(), "state", "0", 0, 1, //$NON-NLS-1$//$NON-NLS-2$
+        initEAttribute(getRenderer_State(), ecorePackage.getEInt(), "state", "0", 0, 1, //$NON-NLS-1$ //$NON-NLS-2$
                 Renderer.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID,
                 IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
         initEAttribute(getRenderer_Name(), ecorePackage.getEString(), "name", null, 0, 1, //$NON-NLS-1$

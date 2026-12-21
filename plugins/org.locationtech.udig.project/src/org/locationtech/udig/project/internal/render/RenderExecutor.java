@@ -13,9 +13,8 @@ import org.eclipse.core.runtime.IProgressMonitor;
 import org.locationtech.udig.project.render.RenderException;
 
 /**
- * Each renderer has an executor that runs the renderer in a separate thread.
- * There are currently 3 implementations.
- * One for each type of renderer. (Composite/MultiLayer/Renderer).
+ * Each renderer has an executor that runs the renderer in a separate thread. There are currently 3
+ * implementations. One for each type of renderer. (Composite/MultiLayer/Renderer).
  *
  * The CompositeRendererExecutor provides the incremental update functionality.
  *
@@ -35,13 +34,13 @@ public interface RenderExecutor extends Renderer {
     String RENDERER_ATTR = "rendererClass"; //$NON-NLS-1$
 
     /**
-     * Returns the value of the '<em><b>Renderer</b></em>' reference.
-     * <!-- begin-user-doc -->
+     * Returns the value of the '<em><b>Renderer</b></em>' reference. <!-- begin-user-doc -->
      * <p>
-     * If the meaning of the '<em>Renderer</em>' reference isn't clear, there really should be
-     * more of a description here...
+     * If the meaning of the '<em>Renderer</em>' reference isn't clear, there really should be more
+     * of a description here...
      * </p>
      * <!-- end-user-doc -->
+     *
      * @return the value of the '<em>Renderer</em>' reference.
      * @see #setRenderer(Renderer)
      * @see org.locationtech.udig.project.internal.render.RenderPackage#getRenderExecutor_Renderer()
@@ -51,8 +50,10 @@ public interface RenderExecutor extends Renderer {
     Renderer getRenderer();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.render.RenderExecutor#getRenderer <em>Renderer</em>}' reference.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Sets the value of the
+     * '{@link org.locationtech.udig.project.internal.render.RenderExecutor#getRenderer
+     * <em>Renderer</em>}' reference. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>Renderer</em>' reference.
      * @see #getRenderer()
      * @generated

@@ -78,23 +78,34 @@ There are two ways that methods can be customized:
 Regenerating Model
 ^^^^^^^^^^^^^^^^^^
 
-To regenerate a model and code the following steps should be taken:
+uDig has two EMF models. Their ``.ecore`` files are the source, the Java code is generated from them:
 
-#. Right click on the .genmodel file and select Reload or select the .genmodel editor and select
-   Reload from the Generator menu.
-   Reloading a model recreates the model from one of the source mentioned in the
-   `Summary <#GuideToEMF-EMFSummary>`_ . If the code has been generated then regardless of what
-   source was originally used the generated Java interfaces can be used as a source.
-#. Complete the wizard.
-#. Select the generate option desired from the editor's context menu or from the Generate menu.
+* ``plugins/org.locationtech.udig.project/emf/Project.genmodel`` (``internal.ecore``,
+  ``element.ecore``, ``render.ecore``)
+* ``plugins/org.locationtech.udig.printing.model/emf/page.genmodel`` (``model.ecore``)
 
--  "Generate Model Code" generates the model code only.
--  "Generate Edit Code" generates code that provides adapters and editing functionality.
--  "Generate Editor Code" generates the UI code for editing and viewing the model.
--  "Generate All" is equivalent to running all of the previous choices.
+To change a model:
 
-Code generate will delete any customizations made to the code unless one of the steps in `How to
-Modify a Generated Method <#GuideToEMF-customMethods>`_ is used.
+#. Edit the ``.ecore`` file, e.g. with the Ecore editor of the Eclipse Modeling Tools. The
+   ``.aird`` files are Sirius diagrams of the models: remove deleted elements there as well.
+#. Generate the code from the root of ``udig-platform`` (Maven and JDK 11, no Eclipse needed)::
+
+     mvn -f extras/org.locationtech.udig.dev/emf-codegen/pom.xml
+
+   To generate only one model add
+   ``-Dgenmodels=plugins/org.locationtech.udig.project/emf/Project.genmodel``.
+#. Check the changes with ``git diff`` and build uDig with the tests.
+
+The generator (``extras/org.locationtech.udig.dev/emf-codegen``) uses the EMF version of the target
+platform and does more than "Generate Model Code" in Eclipse:
+
+* It formats the changed Java files with the uDig formatter (``codeformatter.xml``), like
+  ``formatter-maven-plugin``. Without a model change the generated code is the same as in git.
+* It uses the diamond operator and removes the unused imports that EMF adds.
+* It keeps ``MANIFEST.MF`` and ``plugin.xml``, they are maintained by hand. It lists them because
+  EMF would change them. Update them by hand if the model gets a new package.
+
+Do not use "Generate Model Code" in Eclipse: it formats with the formatter of the workspace.
 
 Model Creation with Annotated Java
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

@@ -22,15 +22,16 @@ import org.locationtech.udig.project.Interaction;
 import org.locationtech.udig.project.internal.ProjectPackage;
 
 /**
- * <!-- begin-user-doc -->
- * An implementation of the model object '<em><b>Interaction To EBoolean Object Map Entry</b></em>'.
- * <!-- end-user-doc -->
+ * <!-- begin-user-doc --> An implementation of the model object '<em><b>Interaction To EBoolean
+ * Object Map Entry</b></em>'. <!-- end-user-doc -->
  * <p>
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link org.locationtech.udig.project.internal.impl.InteractionToEBooleanObjectMapEntryImpl#getTypedKey <em>Key</em>}</li>
- *   <li>{@link org.locationtech.udig.project.internal.impl.InteractionToEBooleanObjectMapEntryImpl#getTypedValue <em>Value</em>}</li>
+ * <li>{@link org.locationtech.udig.project.internal.impl.InteractionToEBooleanObjectMapEntryImpl#getTypedKey
+ * <em>Key</em>}</li>
+ * <li>{@link org.locationtech.udig.project.internal.impl.InteractionToEBooleanObjectMapEntryImpl#getTypedValue
+ * <em>Value</em>}</li>
  * </ul>
  *
  * @generated
@@ -38,9 +39,9 @@ import org.locationtech.udig.project.internal.ProjectPackage;
 public class InteractionToEBooleanObjectMapEntryImpl extends EObjectImpl
         implements BasicEMap.Entry<Interaction, Boolean> {
     /**
-     * The default value of the '{@link #getTypedKey() <em>Key</em>}' attribute.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * The default value of the '{@link #getTypedKey() <em>Key</em>}' attribute. <!-- begin-user-doc
+     * --> <!-- end-user-doc -->
+     *
      * @see #getTypedKey()
      * @generated
      * @ordered
@@ -48,9 +49,9 @@ public class InteractionToEBooleanObjectMapEntryImpl extends EObjectImpl
     protected static final Interaction KEY_EDEFAULT = null;
 
     /**
-     * The cached value of the '{@link #getTypedKey() <em>Key</em>}' attribute.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * The cached value of the '{@link #getTypedKey() <em>Key</em>}' attribute. <!-- begin-user-doc
+     * --> <!-- end-user-doc -->
+     *
      * @see #getTypedKey()
      * @generated
      * @ordered
@@ -58,9 +59,9 @@ public class InteractionToEBooleanObjectMapEntryImpl extends EObjectImpl
     protected Interaction key = KEY_EDEFAULT;
 
     /**
-     * The default value of the '{@link #getTypedValue() <em>Value</em>}' attribute.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * The default value of the '{@link #getTypedValue() <em>Value</em>}' attribute. <!--
+     * begin-user-doc --> <!-- end-user-doc -->
+     *
      * @see #getTypedValue()
      * @generated
      * @ordered
@@ -68,9 +69,9 @@ public class InteractionToEBooleanObjectMapEntryImpl extends EObjectImpl
     protected static final Boolean VALUE_EDEFAULT = null;
 
     /**
-     * The cached value of the '{@link #getTypedValue() <em>Value</em>}' attribute.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * The cached value of the '{@link #getTypedValue() <em>Value</em>}' attribute. <!--
+     * begin-user-doc --> <!-- end-user-doc -->
+     *
      * @see #getTypedValue()
      * @generated
      * @ordered
@@ -78,8 +79,8 @@ public class InteractionToEBooleanObjectMapEntryImpl extends EObjectImpl
     protected Boolean value = VALUE_EDEFAULT;
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     protected InteractionToEBooleanObjectMapEntryImpl() {
@@ -87,8 +88,8 @@ public class InteractionToEBooleanObjectMapEntryImpl extends EObjectImpl
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -97,8 +98,8 @@ public class InteractionToEBooleanObjectMapEntryImpl extends EObjectImpl
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public Interaction getTypedKey() {
@@ -106,8 +107,8 @@ public class InteractionToEBooleanObjectMapEntryImpl extends EObjectImpl
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public void setTypedKey(Interaction newKey) {
@@ -119,8 +120,8 @@ public class InteractionToEBooleanObjectMapEntryImpl extends EObjectImpl
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public Boolean getTypedValue() {
@@ -128,8 +129,8 @@ public class InteractionToEBooleanObjectMapEntryImpl extends EObjectImpl
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public void setTypedValue(Boolean newValue) {
@@ -142,8 +143,8 @@ public class InteractionToEBooleanObjectMapEntryImpl extends EObjectImpl
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -158,8 +159,8 @@ public class InteractionToEBooleanObjectMapEntryImpl extends EObjectImpl
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -176,8 +177,8 @@ public class InteractionToEBooleanObjectMapEntryImpl extends EObjectImpl
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -194,8 +195,8 @@ public class InteractionToEBooleanObjectMapEntryImpl extends EObjectImpl
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -210,8 +211,8 @@ public class InteractionToEBooleanObjectMapEntryImpl extends EObjectImpl
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -229,15 +230,15 @@ public class InteractionToEBooleanObjectMapEntryImpl extends EObjectImpl
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     protected int hash = -1;
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -250,8 +251,8 @@ public class InteractionToEBooleanObjectMapEntryImpl extends EObjectImpl
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -260,8 +261,8 @@ public class InteractionToEBooleanObjectMapEntryImpl extends EObjectImpl
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -270,8 +271,8 @@ public class InteractionToEBooleanObjectMapEntryImpl extends EObjectImpl
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -280,8 +281,8 @@ public class InteractionToEBooleanObjectMapEntryImpl extends EObjectImpl
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -290,8 +291,8 @@ public class InteractionToEBooleanObjectMapEntryImpl extends EObjectImpl
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -302,8 +303,8 @@ public class InteractionToEBooleanObjectMapEntryImpl extends EObjectImpl
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @SuppressWarnings("unchecked")
@@ -313,4 +314,4 @@ public class InteractionToEBooleanObjectMapEntryImpl extends EObjectImpl
                 : (EMap<Interaction, Boolean>) container.eGet(eContainmentFeature());
     }
 
-} //InteractionToEBooleanObjectMapEntryImpl
+} // InteractionToEBooleanObjectMapEntryImpl

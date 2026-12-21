@@ -19,8 +19,7 @@ import org.opengis.filter.Filter;
 /**
  * Holds onto the list of layers for the IMap.
  * <p>
- * This interface has been deprecated; please may use of the IMap interface
- * directly.
+ * This interface has been deprecated; please may use of the IMap interface directly.
  * </p>
  *
  * @author Jesse
@@ -115,8 +114,9 @@ public interface ContextModel extends EObject {
     public Map getMap();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.internal.ContextModel#getMap <em>Map</em>}' container reference.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Sets the value of the '{@link org.locationtech.udig.project.internal.ContextModel#getMap
+     * <em>Map</em>}' container reference. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>Map</em>' container reference.
      * @see #getMap()
      * @generated
@@ -124,8 +124,8 @@ public interface ContextModel extends EObject {
     void setMap(Map value);
 
     /**
-     * Adds an adapter to the context model and all of the layers in the model.
-     * Each time a layer is added the adapter will be added to the model as well.
+     * Adds an adapter to the context model and all of the layers in the model. Each time a layer is
+     * added the adapter will be added to the model as well.
      *
      * @param adapter adapter to add as a deep adapter
      * @deprecated use {@link Map#addDeepAdapter(Adapter)}
@@ -136,7 +136,7 @@ public interface ContextModel extends EObject {
     /**
      * Removes the adapter from all layers and context model.
      *
-     *@see #addDeepAdapter(Adapter)
+     * @see #addDeepAdapter(Adapter)
      * @param adapter adapter to remove.
      * @deprecated use {@link Map#removeDeepAdapter(Adapter)}
      */

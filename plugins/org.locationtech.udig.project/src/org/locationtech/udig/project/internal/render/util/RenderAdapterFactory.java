@@ -39,8 +39,8 @@ public class RenderAdapterFactory extends AdapterFactoryImpl {
     static RenderPackage modelPackage;
 
     /**
-     * Creates an instance of the adapter factory.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Creates an instance of the adapter factory. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public RenderAdapterFactory() {
@@ -50,10 +50,10 @@ public class RenderAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Returns whether this factory is applicable for the type of the object.
-     * <!-- begin-user-doc
-     * --> This implementation returns <code>true</code> if the object is either the model's
-     * package or is an instance object of the model. <!-- end-user-doc -->
+     * Returns whether this factory is applicable for the type of the object. <!-- begin-user-doc
+     * --> This implementation returns <code>true</code> if the object is either the model's package
+     * or is an instance object of the model. <!-- end-user-doc -->
+     *
      * @return whether this factory is applicable for the type of the object.
      * @generated
      */
@@ -69,9 +69,9 @@ public class RenderAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * The switch that delegates to the <code>createXXX</code> methods.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * The switch that delegates to the <code>createXXX</code> methods. <!-- begin-user-doc --> <!--
+     * end-user-doc -->
+     *
      * @generated
      */
     protected RenderSwitch<Adapter> modelSwitch = new RenderSwitch<Adapter>() {
@@ -147,8 +147,7 @@ public class RenderAdapterFactory extends AdapterFactoryImpl {
     };
 
     /**
-     * Creates an adapter for the <code>target</code>. <!-- begin-user-doc --> <!-- end-user-doc
-     * -->
+     * Creates an adapter for the <code>target</code>. <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @param target the object to adapt.
      * @return the adapter for the <code>target</code>.
@@ -160,10 +159,12 @@ public class RenderAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.render.IRenderManager <em>IRender Manager</em>}'.
-     * <!-- begin-user-doc --> This default implementation returns null so that we can easily ignore
+     * Creates a new adapter for an object of class
+     * '{@link org.locationtech.udig.project.render.IRenderManager <em>IRender Manager</em>}'. <!--
+     * begin-user-doc --> This default implementation returns null so that we can easily ignore
      * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
      * end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.render.IRenderManager
      * @generated
@@ -173,10 +174,12 @@ public class RenderAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.render.IViewportModel <em>IViewport Model</em>}'.
-     * <!-- begin-user-doc --> This default implementation returns null so that we can easily ignore
+     * Creates a new adapter for an object of class
+     * '{@link org.locationtech.udig.project.render.IViewportModel <em>IViewport Model</em>}'. <!--
+     * begin-user-doc --> This default implementation returns null so that we can easily ignore
      * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
      * end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.render.IViewportModel
      * @generated
@@ -186,10 +189,12 @@ public class RenderAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.render.IMultiLayerRenderer <em>IMulti Layer Renderer</em>}'.
-     * <!-- begin-user-doc --> This default implementation returns null so that we can easily ignore
-     * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
-     * end-user-doc -->
+     * Creates a new adapter for an object of class
+     * '{@link org.locationtech.udig.project.render.IMultiLayerRenderer <em>IMulti Layer
+     * Renderer</em>}'. <!-- begin-user-doc --> This default implementation returns null so that we
+     * can easily ignore cases; it's useful to ignore a case when inheritance will catch all the
+     * cases anyway. <!-- end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.render.IMultiLayerRenderer
      * @generated
@@ -199,10 +204,12 @@ public class RenderAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.render.IRenderContext <em>IRender Context</em>}'.
-     * <!-- begin-user-doc --> This default implementation returns null so that we can easily ignore
+     * Creates a new adapter for an object of class
+     * '{@link org.locationtech.udig.project.render.IRenderContext <em>IRender Context</em>}'. <!--
+     * begin-user-doc --> This default implementation returns null so that we can easily ignore
      * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
      * end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.render.IRenderContext
      * @generated
@@ -212,10 +219,12 @@ public class RenderAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.render.IRenderer <em>IRenderer</em>}'.
-     * <!-- begin-user-doc --> This default implementation returns null so that we can easily ignore
+     * Creates a new adapter for an object of class
+     * '{@link org.locationtech.udig.project.render.IRenderer <em>IRenderer</em>}'. <!--
+     * begin-user-doc --> This default implementation returns null so that we can easily ignore
      * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
      * end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.render.IRenderer
      * @generated
@@ -225,10 +234,11 @@ public class RenderAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.ILayer <em>ILayer</em>}'.
-     * <!-- begin-user-doc --> This default implementation returns null so that we can easily ignore
-     * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
-     * end-user-doc -->
+     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.ILayer
+     * <em>ILayer</em>}'. <!-- begin-user-doc --> This default implementation returns null so that
+     * we can easily ignore cases; it's useful to ignore a case when inheritance will catch all the
+     * cases anyway. <!-- end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.ILayer
      * @generated
@@ -253,10 +263,12 @@ public class RenderAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.internal.render.Renderer <em>Renderer</em>}'.
-     * <!-- begin-user-doc --> This default implementation returns null so that we can easily ignore
+     * Creates a new adapter for an object of class
+     * '{@link org.locationtech.udig.project.internal.render.Renderer <em>Renderer</em>}'. <!--
+     * begin-user-doc --> This default implementation returns null so that we can easily ignore
      * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
      * end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.internal.render.Renderer
      * @generated
@@ -310,10 +322,12 @@ public class RenderAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.internal.render.MultiLayerRenderer <em>Multi Layer Renderer</em>}'.
-     * <!-- begin-user-doc --> This default implementation returns null so that we can easily ignore
-     * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
-     * end-user-doc -->
+     * Creates a new adapter for an object of class
+     * '{@link org.locationtech.udig.project.internal.render.MultiLayerRenderer <em>Multi Layer
+     * Renderer</em>}'. <!-- begin-user-doc --> This default implementation returns null so that we
+     * can easily ignore cases; it's useful to ignore a case when inheritance will catch all the
+     * cases anyway. <!-- end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.internal.render.MultiLayerRenderer
      * @generated
@@ -323,10 +337,12 @@ public class RenderAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.render.displayAdapter.IMapDisplayListener <em>IMap Display Listener</em>}'.
-     * <!-- begin-user-doc --> This default implementation returns null so that we can easily ignore
-     * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
-     * end-user-doc -->
+     * Creates a new adapter for an object of class
+     * '{@link org.locationtech.udig.project.render.displayAdapter.IMapDisplayListener <em>IMap
+     * Display Listener</em>}'. <!-- begin-user-doc --> This default implementation returns null so
+     * that we can easily ignore cases; it's useful to ignore a case when inheritance will catch all
+     * the cases anyway. <!-- end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.render.displayAdapter.IMapDisplayListener
      * @generated
@@ -336,9 +352,9 @@ public class RenderAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for the default case.
-     * <!-- begin-user-doc --> This default
+     * Creates a new adapter for the default case. <!-- begin-user-doc --> This default
      * implementation returns null. <!-- end-user-doc -->
+     *
      * @return the new adapter.
      * @generated
      */

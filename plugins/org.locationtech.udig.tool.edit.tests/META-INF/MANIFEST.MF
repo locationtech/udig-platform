@@ -2,6 +2,7 @@ Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: Tests Plug-in
 Bundle-SymbolicName: org.locationtech.udig.tool.edit.tests
+Automatic-Module-Name: org.locationtech.udig.tool.edit.tests
 Bundle-Version: 3.0.0.qualifier
 Bundle-Activator: org.locationtech.udig.tool.edit.tests.TestsPlugin
 Bundle-Vendor: udig.refractions.net
@@ -15,8 +16,7 @@ Require-Bundle: org.eclipse.ui,
  org.locationtech.udig.ui.tests,
  org.junit;bundle-version="[4.0.0,5.0.0)",
  org.locationtech.udig.project.ui.tests,
- org.mockito;bundle-version="2.23.0",
- org.objenesis;bundle-version="2.6.0",
- net.bytebuddy.byte-buddy;bundle-version="1.9.0"
+ org.mockito.mockito-core;bundle-version="5.25.0",
+ net.bytebuddy.byte-buddy;bundle-version="1.18.17"
 Bundle-ActivationPolicy: lazy
 Bundle-RequiredExecutionEnvironment: JavaSE-11

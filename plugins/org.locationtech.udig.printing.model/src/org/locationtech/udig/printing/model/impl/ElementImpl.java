@@ -28,6 +28,7 @@ import org.locationtech.udig.printing.model.internal.Messages;
  * end-user-doc -->
  * <p>
  * The following features are implemented:
+ * </p>
  * <ul>
  * <li>{@link org.locationtech.udig.printing.model.impl.ElementImpl#getLocation
  * <em>Location</em>}</li>
@@ -35,7 +36,6 @@ import org.locationtech.udig.printing.model.internal.Messages;
  * <li>{@link org.locationtech.udig.printing.model.impl.ElementImpl#getPaperSize <em>Paper
  * Size</em>}</li>
  * </ul>
- * </p>
  *
  * @generated
  */
