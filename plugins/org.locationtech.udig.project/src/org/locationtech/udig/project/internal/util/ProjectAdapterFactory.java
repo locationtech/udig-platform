@@ -59,15 +59,15 @@ import org.locationtech.udig.project.render.IViewportModel;
  */
 public class ProjectAdapterFactory extends AdapterFactoryImpl {
     /**
-     * The cached model package.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * The cached model package. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated NOT
      */
     static ProjectPackage modelPackage;
 
     /**
-     * Creates an instance of the adapter factory.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Creates an instance of the adapter factory. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public ProjectAdapterFactory() {
@@ -77,10 +77,10 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Returns whether this factory is applicable for the type of the object.
-     * <!-- begin-user-doc
-     * --> This implementation returns <code>true</code> if the object is either the model's
-     * package or is an instance object of the model. <!-- end-user-doc -->
+     * Returns whether this factory is applicable for the type of the object. <!-- begin-user-doc
+     * --> This implementation returns <code>true</code> if the object is either the model's package
+     * or is an instance object of the model. <!-- end-user-doc -->
+     *
      * @return whether this factory is applicable for the type of the object.
      * @generated
      */
@@ -96,9 +96,9 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * The switch that delegates to the <code>createXXX</code> methods.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * The switch that delegates to the <code>createXXX</code> methods. <!-- begin-user-doc --> <!--
+     * end-user-doc -->
+     *
      * @generated
      */
     protected ProjectSwitch<Adapter> modelSwitch = new ProjectSwitch<Adapter>() {
@@ -280,8 +280,7 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     };
 
     /**
-     * Creates an adapter for the <code>target</code>. <!-- begin-user-doc --> <!-- end-user-doc
-     * -->
+     * Creates an adapter for the <code>target</code>. <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @param target the object to adapt.
      * @return the adapter for the <code>target</code>.
@@ -308,10 +307,11 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.internal.Layer <em>Layer</em>}'.
-     * <!-- begin-user-doc --> This default implementation returns null so that we can easily ignore
-     * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
-     * end-user-doc -->
+     * Creates a new adapter for an object of class
+     * '{@link org.locationtech.udig.project.internal.Layer <em>Layer</em>}'. <!-- begin-user-doc
+     * --> This default implementation returns null so that we can easily ignore cases; it's useful
+     * to ignore a case when inheritance will catch all the cases anyway. <!-- end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.internal.Layer
      * @generated
@@ -321,10 +321,11 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.internal.Map <em>Map</em>}'.
-     * <!-- begin-user-doc --> This default implementation returns null so that we can easily ignore
-     * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
-     * end-user-doc -->
+     * Creates a new adapter for an object of class
+     * '{@link org.locationtech.udig.project.internal.Map <em>Map</em>}'. <!-- begin-user-doc -->
+     * This default implementation returns null so that we can easily ignore cases; it's useful to
+     * ignore a case when inheritance will catch all the cases anyway. <!-- end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.internal.Map
      * @generated
@@ -334,10 +335,12 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.internal.Project <em>Project</em>}'.
-     * <!-- begin-user-doc --> This default implementation returns null so that we can easily ignore
+     * Creates a new adapter for an object of class
+     * '{@link org.locationtech.udig.project.internal.Project <em>Project</em>}'. <!--
+     * begin-user-doc --> This default implementation returns null so that we can easily ignore
      * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
      * end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.internal.Project
      * @generated
@@ -347,10 +350,12 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.internal.ProjectElement <em>Element</em>}'.
-     * <!-- begin-user-doc --> This default implementation returns null so that we can easily ignore
+     * Creates a new adapter for an object of class
+     * '{@link org.locationtech.udig.project.internal.ProjectElement <em>Element</em>}'. <!--
+     * begin-user-doc --> This default implementation returns null so that we can easily ignore
      * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
      * end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.internal.ProjectElement
      * @generated
@@ -360,10 +365,12 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.internal.ProjectRegistry <em>Registry</em>}'.
-     * <!-- begin-user-doc --> This default implementation returns null so that we can easily ignore
+     * Creates a new adapter for an object of class
+     * '{@link org.locationtech.udig.project.internal.ProjectRegistry <em>Registry</em>}'. <!--
+     * begin-user-doc --> This default implementation returns null so that we can easily ignore
      * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
      * end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.internal.ProjectRegistry
      * @generated
@@ -387,10 +394,12 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.internal.LayerFactory <em>Layer Factory</em>}'.
-     * <!-- begin-user-doc --> This default implementation returns null so that we can easily ignore
+     * Creates a new adapter for an object of class
+     * '{@link org.locationtech.udig.project.internal.LayerFactory <em>Layer Factory</em>}'. <!--
+     * begin-user-doc --> This default implementation returns null so that we can easily ignore
      * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
      * end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.internal.LayerFactory
      * @generated
@@ -400,10 +409,11 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.eclipse.core.runtime.IAdaptable <em>IAdaptable</em>}'.
-     * <!-- begin-user-doc --> This default implementation returns null so that we can easily ignore
-     * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
-     * end-user-doc -->
+     * Creates a new adapter for an object of class '{@link org.eclipse.core.runtime.IAdaptable
+     * <em>IAdaptable</em>}'. <!-- begin-user-doc --> This default implementation returns null so
+     * that we can easily ignore cases; it's useful to ignore a case when inheritance will catch all
+     * the cases anyway. <!-- end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.eclipse.core.runtime.IAdaptable
      * @generated
@@ -413,10 +423,12 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.core.IBlockingAdaptable <em>IBlocking Adaptable</em>}'.
-     * <!-- begin-user-doc --> This default implementation returns null so that we can easily ignore
+     * Creates a new adapter for an object of class
+     * '{@link org.locationtech.udig.core.IBlockingAdaptable <em>IBlocking Adaptable</em>}'. <!--
+     * begin-user-doc --> This default implementation returns null so that we can easily ignore
      * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
      * end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.core.IBlockingAdaptable
      * @generated
@@ -426,10 +438,12 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.internal.Blackboard <em>Blackboard</em>}'.
-     * <!-- begin-user-doc --> This default implementation returns null so that we can easily ignore
+     * Creates a new adapter for an object of class
+     * '{@link org.locationtech.udig.project.internal.Blackboard <em>Blackboard</em>}'. <!--
+     * begin-user-doc --> This default implementation returns null so that we can easily ignore
      * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
      * end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.internal.Blackboard
      * @generated
@@ -439,10 +453,12 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.internal.BlackboardEntry <em>Blackboard Entry</em>}'.
+     * Creates a new adapter for an object of class
+     * '{@link org.locationtech.udig.project.internal.BlackboardEntry <em>Blackboard Entry</em>}'.
      * <!-- begin-user-doc --> This default implementation returns null so that we can easily ignore
      * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
      * end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.internal.BlackboardEntry
      * @generated
@@ -452,10 +468,12 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.catalog.IResolveChangeListener <em>IResolve Change Listener</em>}'.
-     * <!-- begin-user-doc --> This default implementation returns null so that we can easily ignore
-     * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
-     * end-user-doc -->
+     * Creates a new adapter for an object of class
+     * '{@link org.locationtech.udig.catalog.IResolveChangeListener <em>IResolve Change
+     * Listener</em>}'. <!-- begin-user-doc --> This default implementation returns null so that we
+     * can easily ignore cases; it's useful to ignore a case when inheritance will catch all the
+     * cases anyway. <!-- end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.catalog.IResolveChangeListener
      * @generated
@@ -465,11 +483,12 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.IStyleBlackboard <em>IStyle Blackboard</em>}'.
-     * <!-- begin-user-doc -->
-     * This default implementation returns null so that we can easily ignore cases;
-     * it's useful to ignore a case when inheritance will catch all the cases anyway.
-     * <!-- end-user-doc -->
+     * Creates a new adapter for an object of class
+     * '{@link org.locationtech.udig.project.IStyleBlackboard <em>IStyle Blackboard</em>}'. <!--
+     * begin-user-doc --> This default implementation returns null so that we can easily ignore
+     * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
+     * end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.IStyleBlackboard
      * @generated
@@ -479,11 +498,11 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link java.util.Map.Entry <em>Interaction To EBoolean Object Map Entry</em>}'.
-     * <!-- begin-user-doc -->
-     * This default implementation returns null so that we can easily ignore cases;
-     * it's useful to ignore a case when inheritance will catch all the cases anyway.
-     * <!-- end-user-doc -->
+     * Creates a new adapter for an object of class '{@link java.util.Map.Entry <em>Interaction To
+     * EBoolean Object Map Entry</em>}'. <!-- begin-user-doc --> This default implementation returns
+     * null so that we can easily ignore cases; it's useful to ignore a case when inheritance will
+     * catch all the cases anyway. <!-- end-user-doc -->
+     *
      * @return the new adapter.
      * @see java.util.Map.Entry
      * @generated
@@ -493,11 +512,11 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.IFolder <em>IFolder</em>}'.
-     * <!-- begin-user-doc -->
-     * This default implementation returns null so that we can easily ignore cases;
-     * it's useful to ignore a case when inheritance will catch all the cases anyway.
-     * <!-- end-user-doc -->
+     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.IFolder
+     * <em>IFolder</em>}'. <!-- begin-user-doc --> This default implementation returns null so that
+     * we can easily ignore cases; it's useful to ignore a case when inheritance will catch all the
+     * cases anyway. <!-- end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.IFolder
      * @generated
@@ -507,11 +526,11 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.internal.Folder <em>Folder</em>}'.
-     * <!-- begin-user-doc -->
-     * This default implementation returns null so that we can easily ignore cases;
-     * it's useful to ignore a case when inheritance will catch all the cases anyway.
-     * <!-- end-user-doc -->
+     * Creates a new adapter for an object of class
+     * '{@link org.locationtech.udig.project.internal.Folder <em>Folder</em>}'. <!-- begin-user-doc
+     * --> This default implementation returns null so that we can easily ignore cases; it's useful
+     * to ignore a case when inheritance will catch all the cases anyway. <!-- end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.internal.Folder
      * @generated
@@ -521,11 +540,12 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.ILayerLegendItem <em>ILayer Legend Item</em>}'.
-     * <!-- begin-user-doc -->
-     * This default implementation returns null so that we can easily ignore cases;
-     * it's useful to ignore a case when inheritance will catch all the cases anyway.
-     * <!-- end-user-doc -->
+     * Creates a new adapter for an object of class
+     * '{@link org.locationtech.udig.project.ILayerLegendItem <em>ILayer Legend Item</em>}'. <!--
+     * begin-user-doc --> This default implementation returns null so that we can easily ignore
+     * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
+     * end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.ILayerLegendItem
      * @generated
@@ -535,11 +555,12 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.internal.LegendItem <em>Legend Item</em>}'.
-     * <!-- begin-user-doc -->
-     * This default implementation returns null so that we can easily ignore cases;
-     * it's useful to ignore a case when inheritance will catch all the cases anyway.
-     * <!-- end-user-doc -->
+     * Creates a new adapter for an object of class
+     * '{@link org.locationtech.udig.project.internal.LegendItem <em>Legend Item</em>}'. <!--
+     * begin-user-doc --> This default implementation returns null so that we can easily ignore
+     * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
+     * end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.internal.LegendItem
      * @generated
@@ -549,11 +570,12 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.ILegendItem <em>ILegend Item</em>}'.
-     * <!-- begin-user-doc -->
-     * This default implementation returns null so that we can easily ignore cases;
-     * it's useful to ignore a case when inheritance will catch all the cases anyway.
-     * <!-- end-user-doc -->
+     * Creates a new adapter for an object of class
+     * '{@link org.locationtech.udig.project.ILegendItem <em>ILegend Item</em>}'. <!--
+     * begin-user-doc --> This default implementation returns null so that we can easily ignore
+     * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
+     * end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.ILegendItem
      * @generated
@@ -563,11 +585,12 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.internal.LayerLegendItem <em>Layer Legend Item</em>}'.
-     * <!-- begin-user-doc -->
-     * This default implementation returns null so that we can easily ignore cases;
-     * it's useful to ignore a case when inheritance will catch all the cases anyway.
-     * <!-- end-user-doc -->
+     * Creates a new adapter for an object of class
+     * '{@link org.locationtech.udig.project.internal.LayerLegendItem <em>Layer Legend Item</em>}'.
+     * <!-- begin-user-doc --> This default implementation returns null so that we can easily ignore
+     * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
+     * end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.internal.LayerLegendItem
      * @generated
@@ -592,10 +615,12 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.render.IRenderManager <em>IRender Manager</em>}'.
-     * <!-- begin-user-doc --> This default implementation returns null so that we can easily ignore
+     * Creates a new adapter for an object of class
+     * '{@link org.locationtech.udig.project.render.IRenderManager <em>IRender Manager</em>}'. <!--
+     * begin-user-doc --> This default implementation returns null so that we can easily ignore
      * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
      * end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.render.IRenderManager
      * @generated
@@ -605,10 +630,12 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.render.IViewportModel <em>IViewport Model</em>}'.
-     * <!-- begin-user-doc --> This default implementation returns null so that we can easily ignore
+     * Creates a new adapter for an object of class
+     * '{@link org.locationtech.udig.project.render.IViewportModel <em>IViewport Model</em>}'. <!--
+     * begin-user-doc --> This default implementation returns null so that we can easily ignore
      * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
      * end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.render.IViewportModel
      * @generated
@@ -633,10 +660,12 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.internal.StyleEntry <em>Style Entry</em>}'.
-     * <!-- begin-user-doc --> This default implementation returns null so that we can easily ignore
+     * Creates a new adapter for an object of class
+     * '{@link org.locationtech.udig.project.internal.StyleEntry <em>Style Entry</em>}'. <!--
+     * begin-user-doc --> This default implementation returns null so that we can easily ignore
      * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
      * end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.internal.StyleEntry
      * @generated
@@ -660,10 +689,11 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.IMap <em>IMap</em>}'.
-     * <!-- begin-user-doc --> This default implementation returns null so that we can easily ignore
-     * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
-     * end-user-doc -->
+     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.IMap
+     * <em>IMap</em>}'. <!-- begin-user-doc --> This default implementation returns null so that we
+     * can easily ignore cases; it's useful to ignore a case when inheritance will catch all the
+     * cases anyway. <!-- end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.IMap
      * @generated
@@ -673,10 +703,12 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.internal.EditManager <em>Edit Manager</em>}'.
-     * <!-- begin-user-doc --> This default implementation returns null so that we can easily ignore
+     * Creates a new adapter for an object of class
+     * '{@link org.locationtech.udig.project.internal.EditManager <em>Edit Manager</em>}'. <!--
+     * begin-user-doc --> This default implementation returns null so that we can easily ignore
      * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
      * end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.internal.EditManager
      * @generated
@@ -686,10 +718,11 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.ILayer <em>ILayer</em>}'.
-     * <!-- begin-user-doc --> This default implementation returns null so that we can easily ignore
-     * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
-     * end-user-doc -->
+     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.ILayer
+     * <em>ILayer</em>}'. <!-- begin-user-doc --> This default implementation returns null so that
+     * we can easily ignore cases; it's useful to ignore a case when inheritance will catch all the
+     * cases anyway. <!-- end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.ILayer
      * @generated
@@ -699,10 +732,12 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.IEditManager <em>IEdit Manager</em>}'.
-     * <!-- begin-user-doc --> This default implementation returns null so that we can easily ignore
+     * Creates a new adapter for an object of class
+     * '{@link org.locationtech.udig.project.IEditManager <em>IEdit Manager</em>}'. <!--
+     * begin-user-doc --> This default implementation returns null so that we can easily ignore
      * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
      * end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.IEditManager
      * @generated
@@ -712,10 +747,11 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.IProject <em>IProject</em>}'.
-     * <!-- begin-user-doc --> This default implementation returns null so that we can easily ignore
-     * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
-     * end-user-doc -->
+     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.IProject
+     * <em>IProject</em>}'. <!-- begin-user-doc --> This default implementation returns null so that
+     * we can easily ignore cases; it's useful to ignore a case when inheritance will catch all the
+     * cases anyway. <!-- end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.IProject
      * @generated
@@ -725,10 +761,12 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.IAbstractContext <em>IAbstract Context</em>}'.
-     * <!-- begin-user-doc --> This default implementation returns null so that we can easily ignore
+     * Creates a new adapter for an object of class
+     * '{@link org.locationtech.udig.project.IAbstractContext <em>IAbstract Context</em>}'. <!--
+     * begin-user-doc --> This default implementation returns null so that we can easily ignore
      * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
      * end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.IAbstractContext
      * @generated
@@ -738,10 +776,11 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for an object of class '{@link org.locationtech.udig.project.IBlackboard <em>IBlackboard</em>}'.
-     * <!-- begin-user-doc --> This default implementation returns null so that we can easily ignore
-     * cases; it's useful to ignore a case when inheritance will catch all the cases anyway. <!--
-     * end-user-doc -->
+     * Creates a new adapter for an object of class
+     * '{@link org.locationtech.udig.project.IBlackboard <em>IBlackboard</em>}'. <!-- begin-user-doc
+     * --> This default implementation returns null so that we can easily ignore cases; it's useful
+     * to ignore a case when inheritance will catch all the cases anyway. <!-- end-user-doc -->
+     *
      * @return the new adapter.
      * @see org.locationtech.udig.project.IBlackboard
      * @generated
@@ -751,9 +790,9 @@ public class ProjectAdapterFactory extends AdapterFactoryImpl {
     }
 
     /**
-     * Creates a new adapter for the default case.
-     * <!-- begin-user-doc --> This default
+     * Creates a new adapter for the default case. <!-- begin-user-doc --> This default
      * implementation returns null. <!-- end-user-doc -->
+     *
      * @return the new adapter.
      * @generated
      */

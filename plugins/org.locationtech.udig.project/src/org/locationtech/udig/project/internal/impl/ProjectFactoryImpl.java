@@ -83,9 +83,8 @@ import org.picocontainer.MutablePicoContainer;
  */
 public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
     /**
-     * Creates the default factory implementation.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * Creates the default factory implementation. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public static ProjectFactory init() {
@@ -110,8 +109,8 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
     private static final String GENERIC_3D = "GENERIC_3D";
 
     /**
-     * Creates an instance of the factory.
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     * Creates an instance of the factory. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public ProjectFactoryImpl() {
@@ -120,6 +119,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -163,6 +163,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -242,6 +243,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -321,6 +323,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -331,6 +334,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -341,6 +345,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -351,6 +356,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -361,6 +367,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -371,6 +378,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -381,6 +389,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -391,6 +400,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -401,6 +411,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -410,8 +421,8 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public Entry<Interaction, Boolean> createInteractionToEBooleanObjectMapEntry() {
@@ -420,8 +431,8 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -431,8 +442,8 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -442,8 +453,8 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -454,6 +465,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -464,6 +476,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public Query createQueryFromString(EDataType eDataType, String initialValue) {
@@ -472,6 +485,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertQueryToString(EDataType eDataType, Object instanceValue) {
@@ -497,8 +511,8 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public EditManagerControlCommand createEditManagerControlCommandFromString(EDataType eDataType,
@@ -508,6 +522,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public Coordinate createCoordinateFromString(EDataType eDataType, String initialValue) {
@@ -516,6 +531,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertCoordinateToString(EDataType eDataType, Object instanceValue) {
@@ -524,6 +540,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public NavCommand createNavCommandFromString(EDataType eDataType, String initialValue) {
@@ -532,6 +549,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertNavCommandToString(EDataType eDataType, Object instanceValue) {
@@ -540,6 +558,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public ImageDescriptor createImageDescriptorFromString(EDataType eDataType,
@@ -549,6 +568,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertImageDescriptorToString(EDataType eDataType, Object instanceValue) {
@@ -557,6 +577,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public AffineTransform createAffineTransformFromString(EDataType eDataType,
@@ -566,6 +587,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertAffineTransformToString(EDataType eDataType, Object instanceValue) {
@@ -574,6 +596,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public NavCommandStack createNavCommandStackFromString(EDataType eDataType,
@@ -583,6 +606,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertNavCommandStackToString(EDataType eDataType, Object instanceValue) {
@@ -639,6 +663,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public CommandStack createCommandStackFromString(EDataType eDataType, String initialValue) {
@@ -647,6 +672,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertCommandStackToString(EDataType eDataType, Object instanceValue) {
@@ -655,6 +681,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public Point createPointFromString(EDataType eDataType, String initialValue) {
@@ -663,6 +690,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertPointToString(EDataType eDataType, Object instanceValue) {
@@ -671,6 +699,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public Adapter createAdapterFromString(EDataType eDataType, String initialValue) {
@@ -679,6 +708,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertAdapterToString(EDataType eDataType, Object instanceValue) {
@@ -687,6 +717,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated NOT
      */
     public URL createURLFromString(EDataType eDataType, String initialValue) {
@@ -699,6 +730,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertURLToString(EDataType eDataType, Object instanceValue) {
@@ -707,6 +739,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public EditCommand createEditCommandFromString(EDataType eDataType, String initialValue) {
@@ -715,6 +748,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertEditCommandToString(EDataType eDataType, Object instanceValue) {
@@ -723,6 +757,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public URI createURIFromString(EDataType eDataType, String initialValue) {
@@ -731,6 +766,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertURIToString(EDataType eDataType, Object instanceValue) {
@@ -739,6 +775,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public MapCommand createCommandFromString(EDataType eDataType, String initialValue) {
@@ -747,6 +784,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertCommandToString(EDataType eDataType, Object instanceValue) {
@@ -755,6 +793,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public IMapDisplay createMapDisplayFromString(EDataType eDataType, String initialValue) {
@@ -763,6 +802,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertMapDisplayToString(EDataType eDataType, Object instanceValue) {
@@ -771,6 +811,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public List createListFromString(EDataType eDataType, String initialValue) {
@@ -779,6 +820,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertListToString(EDataType eDataType, Object instanceValue) {
@@ -787,6 +829,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public IGeoResource createIGeoResourceFromString(EDataType eDataType, String initialValue) {
@@ -795,6 +838,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertIGeoResourceToString(EDataType eDataType, Object instanceValue) {
@@ -832,6 +876,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated NOT
      */
     public BrewerPalette createBrewerPaletteFromString(EDataType eDataType, String initialValue) {
@@ -840,6 +885,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated NOT
      */
     public String convertBrewerPaletteToString(EDataType eDataType, Object instanceValue) {
@@ -847,8 +893,8 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public Interaction createInteractionFromString(EDataType eDataType, String initialValue) {
@@ -856,8 +902,8 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertInteractionToString(EDataType eDataType, Object instanceValue) {
@@ -866,6 +912,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated NOT
      */
     public BrewerPalette createColourPaletteFromString(EDataType eDataType, String initialValue) {
@@ -874,6 +921,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated NOT
      */
     public String convertColourPaletteToString(EDataType eDataType, Object instanceValue) {
@@ -888,7 +936,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
     public ColourScheme createColourSchemeFromString(EDataType eDataType, String initialValue) {
         String[] parts = initialValue.split(";"); //$NON-NLS-1$
         if (parts.length != 4) {
-            //something is wrong...
+            // something is wrong...
             BrewerPalette palette = PlatformGIS.getColorBrewer().getPalette("Dark2"); //$NON-NLS-1$
             return new ColourScheme(palette, 0);
         }
@@ -915,7 +963,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
      */
     public String convertColourSchemeToString(EDataType eDataType, Object instanceValue) {
         ColourScheme instance = (ColourScheme) instanceValue;
-        String value = instance.getColourPalette().getName() + ";"; //$NON-NLS-1$;
+        String value = instance.getColourPalette().getName() + ";"; //$NON-NLS-1$ ;
         int numItems = instance.getSizeScheme();
         int numColours = instance.getSizePalette();
         value = value + numColours + ";"; //$NON-NLS-1$
@@ -980,6 +1028,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public MutablePicoContainer createMutablePicoContainerFromString(EDataType eDataType,
@@ -989,6 +1038,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertMutablePicoContainerToString(EDataType eDataType, Object instanceValue) {
@@ -1008,6 +1058,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated NOT
      */
     public ReferencedEnvelope createReferencedEnvelopeFromString(EDataType eDataType,
@@ -1025,6 +1076,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated NOT
      */
     public String convertReferencedEnvelopeToString(EDataType eDataType, Object instanceValue) {
@@ -1048,6 +1100,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public FeatureEvent createFeatureEventFromString(EDataType eDataType, String initialValue) {
@@ -1056,6 +1109,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertFeatureEventToString(EDataType eDataType, Object instanceValue) {
@@ -1063,8 +1117,8 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public SimpleFeature createSimpleFeatureFromString(EDataType eDataType, String initialValue) {
@@ -1072,8 +1126,8 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertSimpleFeatureToString(EDataType eDataType, Object instanceValue) {
@@ -1081,8 +1135,8 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public IllegalArgumentException createIllegalArgumentExceptionFromString(EDataType eDataType,
@@ -1091,8 +1145,8 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertIllegalArgumentExceptionToString(EDataType eDataType,
@@ -1101,8 +1155,8 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public IOException createIOExceptionFromString(EDataType eDataType, String initialValue) {
@@ -1110,8 +1164,8 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertIOExceptionToString(EDataType eDataType, Object instanceValue) {
@@ -1120,6 +1174,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public Filter createFilterFromString(EDataType eDataType, String initialValue) {
@@ -1128,6 +1183,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertFilterToString(EDataType eDataType, Object instanceValue) {
@@ -1136,6 +1192,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public IProgressMonitor createIProgressMonitorFromString(EDataType eDataType,
@@ -1145,6 +1202,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertIProgressMonitorToString(EDataType eDataType, Object instanceValue) {
@@ -1153,6 +1211,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public String convertEditManagerControlCommandToString(EDataType eDataType,
@@ -1162,6 +1221,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -1171,6 +1231,7 @@ public class ProjectFactoryImpl extends EFactoryImpl implements ProjectFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @deprecated
      * @generated
      */
