@@ -282,8 +282,8 @@ public abstract class AbstractRenderMetrics {
     }
 
     /**
-     * Returns a number that represents the expected latency of connecting to the Measured in
-     * milliseconds.
+     * Returns a number that represents the expected latency of connecting to the georesource.
+     * Measured in milliseconds.
      * <p>
      * This will be used by the RenderCreator to determine which renderer to use for a given
      * georesource.
@@ -434,9 +434,15 @@ public abstract class AbstractRenderMetrics {
         this.id = id;
     }
 
+    /**
+     * Uses the metric getters rather than the fields, since subclasses (e.g. wrapping/delegating
+     * metrics) may override them. Note: the metric fields are not final; instances should not be
+     * mutated while stored in hash based collections.
+     */
     @Override
     public int hashCode() {
-        return Objects.hash(context, latencyMetric, resolutionMetric, timeToDrawMetric);
+        return Objects.hash(context, getLatencyMetric(), getResolutionMetric(),
+                getDrawingTimeMetric());
     }
 
     @Override
@@ -451,9 +457,9 @@ public abstract class AbstractRenderMetrics {
             return false;
         }
         AbstractRenderMetrics other = (AbstractRenderMetrics) obj;
-        return Objects.equals(context, other.context) && latencyMetric == other.latencyMetric
-                && Double.doubleToLongBits(resolutionMetric) == Double
-                        .doubleToLongBits(other.resolutionMetric)
-                && timeToDrawMetric == other.timeToDrawMetric;
+        return Objects.equals(context, other.context)
+                && getLatencyMetric() == other.getLatencyMetric()
+                && Double.compare(getResolutionMetric(), other.getResolutionMetric()) == 0
+                && getDrawingTimeMetric() == other.getDrawingTimeMetric();
     }
 }
