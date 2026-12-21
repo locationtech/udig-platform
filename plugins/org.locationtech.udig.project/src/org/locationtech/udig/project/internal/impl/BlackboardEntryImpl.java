@@ -24,9 +24,9 @@ import org.locationtech.udig.project.internal.ProjectPackage;
  */
 public class BlackboardEntryImpl extends EObjectImpl implements BlackboardEntry {
     /**
-     * The default value of the '{@link #getKey() <em>Key</em>}' attribute.
-     * <!-- begin-user-doc
-     * --> <!-- end-user-doc -->
+     * The default value of the '{@link #getKey() <em>Key</em>}' attribute. <!-- begin-user-doc -->
+     * <!-- end-user-doc -->
+     *
      * @see #getKey()
      * @generated
      * @ordered
@@ -34,9 +34,9 @@ public class BlackboardEntryImpl extends EObjectImpl implements BlackboardEntry 
     protected static final String KEY_EDEFAULT = null;
 
     /**
-     * The cached value of the '{@link #getKey() <em>Key</em>}' attribute.
-     * <!-- begin-user-doc -->
+     * The cached value of the '{@link #getKey() <em>Key</em>}' attribute. <!-- begin-user-doc -->
      * <!-- end-user-doc -->
+     *
      * @see #getKey()
      * @generated
      * @ordered
@@ -81,6 +81,7 @@ public class BlackboardEntryImpl extends EObjectImpl implements BlackboardEntry 
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     protected BlackboardEntryImpl() {
@@ -89,6 +90,7 @@ public class BlackboardEntryImpl extends EObjectImpl implements BlackboardEntry 
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -98,6 +100,7 @@ public class BlackboardEntryImpl extends EObjectImpl implements BlackboardEntry 
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -107,6 +110,7 @@ public class BlackboardEntryImpl extends EObjectImpl implements BlackboardEntry 
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -120,6 +124,7 @@ public class BlackboardEntryImpl extends EObjectImpl implements BlackboardEntry 
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -129,6 +134,7 @@ public class BlackboardEntryImpl extends EObjectImpl implements BlackboardEntry 
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -183,8 +189,8 @@ public class BlackboardEntryImpl extends EObjectImpl implements BlackboardEntry 
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -203,8 +209,8 @@ public class BlackboardEntryImpl extends EObjectImpl implements BlackboardEntry 
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -227,8 +233,8 @@ public class BlackboardEntryImpl extends EObjectImpl implements BlackboardEntry 
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -251,8 +257,8 @@ public class BlackboardEntryImpl extends EObjectImpl implements BlackboardEntry 
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -273,6 +279,7 @@ public class BlackboardEntryImpl extends EObjectImpl implements BlackboardEntry 
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override

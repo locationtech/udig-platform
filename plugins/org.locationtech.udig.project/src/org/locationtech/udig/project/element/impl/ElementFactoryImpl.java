@@ -34,18 +34,16 @@ import org.locationtech.udig.project.internal.ProjectPlugin;
 import org.locationtech.udig.project.memento.UdigMemento;
 
 /**
- * <!-- begin-user-doc -->
- * An implementation of the model <b>Factory</b>.
- * <!-- end-user-doc -->
+ * <!-- begin-user-doc --> An implementation of the model <b>Factory</b>. <!-- end-user-doc -->
+ *
  * @generated
  */
 public class ElementFactoryImpl extends EFactoryImpl implements ElementFactory {
     private static final String EXTENSION_POINT_ID_KEY = "@ElementFactoryImpl.ExtensionPointId.key@"; //$NON-NLS-1$
 
     /**
-     * Creates the default factory implementation.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * Creates the default factory implementation. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public static ElementFactory init() {
@@ -62,9 +60,8 @@ public class ElementFactoryImpl extends EFactoryImpl implements ElementFactory {
     }
 
     /**
-     * Creates an instance of the factory.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * Creates an instance of the factory. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public ElementFactoryImpl() {
@@ -72,8 +69,8 @@ public class ElementFactoryImpl extends EFactoryImpl implements ElementFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -88,8 +85,8 @@ public class ElementFactoryImpl extends EFactoryImpl implements ElementFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -104,8 +101,8 @@ public class ElementFactoryImpl extends EFactoryImpl implements ElementFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -120,8 +117,8 @@ public class ElementFactoryImpl extends EFactoryImpl implements ElementFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -131,8 +128,8 @@ public class ElementFactoryImpl extends EFactoryImpl implements ElementFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated NO MORE
      */
     public IGenericProjectElement createIGenericProjectElementFromString(EDataType eDataType,
@@ -151,6 +148,7 @@ public class ElementFactoryImpl extends EFactoryImpl implements ElementFactory {
 
     /**
      * Uses the IMemento pattern to obtain persistence data from the object
+     *
      * @generated NO MORE
      */
     public String convertIGenericProjectElementToString(EDataType eDataType, Object instanceValue) {
@@ -162,8 +160,8 @@ public class ElementFactoryImpl extends EFactoryImpl implements ElementFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -172,8 +170,8 @@ public class ElementFactoryImpl extends EFactoryImpl implements ElementFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @deprecated
      * @generated
      */
@@ -235,4 +233,4 @@ public class ElementFactoryImpl extends EFactoryImpl implements ElementFactory {
         throw new IllegalArgumentException(extensionId + " was not a valid extension id"); //$NON-NLS-1$
     }
 
-} //ElementFactoryImpl
+} // ElementFactoryImpl

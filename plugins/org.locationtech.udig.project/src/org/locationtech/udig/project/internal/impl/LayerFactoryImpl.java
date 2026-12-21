@@ -50,7 +50,7 @@ import org.locationtech.udig.ui.palette.ColourScheme;
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link org.locationtech.udig.project.internal.impl.LayerFactoryImpl#getMap <em>Map</em>}</li>
+ * <li>{@link org.locationtech.udig.project.internal.impl.LayerFactoryImpl#getMap <em>Map</em>}</li>
  * </ul>
  *
  * @generated
@@ -70,6 +70,7 @@ public class LayerFactoryImpl extends EObjectImpl implements LayerFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     protected LayerFactoryImpl() {
@@ -78,6 +79,7 @@ public class LayerFactoryImpl extends EObjectImpl implements LayerFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -87,6 +89,7 @@ public class LayerFactoryImpl extends EObjectImpl implements LayerFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -97,8 +100,8 @@ public class LayerFactoryImpl extends EObjectImpl implements LayerFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     public NotificationChain basicSetMap(Map newMap, NotificationChain msgs) {
@@ -109,6 +112,7 @@ public class LayerFactoryImpl extends EObjectImpl implements LayerFactory {
 
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -133,8 +137,8 @@ public class LayerFactoryImpl extends EObjectImpl implements LayerFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -150,8 +154,8 @@ public class LayerFactoryImpl extends EObjectImpl implements LayerFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -165,8 +169,8 @@ public class LayerFactoryImpl extends EObjectImpl implements LayerFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -180,8 +184,8 @@ public class LayerFactoryImpl extends EObjectImpl implements LayerFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -194,8 +198,8 @@ public class LayerFactoryImpl extends EObjectImpl implements LayerFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -209,8 +213,8 @@ public class LayerFactoryImpl extends EObjectImpl implements LayerFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -224,8 +228,8 @@ public class LayerFactoryImpl extends EObjectImpl implements LayerFactory {
     }
 
     /**
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @generated
      */
     @Override
@@ -297,12 +301,12 @@ public class LayerFactoryImpl extends EObjectImpl implements LayerFactory {
     // IGeoResourceInfo info = geoResource.resolve(IGeoResourceInfo.class, null);
     // String layerName = info.getName();
     // if (layerName == null || layerName.length() == 0) {
-    //            throw new IllegalArgumentException("Cannot determine name of resource."); //$NON-NLS-1$
+    // throw new IllegalArgumentException("Cannot determine name of resource."); //$NON-NLS-1$
     // }
     //
     // WebMapServer wms = service.resolve(WebMapServer.class, null);
     // if (wms == null) {
-    //            throw new IOException("Cannot communicate with Web Map Server."); //$NON-NLS-1$
+    // throw new IOException("Cannot communicate with Web Map Server."); //$NON-NLS-1$
     // }
     // org.geotools.data.ows.Layer[] layers = WMSUtils.getNamedLayers(wms.getCapabilities());
     // for( org.geotools.data.ows.Layer layer : layers ) {
@@ -315,7 +319,8 @@ public class LayerFactoryImpl extends EObjectImpl implements LayerFactory {
     //
     // if (wmslayer == null) {
     // throw new IOException(
-    //                    "This resource (" + layerName + ") is not a part of the service. This is likely caused by inconsistent data returned by a search."); //$NON-NLS-1$//$NON-NLS-2$
+    // "This resource (" + layerName + ") is not a part of the service. This is likely caused by
+    // inconsistent data returned by a search."); //$NON-NLS-1$//$NON-NLS-2$
     // }
     //
     // Layer layer = ProjectFactory.eINSTANCE.createLayer();

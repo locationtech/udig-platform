@@ -12,8 +12,8 @@ package org.locationtech.udig.project.element;
 import org.locationtech.udig.project.internal.ProjectElement;
 
 /**
- * Adapts a {@link IGenericProjectElement} to the ProjectElement interface.  This is
- * to provide a way to easily add objects to a project.
+ * Adapts a {@link IGenericProjectElement} to the ProjectElement interface. This is to provide a way
+ * to easily add objects to a project.
  *
  * @see IGenericProjectElement
  * @see org.locationtech.udig.project.element extension point
@@ -33,9 +33,10 @@ public interface ProjectElementAdapter extends ProjectElement {
     public IGenericProjectElement getBackingObject();
 
     /**
-     * Sets the value of the '{@link org.locationtech.udig.project.element.ProjectElementAdapter#getBackingObject <em>Backing Object</em>}' attribute.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
+     * Sets the value of the
+     * '{@link org.locationtech.udig.project.element.ProjectElementAdapter#getBackingObject
+     * <em>Backing Object</em>}' attribute. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
      * @param value the new value of the '<em>Backing Object</em>' attribute.
      * @see #getBackingObject()
      * @generated
