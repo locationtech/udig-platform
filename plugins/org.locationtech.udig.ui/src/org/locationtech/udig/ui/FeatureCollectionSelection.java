@@ -10,6 +10,7 @@
 package org.locationtech.udig.ui;
 
 import java.io.Closeable;
+import java.lang.ref.Cleaner;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
@@ -26,42 +27,60 @@ import org.opengis.feature.simple.SimpleFeatureType;
 
 /**
  * Adapt a feature collection as a Selection so it can be used with StructedViewers.
- * 
+ *
  * @author Jesse
+ *
  * @since 1.1.0
  */
 public class FeatureCollectionSelection implements IStructuredSelection, IBlockingSelection {
-    
-    Collection<Iterator<Feature>> openIterators=new ArrayList<Iterator<Feature>>(); 
+
+    private static final Cleaner CLEANER = Cleaner.create();
+
+    Collection<Iterator<Feature>> openIterators = new ArrayList<Iterator<Feature>>();
     FeatureCollection<SimpleFeatureType, SimpleFeature> wrapped;
     private volatile SimpleFeature firstElement;
-    
-    public FeatureCollectionSelection( FeatureCollection<SimpleFeatureType, SimpleFeature> selectedFeatures ) {
-        this.wrapped=selectedFeatures;
-    }
-    @Override
-    protected void finalize() throws Throwable {
-       
 
-        for (Iterator<Feature> iterator : openIterators) {
-            if (iterator instanceof Closeable) {
-                ((Closeable) iterator).close();
+    public FeatureCollectionSelection(FeatureCollection<SimpleFeatureType, SimpleFeature> selectedFeatures) {
+        this.wrapped = selectedFeatures;
+        CLEANER.register(this, new CloseIterators(openIterators));
+    }
+
+    /**
+     * Closes the iterators that are still open once the selection is no longer used. It must not reference the
+     * selection itself, otherwise the selection is never cleaned up.
+     */
+    private static final class CloseIterators implements Runnable {
+        private final Collection<Iterator<Feature>> iterators;
+
+        CloseIterators(Collection<Iterator<Feature>> iterators) {
+            this.iterators = iterators;
+        }
+
+        @Override
+        public void run() {
+            for (Iterator<Feature> iterator : iterators) {
+                if (iterator instanceof Closeable) {
+                    try {
+                        ((Closeable) iterator).close();
+                    } catch (Exception e) {
+                        // nothing left to do for an iterator that cannot be closed
+                    }
+                }
             }
         }
-        super.finalize();
     }
-    
+
     public Object getFirstElement() {
-        if( isEmpty() ){
+        if (isEmpty()) {
             throw new NoSuchElementException("SimpleFeature Collection is empty, there is no first element"); //$NON-NLS-1$
         }
-        if( firstElement==null ){
+        if (firstElement == null) {
             synchronized (this) {
-                if( firstElement==null ){
+                if (firstElement == null) {
                     FeatureIterator<SimpleFeature> iter = wrapped.features();
-                    try{
-                        firstElement=iter.next();
-                    }finally{
+                    try {
+                        firstElement = iter.next();
+                    } finally {
                         iter.close();
                     }
                 }
@@ -69,19 +88,21 @@ public class FeatureCollectionSelection implements IStructuredSelection, IBlocki
         }
         return firstElement;
     }
-    
-    class SelectionIterator implements Iterator<Feature>,Closeable {
+
+    static class SelectionIterator implements Iterator<Feature>, Closeable {
         FeatureIterator<SimpleFeature> delegate = null;
+
         public SelectionIterator(FeatureIterator<SimpleFeature> features) {
             delegate = features;
         }
 
         @Override
         public boolean hasNext() {
-            if( delegate == null ) return false;
+            if (delegate == null)
+                return false;
             boolean hasNext = delegate.hasNext();
-            
-            if(!hasNext){ // autoclose!
+
+            if (!hasNext) { // autoclose!
                 delegate.close();
                 delegate = null;
             }
@@ -90,7 +111,7 @@ public class FeatureCollectionSelection implements IStructuredSelection, IBlocki
 
         @Override
         public Feature next() {
-            if( delegate == null ){
+            if (delegate == null) {
                 throw new NoSuchElementException();
             }
             return delegate.next();
@@ -103,26 +124,26 @@ public class FeatureCollectionSelection implements IStructuredSelection, IBlocki
 
         @Override
         public void close() {
-            if( delegate != null ){
+            if (delegate != null) {
                 delegate.close();
                 delegate = null;
             }
         }
-        
-    }    
+
+    }
 
     @SuppressWarnings("rawtypes")
     public Iterator iterator() {
-        
-        if( wrapped instanceof Collection){
-            return ((Collection)wrapped).iterator();
+
+        if (wrapped instanceof Collection) {
+            return ((Collection) wrapped).iterator();
         } else {
-            Iterator iter=new SelectionIterator( wrapped.features() );
-            openIterators.add(iter);            
+            Iterator iter = new SelectionIterator(wrapped.features());
+            openIterators.add(iter);
             return iter;
         }
     }
-    
+
     public int size() {
         return wrapped.size();
     }
@@ -133,8 +154,8 @@ public class FeatureCollectionSelection implements IStructuredSelection, IBlocki
 
     @SuppressWarnings("unchecked")
     public List toList() {
-        
-        if (wrapped instanceof List){
+
+        if (wrapped instanceof List) {
             return (List) wrapped;
         }
         LinkedList<SimpleFeature> arrayList = new LinkedList<SimpleFeature>();
