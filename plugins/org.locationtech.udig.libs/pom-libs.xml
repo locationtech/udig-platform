@@ -61,12 +61,6 @@
         <artifactId>jsr-275</artifactId>
         <version>1.0-beta-2</version>
       </dependency>
-      <dependency>
-        <!-- make version explicit due to change https://github.com/jodygarnett/hatbox/issues/1 -->
-        <groupId>net.sourceforge.hatbox</groupId>
-        <artifactId>hatbox</artifactId>
-        <version>1.0.b11</version>
-      </dependency>
     </dependencies>
   </dependencyManagement>
 
@@ -300,11 +294,6 @@
       <artifactId>sqlite-jdbc-spatialite</artifactId>
       <version>3.7.2-2.4</version>
     </dependency>
-    <dependency>
-      <groupId>org.geotools.jdbc</groupId>
-      <artifactId>gt-jdbc-h2</artifactId>
-      <version>${geotools.version}</version>
-    </dependency>
 
     <!-- xml formats -->
     <dependency>
@@ -364,6 +353,11 @@
       <artifactId>gt-coverage-api</artifactId>
       <version>${geotools.version}</version>
       <exclusions>
+        <exclusion>
+          <!-- only needed for coverage indexes stored in H2 (NetCDF), uDig does not ship H2 -->
+          <artifactId>gt-jdbc-h2</artifactId>
+          <groupId>org.geotools.jdbc</groupId>
+        </exclusion>
         <exclusion>
           <artifactId>spotbugs-annotations</artifactId>
           <!-- its an unused dependency -->
@@ -491,11 +485,6 @@
 			<artifactId>mysql-connector-java</artifactId>
 			<version>5.1.46</version>
 		</dependency>
-	    <dependency>
-	      <groupId>com.h2database</groupId>
-	      <artifactId>h2</artifactId>
-	      <version>1.1.119</version>
-	    </dependency>
 	    <dependency>
 	      <groupId>org.postgresql</groupId>
 	      <artifactId>postgresql</artifactId>
