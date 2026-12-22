@@ -17,6 +17,7 @@ import java.io.UnsupportedEncodingException;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.net.URLDecoder;
+import java.nio.file.Path;
 
 import org.locationtech.udig.core.internal.CorePlugin;
 
@@ -149,37 +150,21 @@ public class URLUtils {
 
     /**
      * Converts the URL to a URL indicating the relative path from the reference file to the
-     * location indicated by the destination URL. If it is not possible to to make a relative path
-     * then the destination URL will be returned unchanged.
+     * location indicated by the destination URL. The path is relative only if the destination is
+     * located in the directory of the reference or below; otherwise the destination URL will be
+     * returned unchanged.
      * <p>
      * Examples:
      * <ul>
-     * <li>reference = c:\foo\bar
-     * <p>
-     * destination = file:/c:\booger\data
-     * <p>
-     * <p>
-     * return = file:/..\..\booger\data
-     * </p>
-     * </li>
-     * <li>reference = c:\foo\bar
-     * <p>
-     * destination = file:/d:\booger\data
-     * <p>
-     * <p>
-     * return = file:/d:\booger\data
-     * </p>
-     * </li>
-     * <li>reference = c:\foo\bar
-     * <p>
-     * destination = http://booger.com\data
-     * <p>
-     * <p>
-     * return = http://booger.com\data
-     * </p>
-     * </li>
+     * <li>reference = c:\foo\bar (a file), destination = file:/c:/foo/data/roads.shp, return =
+     * file:/./data/roads.shp</li>
+     * <li>reference = c:\foo\bar (a file), destination = file:/c:/booger/data, return =
+     * file:/c:/booger/data</li>
+     * <li>reference = c:\foo\bar (a file), destination = file:/d:/booger/data, return =
+     * file:/d:/booger/data</li>
+     * <li>reference = c:\foo\bar (a file), destination = http://booger.com/data, return =
+     * http://booger.com/data</li>
      * </ul>
-     * </p>
      *
      * @param reference the "from" file/directory. The file/directory that the relative path will
      *        start at. It MUST exist
@@ -215,14 +200,14 @@ public class URLUtils {
                 }
             }
 
-            if (!destinationFile.getPath().startsWith(absReference.getPath())) {
+            // compare the names of the path, not the text: /foobar is not below /foo
+            Path referencePath = absReference.toPath();
+            Path destinationPath = destinationFile.toPath();
+            if (!destinationPath.startsWith(referencePath)) {
                 return destination;
-            } else {
-                int length = absReference.getPath().length();
-                String frag = destinationFile.getPath().substring(length + 1);
-                String dirPath = "file:/./" + frag.replaceAll("\\\\", "/"); //$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$
-                return new URL(dirPath);
             }
+            String frag = referencePath.relativize(destinationPath).toString();
+            return new URL("file:/./" + frag.replace('\\', '/')); //$NON-NLS-1$
         } catch (Exception e) {
             return destination;
         }
@@ -275,6 +260,10 @@ public class URLUtils {
         try {
             // check if it is a relative path
             File tmp = new File(base.getParentFile(), file.getPath());
+            if (substring.matches("/\\.\\.?(/.*)?")) { //$NON-NLS-1$
+                // starts with /. or /.. and is relative, even if the file does not exist
+                return tmp.getCanonicalFile().toURI().toURL();
+            }
             // File tmp = new File(base.getParentFile(), substring);
             if (tmp.exists()) {
                 File absoluteFile = tmp.getCanonicalFile();

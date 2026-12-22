@@ -14,7 +14,6 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
 
 import java.io.File;
 import java.io.IOException;
@@ -23,12 +22,23 @@ import java.net.URL;
 
 import org.apache.commons.lang.SystemUtils;
 import org.junit.Assume;
-import org.junit.Ignore;
+import org.junit.Rule;
 import org.junit.Test;
+import org.junit.rules.TemporaryFolder;
 
 public class URLUtilsTest {
 
     public static String SERVICE_COMPARISON_TEST_URL = "http://www.randomurl.com"; //$NON-NLS-1$
+
+    @Rule
+    public TemporaryFolder temporaryFolder = new TemporaryFolder();
+
+    private File createFile(String path) throws IOException {
+        File file = new File(temporaryFolder.getRoot().getCanonicalFile(), path);
+        file.getParentFile().mkdirs();
+        file.createNewFile();
+        return file;
+    }
 
     @Test
     public void testEquals() throws Exception {
@@ -61,53 +71,52 @@ public class URLUtilsTest {
     }
 
     @Test
-    @Ignore("expected:<file:/[..]/bar> but was:<file:/[C:/foo]/bar>")
-    public void testRelativeSameLevelWin() throws MalformedURLException {
-        Assume.assumeTrue(SystemUtils.IS_OS_WINDOWS);
-        URL url = new File("C:\\foo\\bar").toURI().toURL(); //$NON-NLS-1$
-        File reference = new File("C:/foo/bork/dooda"); //$NON-NLS-1$
-        assertEquals("file:/../bar", URLUtils.toRelativePath(reference, url).toString()); //$NON-NLS-1$
+    public void testRelativePathOfFileNextToReference() throws Exception {
+        File reference = createFile("foo/bork/dooda"); //$NON-NLS-1$
+        URL url = createFile("foo/bork/BLEEP").toURI().toURL(); //$NON-NLS-1$
+        assertEquals("file:/./BLEEP", URLUtils.toRelativePath(reference, url).toString()); //$NON-NLS-1$
     }
 
     @Test
-    @Ignore("expected:<file:/.[./bar]> but was:<file:/.[/]>")
-    public void testRelativeFromHereWin() throws MalformedURLException {
-        Assume.assumeTrue(SystemUtils.IS_OS_WINDOWS);
-        URL url = new File("C:/foo/bork/dooda").toURI().toURL(); //$NON-NLS-1$
-        File reference = new File("C:/foo/bork/dooda"); //$NON-NLS-1$
-        assertEquals("file:/../bar", URLUtils.toRelativePath(reference, url).toString()); //$NON-NLS-1$
+    public void testRelativePathOfFileBelowReference() throws Exception {
+        File reference = createFile("foo/bork/dooda"); //$NON-NLS-1$
+        URL url = createFile("foo/bork/sub/bar").toURI().toURL(); //$NON-NLS-1$
+        assertEquals("file:/./sub/bar", URLUtils.toRelativePath(reference, url).toString()); //$NON-NLS-1$
     }
 
     @Test
-    @Ignore("expected:<file:/BLEEP> but was:<file:/C:/foo/bork/BLEEP>")
-    public void testRelativeFromBeep() throws MalformedURLException {
-        Assume.assumeTrue(SystemUtils.IS_OS_WINDOWS);
-        URL url = new File("C:/foo/bork/BLEEP").toURI().toURL(); //$NON-NLS-1$
-        File reference = new File("C:/foo/bork/dooda"); //$NON-NLS-1$
-        assertEquals("file:/BLEEP", URLUtils.toRelativePath(reference, url)); //$NON-NLS-1$
+    public void testRelativePathOfReference() throws Exception {
+        File reference = createFile("foo/bork/dooda"); //$NON-NLS-1$
+        URL url = reference.toURI().toURL();
+        assertEquals("file:/./dooda", URLUtils.toRelativePath(reference, url).toString()); //$NON-NLS-1$
     }
 
     @Test
-    @Ignore("not supported (yet)")
-    public void testToRelativePath() throws Exception {
-        Assume.assumeTrue(SystemUtils.IS_OS_WINDOWS);
-        try {
-            URL url = new URL("file:/C:/Users/Jody/Desktop/raster/norway/trond50geor.jpg"); //$NON-NLS-1$
-            File reference = new File("C:\\java\\udig\\runtime-udig.product\\.localCatalog"); //$NON-NLS-1$
-            URLUtils.toRelativePath(reference, url);
-            fail("we do not allow this right now"); //$NON-NLS-1$
-        } catch (Exception e) {
-            // expected
-        }
+    public void testRelativePathOfReferenceDirectory() throws Exception {
+        File reference = createFile("foo/bork/dooda"); //$NON-NLS-1$
+        URL url = reference.getParentFile().toURI().toURL();
+        assertEquals("file:/./", URLUtils.toRelativePath(reference, url).toString()); //$NON-NLS-1$
+    }
+
+    @Test
+    public void testNoRelativePathOutsideOfReferenceDirectory() throws Exception {
+        File reference = createFile("foo/bork/dooda"); //$NON-NLS-1$
+        URL url = createFile("foo/bar").toURI().toURL(); //$NON-NLS-1$
+        assertSame(url, URLUtils.toRelativePath(reference, url));
+    }
+
+    @Test
+    public void testNoRelativePathToDirectoryWithSamePrefix() throws Exception {
+        File reference = createFile("foo/dooda"); //$NON-NLS-1$
+        URL url = createFile("foobar/BLEEP").toURI().toURL(); //$NON-NLS-1$
+        assertSame(url, URLUtils.toRelativePath(reference, url));
     }
 
     @Test
     public void testPathWithSharp() throws MalformedURLException {
-        Assume.assumeTrue(SystemUtils.IS_OS_WINDOWS);
         File reference = new File(System.getProperty("user.home")); //$NON-NLS-1$
-        URL url = new URL("file://C:/foo/bar#hi"); //$NON-NLS-1$
-        Object result = URLUtils.toRelativePath(reference, url);
-        assertSame(url, result);
+        URL url = new URL("file:/foo/bar#hi"); //$NON-NLS-1$
+        assertSame(url, URLUtils.toRelativePath(reference, url));
     }
 
     @Test
@@ -119,12 +128,41 @@ public class URLUtilsTest {
     }
 
     @Test
-    @Ignore("expected:<file:/[..]/bar> but was:<file:/[C:/Users/Razer/foo]/bar>")
-    public void testConstructRaleativeBarToBork() throws MalformedURLException {
-        File home = new File(System.getProperty("user.home")); //$NON-NLS-1$
-        // URL expected = new File(new File(home, "foo"), "bar").toURI().toURL();
-        File reference = new File(new File(new File(home, "foo"), "bork"), "dooda"); //$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$
-        assertEquals("file:/../bar", URLUtils.constructURL(reference, "file:/../bar").toString()); //$NON-NLS-1$ //$NON-NLS-2$
+    public void testConstructRelativeURLOfExistingFile() throws Exception {
+        File reference = createFile("foo/bork/dooda"); //$NON-NLS-1$
+        File bar = createFile("foo/bar"); //$NON-NLS-1$
+        File bleep = createFile("foo/bork/BLEEP"); //$NON-NLS-1$
+
+        assertEquals(bar.toURI().toURL().toString(),
+                URLUtils.constructURL(reference, "file:/../bar").toString()); //$NON-NLS-1$
+        assertEquals(bleep.toURI().toURL().toString(),
+                URLUtils.constructURL(reference, "file:/./BLEEP").toString()); //$NON-NLS-1$
+        assertEquals(reference.getParentFile().toURI().toURL().toString(),
+                URLUtils.constructURL(reference, "file:/./").toString()); //$NON-NLS-1$
+    }
+
+    @Test
+    public void testConstructRelativeURLOfMissingFile() throws Exception {
+        File root = temporaryFolder.getRoot().getCanonicalFile();
+        File reference = createFile("foo/bork/dooda"); //$NON-NLS-1$
+
+        assertEquals(new File(root, "foo/bar").toURI().toURL().toString(), //$NON-NLS-1$
+                URLUtils.constructURL(reference, "file:/../bar").toString()); //$NON-NLS-1$
+        assertEquals(new File(root, "foo/bork/BLEEP").toURI().toURL().toString(), //$NON-NLS-1$
+                URLUtils.constructURL(reference, "file:/./BLEEP").toString()); //$NON-NLS-1$
+    }
+
+    @Test
+    public void testRelativePathAndBack() throws Exception {
+        File reference = createFile("foo/dooda"); //$NON-NLS-1$
+        String[] paths = { "foo/BLEEP", "foo/sub/BLEEP", "foo/with space", "bar/BLEEP", //$NON-NLS-1$ //$NON-NLS-2$ //$NON-NLS-3$ //$NON-NLS-4$
+                "foobar/BLEEP" }; //$NON-NLS-1$
+        for (String path : paths) {
+            File file = createFile(path);
+            URL relative = URLUtils.toRelativePath(reference, file.toURI().toURL());
+            URL result = URLUtils.constructURL(reference, relative.toExternalForm());
+            assertEquals(path, file, URLUtils.urlToFile(result));
+        }
     }
 
     @Test
@@ -173,8 +211,7 @@ public class URLUtilsTest {
 
     @Test
     public void testUrl2FileAndBackWithSpacesInPath() {
-        Assume.assumeTrue(SystemUtils.IS_OS_WINDOWS);
-        File file = new File("E:/Rahul/d a t a/uDigSampleData/bc_border.shp"); //$NON-NLS-1$
+        File file = new File("Rahul/d a t a/uDigSampleData/bc_border.shp").getAbsoluteFile(); //$NON-NLS-1$
         URL result = URLUtils.fileToURL(file);
         File file2 = URLUtils.urlToFile(result);
         assertEquals(file, file2);
