@@ -11,7 +11,10 @@
 package org.locationtech.udig.project.internal.commands;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map.Entry;
+import java.util.TreeMap;
 
 import org.locationtech.udig.project.ILayer;
 import org.locationtech.udig.project.command.AbstractCommand;
@@ -25,7 +28,7 @@ import org.eclipse.core.runtime.IProgressMonitor;
 /**
  * Deletes specified layers from the map.
  * <p>
- * 
+ *
  * @author Vitalus
  * @since UDIG 1.1.0
  */
@@ -33,19 +36,23 @@ public class DeleteLayersCommand extends AbstractCommand implements UndoableMapC
 
     private List<ILayer> removedLayers = null;
 
-    private int index;
+    /** removed layers by their position in the map, lowest position first */
+    private final TreeMap<Integer, Layer> positions = new TreeMap<>();
+
+    /** colour index in the colour scheme of the map by layer id */
+    private final java.util.Map<String, Integer> colours = new HashMap<>();
 
     private Map map = null;
 
-    private ILayer selectedLayer;;
+    private ILayer selectedLayer;
 
     /**
      * @param layers
      */
-    public DeleteLayersCommand( ILayer[] layers ) {
+    public DeleteLayersCommand(ILayer[] layers) {
 
         removedLayers = new ArrayList<ILayer>();
-        for( int i = 0; i < layers.length; i++ ) {
+        for (int i = 0; i < layers.length; i++) {
             removedLayers.add(layers[i]);
             if (map == null)
                 map = ((Layer) layers[i]).getMapInternal();
@@ -55,26 +62,45 @@ public class DeleteLayersCommand extends AbstractCommand implements UndoableMapC
     /**
      * @see org.locationtech.udig.project.command.UndoableCommand#rollback()
      */
-    public void rollback( IProgressMonitor monitor ) throws Exception {
-        map.getMapLayers().addAll(index, removedLayers);
-        if( selectedLayer!=null )
+    public void rollback(IProgressMonitor monitor) throws Exception {
+        List<Layer> layers = map.getLayersInternal();
+        for (Entry<Integer, Layer> entry : positions.entrySet()) {
+            Layer layer = entry.getValue();
+            if (!layers.contains(layer)) {
+                layers.add(Math.min(entry.getKey(), layers.size()), layer);
+            }
+        }
+        map.getColourScheme().getIdMap().putAll(colours);
+        if (selectedLayer != null)
             map.getEditManagerInternal().setSelectedLayer((Layer) selectedLayer);
     }
 
     /**
      * @see org.locationtech.udig.project.command.MapCommand#run()
      */
-    public void run( IProgressMonitor monitor ) throws Exception {
+    public void run(IProgressMonitor monitor) throws Exception {
 
-        selectedLayer=map.getEditManager().getSelectedLayer();
-        if( !DeleteLayerCommand.selectNewLayer(map, removedLayers) )
-            selectedLayer=null;
-        
-        List< ? extends ILayer> layers = map.getLayersInternal();
+        selectedLayer = map.getEditManager().getSelectedLayer();
+        if (!DeleteLayerCommand.selectNewLayer(map, removedLayers))
+            selectedLayer = null;
+
+        List<Layer> layers = map.getLayersInternal();
+        positions.clear();
+        colours.clear();
+        for (ILayer layer : removedLayers) {
+            int position = layers.indexOf(layer);
+            if (position >= 0) {
+                positions.put(position, (Layer) layer);
+            }
+        }
         layers.removeAll(removedLayers);
-        for( ILayer layer : removedLayers ) {
-            map.getColourScheme().removeItem(layer.getID().toString(),
-                    ((Layer) layer).getDefaultColor()); // remove from scheme
+        for (Layer layer : positions.values()) {
+            String id = layer.getID().toString();
+            int colour = map.getColourScheme().indexOf(id);
+            // remove from scheme
+            if (map.getColourScheme().removeItem(id, layer.getDefaultColor())) {
+                colours.put(id, colour);
+            }
         }
 
     }

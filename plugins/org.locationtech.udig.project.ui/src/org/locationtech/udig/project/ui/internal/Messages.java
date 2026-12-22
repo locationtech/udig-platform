@@ -96,6 +96,8 @@ public class Messages extends NLS {
 
     public static String MenuToolCategory_menu_manager_title;
 
+    public static String MoveLayerDropAction_name;
+
     public static String MultiTargetOp_resource_summary;
 
     public static String NewLayerAction_duplicate_type_name;

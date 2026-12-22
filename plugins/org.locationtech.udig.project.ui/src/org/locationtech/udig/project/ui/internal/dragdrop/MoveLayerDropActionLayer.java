@@ -13,35 +13,31 @@ import java.util.Collection;
 
 import org.eclipse.core.runtime.IProgressMonitor;
 import org.locationtech.udig.project.internal.Layer;
-import org.locationtech.udig.project.internal.commands.AddLayersCommand;
-import org.locationtech.udig.project.internal.commands.DeleteLayersCommand;
 import org.locationtech.udig.ui.IDropAction;
 
 /**
  * Moves layers from one map to another when destination is a layer.
+ *
  * @author Jesse
  * @since 1.1.0
  */
 public class MoveLayerDropActionLayer extends IDropAction {
-
 
     public MoveLayerDropActionLayer() {
     }
 
     @Override
     public boolean accept() {
-        return MoveLayerDropAction.toLayer(this)!=null &&
-            MoveLayerDropAction.toLayer(this).getMap()!=((Layer) getDestination()).getMap();
+        return MoveLayerDropAction.toLayer(this) != null && MoveLayerDropAction.toLayer(this)
+                .getMap() != ((Layer) getDestination()).getMap();
     }
 
     @Override
-    public void perform( IProgressMonitor monitor ) {
+    public void perform(IProgressMonitor monitor) {
         Collection<Layer> layers = MoveLayerDropAction.toCollection(getData());
-        
-        Layer layer=(Layer) getDestination();
-        layer.getMap().sendCommandASync(new AddLayersCommand(layers, layer.getZorder()));
-        
-        layers.iterator().next().getMap().sendCommandASync(new DeleteLayersCommand(layers.toArray(new Layer[0])));
+
+        Layer layer = (Layer) getDestination();
+        MoveLayerDropAction.moveLayers(layers, layer.getMap(), layer.getZorder());
     }
 
 }
