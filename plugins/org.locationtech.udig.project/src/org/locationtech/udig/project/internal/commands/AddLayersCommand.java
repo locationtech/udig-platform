@@ -28,12 +28,12 @@ import org.eclipse.core.runtime.IProgressMonitor;
 
 /**
  * Used to process a series of objects into layers that can be inserted into the Map Layer list.
- * 
+ *
  * @author jody
  * @since 1.2.0
  */
 public class AddLayersCommand extends AbstractCommand implements UndoableMapCommand {
-    /** List of resources being turned into layers.*/
+    /** List of resources being turned into layers. */
     Collection<?> resources;
 
     /** List of created layers */
@@ -47,40 +47,41 @@ public class AddLayersCommand extends AbstractCommand implements UndoableMapComm
 
     /**
      * Creates a the command from a set of
-     * 
+     *
      * @see Layer or
      * @see IGeoResource objects.
      * @param resources A list containing a combination of layers or resources.
      */
-    public AddLayersCommand( Collection<?> resources ) {
+    public AddLayersCommand(Collection<?> resources) {
         this(resources, -1);
 
     }
 
     /**
      * Creates a the command from a set of
-     * 
+     *
      * @see Layer or
      * @see IGeoResource objects.
      * @param resources A list containing a combination of layers or resources.
      */
-    public AddLayersCommand( Collection<?> resources, int i ) {
+    public AddLayersCommand(Collection<?> resources, int i) {
         this.resources = resources;
         index = i;
     }
 
-    public void run( IProgressMonitor monitor ) throws Exception {
+    public void run(IProgressMonitor monitor) throws Exception {
         Map map = getMap();
+        selection = (Layer) map.getEditManager().getSelectedLayer();
+
+        // the layers are kept when the command is undone, so that redo adds the same layers again
         if (layers == null) {
             layers = new ArrayList<Layer>();
             LayerFactory layerFactory = map.getLayerFactory();
 
-            selection = (Layer) map.getEditManager().getSelectedLayer();
-
-            for( Object o : resources ) {
+            for (Object o : resources) {
                 try {
                     Layer layer = null;
-    
+
                     if (o instanceof IGeoResource) {
                         // ensure that the service is part of the Catalog so that the find method in
                         // layer turn into layer
@@ -91,18 +92,17 @@ public class AddLayersCommand extends AbstractCommand implements UndoableMapComm
                         // leave as is
                         layer = (Layer) o;
                     }
-    
+
                     if (layer != null) {
                         layers.add(layer);
                     }
-                }
-                catch (Throwable t){
-                    ProjectPlugin.log("Unable to add "+o,t);
+                } catch (Throwable t) {
+                    ProjectPlugin.log("Unable to add " + o, t);
                 }
             }
         }
         if (!layers.isEmpty()) {
-            if (index < 0) {
+            if (index < 0 || index > map.getLayersInternal().size()) {
                 index = map.getLayersInternal().size();
             }
             trace();
@@ -116,12 +116,11 @@ public class AddLayersCommand extends AbstractCommand implements UndoableMapComm
     private void trace() {
         if (ProjectPlugin.isDebugging(Trace.COMMANDS)) {
             List<String> ids = new ArrayList<String>();
-            for( Layer layer : layers ) {
+            for (Layer layer : layers) {
                 ids.add(layer.getID().toString());
             }
-            ProjectPlugin
-                    .trace(getClass(),
-                            "Adding " + layers.size() + " layers to map:" + getMap().getName() + ".  IDs=" + ids, null); //$NON-NLS-1$//$NON-NLS-2$ //$NON-NLS-3$
+            ProjectPlugin.trace(getClass(), "Adding " + layers.size() + " layers to map:" //$NON-NLS-1$//$NON-NLS-2$
+                    + getMap().getName() + ".  IDs=" + ids, null); //$NON-NLS-1$
         }
     }
 
@@ -129,10 +128,9 @@ public class AddLayersCommand extends AbstractCommand implements UndoableMapComm
         return Messages.AddLayersCommand_name;
     }
 
-    public void rollback( IProgressMonitor monitor ) throws Exception {
+    public void rollback(IProgressMonitor monitor) throws Exception {
         getMap().getLayersInternal().removeAll(layers);
         getMap().getEditManagerInternal().setSelectedLayer(selection);
-        layers.clear();
     }
 
     public List<Layer> getLayers() {
