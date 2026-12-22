@@ -22,7 +22,6 @@
 	<classpathentry exported="true" kind="lib" path="lib/ehcache-2.10.3.jar"/>
 	<classpathentry exported="true" kind="lib" path="lib/ejml-core-0.32.jar"/>
 	<classpathentry exported="true" kind="lib" path="lib/ejml-ddense-0.32.jar"/>
-	<classpathentry exported="true" kind="lib" path="lib/geodb-0.9.jar"/>
 	<classpathentry exported="true" kind="lib" path="lib/GeographicLib-Java-1.49.jar"/>
 	<classpathentry exported="true" kind="lib" path="lib/gt-app-schema-22.1.jar"/>
 	<classpathentry exported="true" kind="lib" path="lib/gt-app-schema-resolver-22.1.jar"/>
@@ -53,7 +52,6 @@
 	<classpathentry exported="true" kind="lib" path="lib/gt-imagepyramid-22.1.jar"/>
 	<classpathentry exported="true" kind="lib" path="lib/gt-jdbc-22.1.jar"/>
 	<classpathentry exported="true" kind="lib" path="lib/gt-jdbc-db2-22.1.jar"/>
-	<classpathentry exported="true" kind="lib" path="lib/gt-jdbc-h2-22.1.jar"/>
 	<classpathentry exported="true" kind="lib" path="lib/gt-jdbc-mysql-22.1.jar"/>
 	<classpathentry exported="true" kind="lib" path="lib/gt-jdbc-oracle-22.1.jar"/>
 	<classpathentry exported="true" kind="lib" path="lib/gt-jdbc-postgis-22.1.jar"/>
@@ -93,8 +91,6 @@
 	<classpathentry exported="true" kind="lib" path="lib/gt-xsd-wfs-22.1.jar"/>
 	<classpathentry exported="true" kind="lib" path="lib/gt-xsd-wmts-22.1.jar"/>
 	<classpathentry exported="true" kind="lib" path="lib/gt-xsd-wps-22.1.jar"/>
-	<classpathentry exported="true" kind="lib" path="lib/h2-1.1.119.jar"/>
-	<classpathentry exported="true" kind="lib" path="lib/hatbox-1.0.b11.jar"/>
 	<classpathentry exported="true" kind="lib" path="lib/hsqldb-2.4.1.jar"/>
 	<classpathentry exported="true" kind="lib" path="lib/imageio-ext-arcgrid-1.3.2.jar"/>
 	<classpathentry exported="true" kind="lib" path="lib/imageio-ext-gdalarcbinarygrid-1.3.2.jar"/>

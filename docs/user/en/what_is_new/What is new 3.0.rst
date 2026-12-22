@@ -27,6 +27,7 @@ The uDig API is the same as in uDig 2.3, so applications and plug-ins based on t
 * **Java 11** is required. Set ``Bundle-RequiredExecutionEnvironment: JavaSE-11`` in your bundles and the compiler compliance level of your IDE to 11.
 * **Target platform** has to be based on Eclipse Release 2022-03, see the uDig target definition ``extras/org.locationtech.udig.target``.
 * **Bundle dependencies** to uDig bundles with a lower bound of ``bundle-version="2.3.0"`` are still valid.
+* **H2** is not shipped anymore: the data store *H2* is not available in the Add Data wizard, and ``org.locationtech.udig.libs`` does not contain ``h2``, ``gt-jdbc-h2``, ``geodb`` and ``hatbox``.
 * **Java Advanced Imaging and ImageIO** are shipped as bundles with uDig, a Java installation with JAI and ImageIO installed into the JRE is not required anymore.
 * **Internal Eclipse APIs** might have been changed or removed with Eclipse 2022-03. For example ``org.eclipse.ui.internal.dialogs.DialogUtil.removeAccel(String)`` does not exist anymore, use ``org.eclipse.jface.action.LegacyActionTools.removeMnemonics(String)`` instead.
 * ``org.eclipse.core.runtime.Status`` created without message now uses the message of the given exception instead of an empty string.
