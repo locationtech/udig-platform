@@ -84,7 +84,7 @@ public class WorkflowWizardDialog extends WizardDialog implements Listener {
         } catch (Exception e) {
             CatalogUIPlugin.log("Exception while moving workflow forward", e); //$NON-NLS-1$
         }
-
+        restoreButtons();
     }
 
     @Override
@@ -137,6 +137,19 @@ public class WorkflowWizardDialog extends WizardDialog implements Listener {
 
     }
 
+    /**
+     * Sets the buttons to the state of the current page.
+     * {@link #run(boolean, boolean, IRunnableWithProgress)} enables all buttons at its end, also
+     * those the current page does not support, e.g. Back on the first page.
+     */
+    private void restoreButtons() {
+        if (getShell() == null || getShell().isDisposed()
+                || getWorkflowWizard().getWorkflow().isFinished()) {
+            return;
+        }
+        updateButtons();
+    }
+
     protected void nextPressedSuper() {
         try {
             super.nextPressed();
@@ -155,7 +168,10 @@ public class WorkflowWizardDialog extends WizardDialog implements Listener {
         if (pipe.getCurrentState().getPreviousState() == null) {
             // this means that this wizard is part of a larger wizard and we need to return control
             // to it. See setAdapter for details
-            workflowWizardAdapter.backPressed();
+            if (workflowWizardAdapter != null) {
+                workflowWizardAdapter.backPressed();
+            }
+            return;
         }
 
         IRunnableWithProgress runnable = new IRunnableWithProgress() {
@@ -173,6 +189,7 @@ public class WorkflowWizardDialog extends WizardDialog implements Listener {
         } catch (InterruptedException e) {
             CatalogUIPlugin.log(e.getLocalizedMessage(), e);
         }
+        restoreButtons();
     }
 
     protected void backPressedSuper() {
@@ -209,7 +226,7 @@ public class WorkflowWizardDialog extends WizardDialog implements Listener {
         } catch (Exception e) {
             CatalogUIPlugin.log("Exception while moving workflow forward", e); //$NON-NLS-1$
         }
-
+        restoreButtons();
     }
 
     protected void finishPressedSuper() {
